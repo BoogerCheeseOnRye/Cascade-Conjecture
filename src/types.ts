@@ -131,6 +131,8 @@ export interface CardDef {
   decay?: number
   /** Landscape Decay: this arrival opens branches, adding Vacua. */
   vacuaGain?: number
+  /** Tensor Networks: absorbs the card played before it for its body plus this much. */
+  contract?: number
 }
 
 export interface CardInstance {
@@ -149,6 +151,8 @@ export interface CardInstance {
   wave: number
   /** Landscape Decay: Vacua this front has eaten, each worth +1 damage for good. */
   amp: number
+  /** Tensor Networks: how many cards this one has contracted into itself. */
+  bonds: number
   /** Encode/Decode currency, separate from Entropy counters. */
   proof: number
   frozen: boolean

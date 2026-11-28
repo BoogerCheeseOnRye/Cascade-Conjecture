@@ -408,6 +408,32 @@ export const DECKS: Deck[] = [
       ld_lt_meter: 1,
     },
   },
+  {
+    id: 'tensor_networks',
+    name: 'Tensor Networks',
+    blurb: 'Cheap tensors first, then a contraction: each fuse eats the card before it and pays you back double its body plus a card.',
+    field: 'Geometry',
+    cards: {
+      field_geometry: 11,
+      field_quantum: 5,
+      tn_index_pair: 3,
+      tn_entangler: 2,
+      tn_peps: 2,
+      tn_truncation: 2,
+      tn_tensor_node: 2,
+      tn_contracted_leg: 2,
+      tn_bond_dimension: 2,
+      tn_lt_contractor: 1,
+      tn_loop_correction: 1,
+      tn_eq_network: 1,
+      tn_eq_bond_sum: 1,
+      tn_eq_bulk: 1,
+      tn_eq_svd: 1,
+      tn_thm_area_law: 1,
+      tn_thm_contraction: 1,
+      tn_lt_splitter: 1,
+    },
+  },
 ]
 
 export const DECK_BY_ID: Record<string, Deck> = Object.fromEntries(DECKS.map((d) => [d.id, d]))

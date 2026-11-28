@@ -592,6 +592,81 @@ The schema caps printed `decay` at 3 and `vacuaGain` at 2 (a Branch that opens t
 collapse), and the running depth is capped at +4 so a long game cannot turn one front into a
 one-card win.
 
+### Tensor Networks (Set 16: Contract, measured)
+
+Every other set adds something to the board. This one spends the board: a contraction fuses two
+cards into one, which is a real cost in a game where bodies block, attack and soak removal.
+
+- `contract: n` — when this arrives it **absorbs the non-Field card you played immediately before
+  it**. Fields played in between are skipped, so the fuse can wait behind a land drop. The absorbed
+  card leaves play (its death effect fires), and this card gains **twice the absorbed card's printed
+  power and toughness, plus +n/+n**.
+- **A fuse replaces the card it eats.** After a successful contraction you draw a card, so the play
+  is card-neutral instead of a 2-for-1 against yourself.
+
+The doubling counts **printed** stats, not current ones. That is not a detail: the first doubling
+implementation read `statsOf`, so a fused body eaten by the next fuse doubled its own buffs, and the
+probe caught the board averaging a **155** stat total at the end of a game. Chained fusions must not
+compound, or the set plays itself.
+
+The lesson of this set is about **deck shape, not pricing**. A fuse costs two cards and one board slot
+for one bigger body, and no amount of pricing fixes that: cheap fuses measured *worse* than expensive
+ones, because cheap fuses also meant cheap bodies. What the mechanic needed was something worth
+eating. Splitting the set into **4 plain, cheap tensors** (Index Pair, Entangler, PEPS, Bond
+Truncation) and **8 contraction cards** turned a 22.9% deck into a 57.5% one.
+
+Measured path:
+
+| Step | Change | Result |
+| --- | --- | --- |
+| 1 | first build: absorb the previous body, +n/+n, no draw | 24.6% (680 games) |
+| 2 | the fuse draws a card, so it is card-neutral | 37.6% |
+| 3 | absorbed body counts twice | 41.3% — **invalid**, see below |
+| 4 | double the *printed* body only, so chains cannot compound | 28.4% |
+| 5 | every contract card re-costed cheap | 22.9% |
+| 6 | split the set: four plain tensors as fodder | **57.5%** |
+| 7 | contract-2 cards +1 mana, PEPS to 2/3 | **50.1%** (680) → **49.4%** (1360) |
+
+Step 3's 41.3% was never real. The probe (`.scratch/tensorprobe.ts`) reported a mean ending body of
+155 and sent me back to the engine, where the doubling had been reading current stats. Recorded here
+because the number looked plausible and the deck looked "nearly there" — a measurement of a bug is
+not a measurement of the design.
+
+The shipped probe fires **1.75-2.23 contractions per game** with only **0.13-0.23** fuses that find
+nothing to eat, so the fodder split is doing its job: the deck almost always has a cheap tensor to
+spend.
+
+Final measurement, 1360 AI-vs-AI games, both seats, 40 seeds per opponent:
+
+| Opponent | Contract wins | rate |
+| --- | --- | --- |
+| Quantum Foam | 31/80 | 39% |
+| Arithmetic Order | 32/80 | 40% |
+| Holographic Boundary | 46/80 | 57% |
+| Planck Entropy | 57/80 | 71% |
+| Supersymmetry Break | 38/80 | 48% |
+| String Landscape | 42/80 | 53% |
+| Brane Worlds | 48/80 | 60% |
+| Loop Quantum Gravity | 48/80 | 60% |
+| Causal Sets | 41/80 | 51% |
+| Asymptotic Safety | 31/80 | 39% |
+| Twistor Theory | 36/80 | 45% |
+| Modal HoTT | 37/80 | 46% |
+| Spin Foam | 33/80 | 41% |
+| Foam Fluctuations | 37/80 | 46% |
+| Emergent Life | 42/80 | 53% |
+| Supersymmetry Restoration | 46/80 | 57% |
+| Landscape Decay | 27/80 | 34% |
+| **overall** | **672/1360** | **49.4%** |
+
+The shape is the mechanic's shape: it beats decks that trade bodies one for one and can be out-tempoed
+(Planck Entropy 71%, Brane Worlds 60%, Loop Quantum Gravity 60%) and loses to decks that never let it
+choose what to eat — decay that kills the fodder first (Landscape Decay 34%), growth decks that go
+over the top (Asymptotic Safety 39%, Quantum Foam 39%) and removal-heavy foam (Spin Foam 41%).
+
+The schema requires `contract` to be on an **Anomaly** (a support card has nowhere to put the absorbed
+body) and caps it at 3.
+
 ### Draft balance (measured)
 
 Draft arms are not decks, so they get their own harness (`.scratch/draftbal.ts`): each field drafts

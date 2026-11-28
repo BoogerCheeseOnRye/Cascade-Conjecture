@@ -122,6 +122,8 @@ export interface Row {
   decay?: number
   /** Landscape Decay: the arrival opens this many branches. */
   vacuaGain?: number
+  /** Tensor Networks: absorb the previous non-Field permanent, gaining its body plus this. */
+  contract?: number
 }
 
 export function buildCard(r: Row): CardDef {
@@ -168,6 +170,7 @@ export function buildCard(r: Row): CardDef {
     repair: r.repair,
     decay: r.decay,
     vacuaGain: r.vacuaGain,
+    contract: r.contract,
   }
 }
 
@@ -268,6 +271,10 @@ export function validate(rows: Row[], seenIds = new Set<string>()): Problem[] {
     if (r.vacuaGain !== undefined) {
       if (r.type === 'Field') bad('a Field cannot open a branch')
       if (!Number.isInteger(r.vacuaGain) || r.vacuaGain < 1 || r.vacuaGain > 2) bad(`implausible vacua gain ${r.vacuaGain}`)
+    }
+    if (r.contract !== undefined) {
+      if (r.type !== 'Anomaly') bad('only an Anomaly can contract: the absorbed body has to land on something')
+      if (!Number.isInteger(r.contract) || r.contract < 1 || r.contract > 3) bad(`implausible contract ${r.contract}`)
     }
     if (r.faceCost !== undefined) {
       if (r.type === 'Field') bad('a Field cannot be paid for with faces')

@@ -235,6 +235,11 @@ function CardFaceImpl({
               VACUA {card.vacuaGain}
             </span>
           ) : null}
+          {card.contract ? (
+            <span className="kw" style={{ color: meta.color }}>
+              CONT {card.contract}
+            </span>
+          ) : null}
           {card.encode ? (
             <span className="kw" style={{ color: '#67e8f9' }}>
               ENC
@@ -261,6 +266,12 @@ function CardFaceImpl({
         {instance && card.decay ? (
           <span className="flux-pip" title="Decay front depth">
             ⇣{card.decay + instance.amp}
+          </span>
+        ) : null}
+
+        {instance && instance.bonds > 0 ? (
+          <span className="flux-pip" title="Cards contracted into this one">
+            ⊗{instance.bonds}
           </span>
         ) : null}
 
@@ -318,7 +329,8 @@ function sameFace(a: CardFaceProps, b: CardFaceProps): boolean {
     x.proof === y.proof &&
     x.counters === y.counters &&
     x.fluct === y.fluct &&
-    x.amp === y.amp
+    x.amp === y.amp &&
+    x.bonds === y.bonds
   )
 }
 

@@ -91,6 +91,15 @@ function scoreCard(state: GameState, card: CardInstance, meId: 0 | 1): number {
     if (fed) score += def.vacuaGain * 6
   }
 
+  // Tensor Networks: a contract is worth the body it can eat; with nothing to eat it
+  // is an overpriced body and the AI should not volunteer it.
+  if (def.contract) {
+    const row = state.players[meId].battlefield.filter((c) => c.def.type !== 'Field')
+    const last = row[row.length - 1]
+    if (last) score += 4 + def.contract * 3 + Math.min(3, row.length) * 2
+    else score -= 14
+  }
+
   // Modal HoTT: a body is worth what it can prove — same-cost friends.
   if (def.equal) {
     const cost = totalCost(def.cost)

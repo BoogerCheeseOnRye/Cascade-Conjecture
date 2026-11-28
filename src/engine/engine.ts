@@ -38,6 +38,7 @@ export function makeCard(def: CardDef, owner: 0 | 1): CardInstance {
     fluct: 0,
     wave: 0,
     amp: 0,
+    bonds: 0,
     proof: 0,
     frozen: false,
   }
@@ -1044,6 +1045,41 @@ function reduceInner(prev: GameState, action: Action): StepResult {
             : `${card.def.name} finds no Break to repair.`,
           me.id === 0 ? 'you' : 'them',
         )
+      }
+
+      // Tensor Networks: an index contracts with the tensor played just before it. That
+      // card leaves play and its body — plus the printed bond — becomes part of this one.
+      if (card.def.contract) {
+        const at = me.battlefield.findIndex((c) => c.uid === card.uid)
+        let mateAt = -1
+        for (let i = at - 1; i >= 0; i--) {
+          if (me.battlefield[i].def.type === 'Field') continue
+          mateAt = i
+          break
+        }
+        const mate = mateAt >= 0 ? me.battlefield[mateAt] : null
+        if (mate) {
+          // Summing over a shared index counts it twice — the absorbed tensor contributes
+          // its printed body at double weight. Printed, not current: otherwise a fused card
+          // absorbed by the next one doubles its own buffs and the chain snowballs.
+          const gainP = (mate.def.power ?? 0) * 2 + card.def.contract
+          const gainT = (mate.def.toughness ?? 0) * 2 + card.def.contract
+          me.battlefield.splice(mateAt, 1)
+          me.graveyard.push(mate)
+          events.push(FX('death', boardOf(me.id), { cardName: mate.def.name }))
+          pushLog(state, `${mate.def.name} is contracted away.`, 'kill')
+          card.bonds += 1
+          card.buffPower += gainP
+          card.buffToughness += gainT
+          events.push(FX('buff', boardOf(me.id), { cardName: card.def.name, text: `+${gainP}/+${gainT}` }))
+          pushLog(state, `${card.def.name} contracts ${mate.def.name} — +${gainP}/+${gainT}.`, me.id === 0 ? 'you' : 'them')
+          if (mate.def.onDeath) applyEffects(state, mate.def.onDeath, mate.owner, mate, events)
+          // Contracting two tensors leaves fewer open indices: the network hands you
+          // the next one, so a fuse is card-neutral rather than a 2-for-1 against you.
+          drawCards(state, me.id, 1, events)
+        } else {
+          pushLog(state, `${card.def.name} finds no index to contract.`, 'system')
+        }
       }
 
       if (card.def.infinite && card.def.type === 'Anomaly') triggerInfinite(state, card, events)

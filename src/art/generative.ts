@@ -434,6 +434,45 @@ function basin(ctx: GenCtx, wells: number, barrier: number, radius: number) {
   return s + txt(100, 114, `${k} vacua · barrier ${n(amp)}`, ctx.lite, 8)
 }
 
+/**
+ * A tensor network: one node per tensor, each with open legs, and some pairs joined by a
+ * contracted bond. `legs` sets the rank, `bond` how much of the graph is already
+ * contracted.
+ */
+function tensor(ctx: GenCtx, tensors: number, legs: number, bond: number) {
+  let s = grid(ctx, 30, 0.02)
+  const k = Math.max(2, Math.min(8, Math.round(tensors)))
+  const rank = Math.max(1, Math.min(8, Math.round(legs)))
+  const b = Math.max(0, Math.min(4, Math.round(bond)))
+  const pts: [number, number][] = []
+  const cols = Math.min(4, k)
+  for (let i = 0; i < k; i++) {
+    const col = i % cols
+    const row = Math.floor(i / cols)
+    pts.push([36 + col * (128 / Math.max(1, cols - 1)), 30 + row * 32])
+  }
+  // open legs, evenly spread around each node
+  for (const [x, y] of pts) {
+    for (let j = 0; j < rank; j++) {
+      const a = (j / rank) * Math.PI * 2 + 0.5
+      s += seg(x, y, x + Math.cos(a) * 12, y + Math.sin(a) * 12, ctx.lite, 0.8, 0.3)
+    }
+  }
+  // contracted bonds: a doubled line between neighbouring nodes
+  const pairs = Math.min(b, Math.max(0, k - 1))
+  for (let i = 0; i < pairs; i++) {
+    const a = pts[i]
+    const c = pts[i + 1]
+    s += seg(a[0], a[1], c[0], c[1], ctx.c, 2.2, 0.2)
+    s += seg(a[0], a[1] + 2.5, c[0], c[1] + 2.5, ctx.c, 1.1, 0.85)
+  }
+  for (const [x, y] of pts) {
+    s += dot(x, y, 3.2, ctx.c, 0.85)
+    s += ring(x, y, 5, ctx.lite, 0.7, 0.25)
+  }
+  return s + txt(100, 116, `${k} tensors · rank ${rank} · χ ${b + 1}`, ctx.lite, 8)
+}
+
 export function isGenerative(viz: string): boolean {
   return viz.startsWith('gen:')
 }
@@ -471,6 +510,8 @@ export function drawGenerative(viz: string, ctx: GenCtx): string {
       return repair(ctx, p[0] ?? 4, p[1] ?? 8, p[2] ?? 0.5)
     case 'basin':
       return basin(ctx, p[0] ?? 4, p[1] ?? 0.6, p[2] ?? 0.4)
+    case 'tensor':
+      return tensor(ctx, p[0] ?? 5, p[1] ?? 4, p[2] ?? 2)
     default:
       return grid(ctx, 20, 0.06) + txt(100, 62, '?', ctx.c, 18, 0.6)
   }

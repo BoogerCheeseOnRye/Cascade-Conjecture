@@ -91,6 +91,7 @@ Twelve families cover the corpus's recurring objects:
 | `ladder` | rungs, offset, width | operator / creation ladder | String Landscape |
 | `repair` | pairs, split, restored | split level pairs converging back to degeneracy | Supersymmetry Restoration |
 | `basin` | wells, barrier, radius | potential landscape with an expanding true-vacuum bubble | Landscape Decay |
+| `tensor` | tensors, legs, bond | tensor network: nodes joined by shared indices and summed over the bond | Tensor Networks |
 
 The contract is already enforced by `.scratch/uniqueart.ts`: it renders every card with identical
 colour, seed and set and fails if two keys or two images match. Generated cards therefore cannot
@@ -125,7 +126,7 @@ exist and are measured; 14–24 are still plans.
 | 13 | Emergent Life | Relativity | Cellular automaton growth on your board | Growth | **30 cards + mechanic shipped; 50.8%** |
 | 14 | Supersymmetry Restoration | Planck | Repair Break counters for a burst | Break (spent) | **30 cards + mechanic shipped; 49.3%** |
 | 15 | Landscape Decay | Planck | Vacuum decay waves across lanes | Vacua | **30 cards + mechanic shipped; 49.4%** |
-| 16 | Tensor Networks | Geometry | Contract indices to fuse anomalies | Bond | planned |
+| 16 | Tensor Networks | Geometry | Contract indices to fuse anomalies | Bond | **30 cards + mechanic shipped; 49.4%** |
 | 17 | Error Correction | Arithmetic | Syndrome counters; correct or cascade | Syndrome | planned |
 | 18 | Renormalization | Planck | Zoom: same card changes scale | Scale | planned |
 | 19 | Cartan Geometry | Geometry | Moving frames: rotate your board's costs | Connection | planned |
@@ -235,6 +236,15 @@ family. First build **38.0%**: the probe showed 13 damage per game and a losing 
 walking chip damage cannot race a body that grows. Bodies to curve reached 40.1% on the full sample
 (46.4% on the smaller one — the small sample was optimistic by six points), more fuel changed nothing
 at 39.5%, and raising printed decay reached **49.4%** over 1280 games.
+
+*Set 16 (Tensor Networks) is done:* `contract: n` makes a card absorb the non-Field card played
+before it — that card leaves play, its death effect fires, and the contraction gains twice the
+absorbed card's **printed** body plus +n/+n, then draws a card so the fuse is card-neutral. 30 cards,
+the `tensor_networks` deck, codex `488 / 488`, unique art `488/488`, a `tensor` art family. The first
+build measured 24.6%, a draw made it 37.6%, doubling read current stats and produced a fake 41.3%
+(the probe caught a 155-stat board, a snowball), printed doubling landed 28.4%, and cheap fuses made
+it worse at 22.9%. The fix was deck shape, not pricing: four plain cheap tensors as fodder turned it
+into 57.5%, trimmed by one mana on the contract-2 cards to **49.4%** over 1360 games.
 
 **P3 — Sets 12–14.**
 Two sets per iteration once the mechanic vocabulary stabilises. Introduce the remaining six art

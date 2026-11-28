@@ -1250,6 +1250,7 @@ export const SET_META: Record<string, { sigil: string; label: string; accent: st
   'Emergent Life': { sigil: '▦', label: 'GROWTH', accent: '#f472b6' },
   'Supersymmetry Restoration': { sigil: '⇌', label: 'RESTORE', accent: '#c7d2fe' },
   'Landscape Decay': { sigil: '∇', label: 'DECAY', accent: '#d9f99d' },
+  'Tensor Networks': { sigil: '⊗', label: 'BOND', accent: '#5eead4' },
 }
 
 const SET_FALLBACK = SET_META['Base Set']
@@ -1336,6 +1337,26 @@ function setTexture(cascade: string | undefined, ctx: Ctx): string {
       for (const [x, y] of pts) {
         const down = pts.find(([px, py]) => py > y && Math.abs(px - x) < 13)
         if (down) s += seg(x, y, down[0], down[1], lite, 0.5, 0.1)
+      }
+      return s
+    }
+    case 'Tensor Networks': {
+      let s = ''
+      const pts: [number, number][] = []
+      for (let i = 0; i < 12; i++) {
+        pts.push([26 + (i % 4) * 49, 26 + Math.floor(i / 4) * 30])
+      }
+      for (const [x, y] of pts) {
+        for (let j = 0; j < 3; j++) {
+          const a = (j / 3) * Math.PI * 2 + 0.6
+          s += seg(x, y, x + Math.cos(a) * 8, y + Math.sin(a) * 8, lite, 0.6, 0.16)
+        }
+        s += dot(x, y, 2, style.accent, 0.4)
+      }
+      for (let i = 0; i < 8; i++) {
+        const a = pts[i]
+        const b = pts[i + 4] ?? pts[(i + 1) % pts.length]
+        s += seg(a[0], a[1], b[0], b[1], lite, 0.8, 0.14)
       }
       return s
     }
