@@ -142,6 +142,10 @@ export interface Row {
   breach?: number
   /** Quantum Darwinism: Record counters that each absorb one lethal hit. */
   redundant?: number
+  /** Cosmic Strings: Tension threshold; the card gains one counter per upkeep. */
+  tension?: number
+  /** What happens when the string snaps. */
+  burst?: Op[]
   /** Black Hole Information: Information counters, paid out as Coherence when it collapses. */
   info?: number
 }
@@ -200,6 +204,7 @@ export function buildCard(r: Row): CardDef {
     cone: r.cone,
     breach: r.breach,
     redundant: r.redundant,
+    tension: r.tension ? { at: r.tension, effect: ops(r.burst) ?? [] } : undefined,
     info: r.info,
   }
 }

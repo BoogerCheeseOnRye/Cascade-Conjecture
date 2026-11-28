@@ -137,6 +137,7 @@ exist and are measured; 14–24 are still plans.
 | 22 | Quantum Darwinism | Quantum | Redundant copies; only one survives | Redundancy | **30 cards + mechanic shipped; 51.2%** |
 | 23 | Black Hole Information | Planck | Information counters; recover on death | Information | **30 cards + mechanic shipped; 51.5%** |
 | 24 | Cartan Completion | Geometry | All previous counters at half cost | Connection | **30 cards, no new keyword; 50.4%** |
+| 25 | Cosmic Strings | Relativity | Tension counters climb, snap at a threshold | Tension | **30 cards + mechanic shipped; 48.2%** |
 
 720 cards at 30 each. Base 68 ships separately and is never rewritten; expansions are additive.
 

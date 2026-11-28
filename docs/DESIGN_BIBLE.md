@@ -1901,3 +1901,46 @@ Three consequences worth stating plainly:
    under the additive rule, and now sit at 36–47%. If the game is ever rebalanced as a whole rather
    than additively, that is where the work is.
 
+---
+
+## Set 25 — Cosmic Strings (Tension)
+
+**The mechanic.** `tension: n` on an Anomaly means: gain one Tension counter on each of your
+upkeeps; when the counter reaches `n`, the string **snaps** — its `burst` effect fires and the
+counter resets to zero. The card stays. A string is therefore a clock, and the clock can fire more
+than once.
+
+This is the one system the source corpus had that the expansion did not: the Grok reports give
+branes "Tension" counters with a collision threshold at 5–6 and an alternate win at 20 total
+(`docs/ARCHIVE_AUDIT.md`). Ours keeps the countdown and drops the alternate win, because Ascension
+already exists; the reset-on-snap is new, and it is what makes the clock a *resource* rather than a
+death sentence.
+
+**The set.** Relativity/Geometry, 30 cards, 14 of them strings. Bursts split three ways: enemy-facing
+(loop deals 2, cusp deals 3, monopole sweeps 1 across their line), self-facing (tachyon and the
+Eternal String charge you for their bodies), and engine (superconducting draws, nambu heals,
+network makes tokens, ground state draws two). Because the payoff is delayed, the bodies are above
+rate — that is not generosity, it is the price of the delay.
+
+**Measured: 48.2%** over 2080 games, 40 seeds, both seats, every deck in the roster.
+
+### Tuning log: a delayed mechanic starts far below rate
+
+| Step | Change | Result |
+| --- | --- | --- |
+| First build | 14 strings, thresholds 2–4, mostly self-damaging bursts, bodies at curve | **8.4%** |
+| 1 | soft self-burn (2 → 1), thresholds +1, slight statline lift | 16.5% |
+| 2 | bodies to rate (2/2 → 3/2 etc.), loop burst retargeted at the enemy | 24.5% |
+| 3 | **whole curve cut by one**, burst damage up (1 → 2, 2 → 3) | **48.2%** |
+
+The third step is the one that mattered, and it is the same lesson every set has taught: mana moves
+a deck by twenty points when nothing else moves it by five. What is specific to Tension is *why*
+the deck needed it. Every other keyword in the expansion pays on arrival; Tension pays two or three
+turns later, and the board does not wait. A string priced at the rate of an immediate keyword is a
+string that loses the game before its clock ever rings — at curve, this deck sat at 24.5%, not 45%.
+The mechanic is affordable only when the body is priced as if the keyword were not there.
+
+Two things stayed consistent through every step and are worth stating, because they were the
+temptation: statlines moved the deck by about eight points across two passes, and deck shape (13
+Relativity / 5 Geometry Fields) was never the problem. The delay is a mana problem, and only mana
+solved it.

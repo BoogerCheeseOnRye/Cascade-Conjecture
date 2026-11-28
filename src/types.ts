@@ -153,6 +153,12 @@ export interface CardDef {
   redundant?: number
   /** Black Hole Information: Information counters, paid out as Coherence on death. */
   info?: number
+  /**
+   * Cosmic Strings: Tension climbs by one on each of your upkeeps. When it reaches
+   * `at` the string snaps, applies its effect, and the counters reset to zero —
+   * a countdown you can read off the board and race.
+   */
+  tension?: { at: number; effect: Effect[] }
 }
 
 export interface CardInstance {

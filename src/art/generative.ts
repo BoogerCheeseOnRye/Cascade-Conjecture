@@ -749,6 +749,33 @@ function tensor(ctx: GenCtx, tensors: number, legs: number, bond: number) {
   return s + txt(100, 116, `${k} tensors · rank ${rank} · χ ${b + 1}`, ctx.lite, 8)
 }
 
+/**
+ * Cosmic Strings: one string under tension, drawn as a standing wave. `phase`
+ * sets the tension (amplitude), `kinks` how many cusps it carries, and the
+ * dashed ellipse is the loop the string can close into.
+ */
+function tension(ctx: GenCtx, phase = 0.4, kinks = 2, amp = 20): string {
+  let s = ''
+  const N = 64
+  const A = amp * (0.3 + 0.7 * phase)
+  const yAt = (u: number) => 70 + Math.sin(u * Math.PI * kinks + phase * 6) * A * Math.sin(u * Math.PI)
+  for (let i = 0; i < N; i++) {
+    const u0 = i / N
+    const u1 = (i + 1) / N
+    s += seg(14 + u0 * 172, yAt(u0), 14 + u1 * 172, yAt(u1), ctx.c, 1.7, 0.85)
+  }
+  // Cusps: the points where a cosmic string momentarily approaches light speed.
+  for (let k = 0; k < kinks; k++) {
+    const u = (k + 0.5) / kinks
+    s += ring(14 + u * 172, yAt(u), 4.6, ctx.lite, 0.8, 0.3)
+    s += dot(14 + u * 172, yAt(u), 1.7, ctx.lite, 0.9)
+  }
+  // The loop the string can close into, and the weight of the string itself.
+  s += `<ellipse cx="100" cy="70" rx="${28 + kinks * 7}" ry="${9 + phase * 9}" fill="none" stroke="${ctx.c}" stroke-width="1" opacity="0.32" stroke-dasharray="3 4"/>`
+  for (let k = 0; k < 3; k++) s += dot(100 + (k - 1) * 9, 112, 1.3, ctx.c, 0.5)
+  return s + txt(100, 124, `${kinks} cusps · μ ${(0.2 + phase).toFixed(2)}`, ctx.lite, 8)
+}
+
 export function isGenerative(viz: string): boolean {
   return viz.startsWith('gen:')
 }
@@ -802,6 +829,8 @@ export function drawGenerative(viz: string, ctx: GenCtx): string {
       return syndrome(ctx, p[0], p[1], p[2])
     case 'tensor':
       return tensor(ctx, p[0] ?? 5, p[1] ?? 4, p[2] ?? 2)
+    case 'tension':
+      return tension(ctx, p[0] ?? 0.4, p[1] ?? 2, p[2] ?? 20)
     default:
       return grid(ctx, 20, 0.06) + txt(100, 62, '?', ctx.c, 18, 0.6)
   }

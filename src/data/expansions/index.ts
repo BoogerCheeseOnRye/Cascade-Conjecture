@@ -21,6 +21,7 @@ import { SET21 } from './set21'
 import { SET22 } from './set22'
 import { SET23 } from './set23'
 import { SET24 } from './set24'
+import { SET25 } from './set25'
 import { buildCard, validate, type Problem } from './schema'
 
 export const EXPANSION_SETS = [
@@ -46,6 +47,7 @@ export const EXPANSION_SETS = [
   { name: 'Quantum Darwinism', rows: SET22 },
   { name: 'Black Hole Information', rows: SET23 },
   { name: 'Cartan Completion', rows: SET24 },
+  { name: 'Cosmic Strings', rows: SET25 },
 ]
 
 export const EXPANSION_CARDS: CardDef[] = EXPANSION_SETS.flatMap((s) => s.rows.map(buildCard))

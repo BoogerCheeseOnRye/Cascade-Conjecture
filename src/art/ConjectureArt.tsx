@@ -1257,6 +1257,7 @@ export const SET_META: Record<string, { sigil: string; label: string; accent: st
   'Modal Type Theory': { sigil: '⊢', label: 'PROVE', accent: '#fca5a5' },
   'Causal Dynamics': { sigil: '◺', label: 'CONE', accent: '#7dd3fc' },
   'Quantum Darwinism': { sigil: '≡', label: 'RECORD', accent: '#86efac' },
+  'Cosmic Strings': { sigil: '⌇', label: 'TENSION', accent: '#fbbf24' },
 }
 
 const SET_FALLBACK = SET_META['Base Set']

@@ -717,6 +717,20 @@ function startTurn(state: GameState, events: FxEvent[]) {
     }
   }
 
+  // Cosmic Strings: Tension climbs every upkeep and releases at the threshold.
+  // Unlike Entropy it does not sit at the top — it snaps, pays out and resets, so
+  // the same string can fire repeatedly if you can keep it alive.
+  for (const c of [...p.battlefield]) {
+    if (!c.def.tension) continue
+    c.counters += 1
+    if (c.counters >= c.def.tension.at) {
+      events.push(FX('infinite', boardOf(c.owner), { cardName: c.def.name, text: `⟲ ${c.counters}` }))
+      pushLog(state, `${c.def.name} snaps at ${c.def.tension.at} Tension.`, 'big')
+      c.counters = 0
+      applyEffects(state, c.def.tension.effect, c.owner, c, events)
+    }
+  }
+
   // Landscape Decay: each front hits the enemy card at its position, then walks one
   // further down their line. A Vacuum in the bank is eaten, which makes the front
   // deeper for good — the only way to spend a branch that was going to collapse.

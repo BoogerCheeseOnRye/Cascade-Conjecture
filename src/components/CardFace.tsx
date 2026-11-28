@@ -316,6 +316,12 @@ function CardFaceImpl({
           </span>
         ) : null}
 
+        {instance && card.tension ? (
+          <span className="flux-pip" title={`Tension ${instance.counters} of ${card.tension.at}`}>
+            ⟲{instance.counters}/{card.tension.at}
+          </span>
+        ) : null}
+
         {instance && card.redundant ? (
           <span className="flux-pip" title="Redundant copies left">
             ≡{instance.counters}
