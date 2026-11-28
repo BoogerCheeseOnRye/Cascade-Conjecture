@@ -93,6 +93,7 @@ Twelve families cover the corpus's recurring objects:
 | `basin` | wells, barrier, radius | potential landscape with an expanding true-vacuum bubble | Landscape Decay |
 | `tensor` | tensors, legs, bond | tensor network: nodes joined by shared indices and summed over the bond | Tensor Networks |
 | `syndrome` | lattice, errors, phase | stabilizer code: qubits with error crosses and one checked plaquette | Error Correction |
+| `rg` | levels, merge, phase | RG flow: fine lattice block-spun into a coarse lattice, with the flow arrow | Renormalization |
 
 The contract is already enforced by `.scratch/uniqueart.ts`: it renders every card with identical
 colour, seed and set and fails if two keys or two images match. Generated cards therefore cannot
@@ -129,7 +130,7 @@ exist and are measured; 14–24 are still plans.
 | 15 | Landscape Decay | Planck | Vacuum decay waves across lanes | Vacua | **30 cards + mechanic shipped; 49.4%** |
 | 16 | Tensor Networks | Geometry | Contract indices to fuse anomalies | Bond | **30 cards + mechanic shipped; 49.4%** |
 | 17 | Error Correction | Arithmetic | Syndrome counters; correct or cascade | Syndrome | **30 cards + mechanic shipped; 54.7%** |
-| 18 | Renormalization | Planck | Zoom: same card changes scale | Scale | planned |
+| 18 | Renormalization | Planck | Zoom: same card changes scale | Scale | **30 cards + mechanic shipped; 46.3%** |
 | 19 | Cartan Geometry | Geometry | Moving frames: rotate your board's costs | Connection | planned |
 | 20 | Modal Type Theory | Arithmetic | Propositions as types; proof terms as tokens | Context | planned |
 | 21 | Causal Dynamics | Relativity | Light-cone restriction on targets | Cone breach | planned |
@@ -256,6 +257,15 @@ that were still on curve; the full stat pass overshot to 65.4%, the half pass la
 power pass on the 2-syndrome bodies reached **54.7%** over 1440 games. The probe shows 0.97-1.15
 corrections per game and only 0.03 cascades, so the counter's threat changes AI decisions without
 firing — the set's win rate is its bodies, not its engine.
+
+*Set 18 (Renormalization) is done:* `zoom: n` pays +2n/+2n to a card that arrives as your only
+non-Field permanent and +n/+n with one neighbour, and `flow: n` keeps growing a card at your upkeep
+while it stays that coarse. 30 cards, the `renormalization` deck, codex `548 / 548`, unique art
+`548/548`, an `rg` art family. The first spec compared your board with the opponent's and measured
+42.1%, because both seats develop in parallel and the gap is always zero; reading your own board
+raised it to 65.7%, four mana bumps dropped it to 42.2% over 1520 games, reverting them and cutting
+three zooms reached 57.0%, and Block Spin at 3 mana with +1 toughness landed **46.3%** over 1520.
+The deck is a cliff, not a curve: one mana on a three-of moved 11.5 points.
 
 **P3 — Sets 12–14.**
 Two sets per iteration once the mechanic vocabulary stabilises. Introduce the remaining six art

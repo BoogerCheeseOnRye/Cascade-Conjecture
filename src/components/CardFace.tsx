@@ -250,6 +250,16 @@ function CardFaceImpl({
               STAB {card.stabilize}
             </span>
           ) : null}
+          {card.zoom ? (
+            <span className="kw" style={{ color: meta.color }}>
+              ZOOM {card.zoom}
+            </span>
+          ) : null}
+          {card.flow ? (
+            <span className="kw" style={{ color: meta.color }}>
+              FLOW {card.flow}
+            </span>
+          ) : null}
           {card.encode ? (
             <span className="kw" style={{ color: '#67e8f9' }}>
               ENC

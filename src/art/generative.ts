@@ -341,6 +341,47 @@ function syndrome(ctx: GenCtx, cells: number, errors: number, phase: number) {
   return s + txt(100, 118, `${k * k} qubits · ${errs.length} flipped`, ctx.lite, 8)
 }
 
+/**
+ * An RG flow: a fine lattice on the left, its block-spin coarse-graining in the middle, and
+ * the effective lattice on the right, one block per coarse cell. `levels` sets the side of the
+ * fine grid, `merge` the block size, `phase` shifts the flow arrow.
+ */
+function rg(ctx: GenCtx, levels: number, merge: number, phase: number) {
+  let s = grid(ctx, 26, 0.02)
+  const n0 = Math.max(3, Math.min(6, Math.round(levels)))
+  const m = Math.max(2, Math.min(3, Math.round(merge)))
+  const ph = Math.max(0, Math.min(1, phase))
+  const x0 = 16
+  const y0 = 22
+  const cell = 46 / Math.max(3, n0)
+  const top = y0
+  const bottom = y0 + 46
+  // fine lattice, left
+  for (let j = 0; j <= n0; j++) {
+    s += seg(x0, top + j * cell, x0 + n0 * cell, top + j * cell, ctx.lite, 0.55, 0.2)
+    s += seg(x0 + j * cell, top, x0 + j * cell, bottom, ctx.lite, 0.55, 0.2)
+  }
+  // coarse lattice, right: one node per merge x merge block
+  const k = Math.max(2, Math.round(n0 / m))
+  const x1 = 128
+  const step = 46 / Math.max(2, k)
+  for (let j = 0; j <= k; j++) {
+    s += seg(x1, top + j * step, x1 + k * step, top + j * step, ctx.lite, 0.9, 0.3)
+    s += seg(x1 + j * step, top, x1 + j * step, bottom, ctx.lite, 0.9, 0.3)
+  }
+  for (let j = 0; j < k; j++) {
+    for (let i = 0; i < k; i++) s += dot(x1 + (i + 0.5) * step, top + (j + 0.5) * step, 2, ctx.c, 0.75)
+  }
+  // the arrow: a flow line with a decaying ripple, the scale change made visible
+  const ay = 82 + ph * 6
+  s += seg(x0 + 2, ay, x1 + 44, ay, ctx.c, 1.1, 0.5)
+  s += path(`M ${n(x1 + 38)} ${n(ay - 4)} L ${n(x1 + 44)} ${n(ay)} L ${n(x1 + 38)} ${n(ay + 4)}`, ctx.c, 1.1, 0.6)
+  for (let i = 0; i < 3; i++) {
+    s += dot(x0 + 6 + i * 5, ay - 7, 1.4 - i * 0.3, ctx.c, 0.5 - i * 0.1)
+  }
+  return s + txt(100, 114, `${n0}² → ${k}² · b = ${m}`, ctx.lite, 8)
+}
+
 /** A fluctuating foam: lattice sites displaced by a fixed pseudo-random jitter. */
 function flicker(ctx: GenCtx, cells: number, jitter: number, seed: number) {
   let s = grid(ctx, 30, 0.02)
@@ -557,6 +598,8 @@ export function drawGenerative(viz: string, ctx: GenCtx): string {
       return repair(ctx, p[0] ?? 4, p[1] ?? 8, p[2] ?? 0.5)
     case 'basin':
       return basin(ctx, p[0] ?? 4, p[1] ?? 0.6, p[2] ?? 0.4)
+    case 'rg':
+      return rg(ctx, p[0] ?? 4, p[1] ?? 2, p[2] ?? 0.3)
     case 'syndrome':
       return syndrome(ctx, p[0], p[1], p[2])
     case 'tensor':

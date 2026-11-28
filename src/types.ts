@@ -137,6 +137,10 @@ export interface CardDef {
   syndrome?: number
   /** Error Correction: this arrival removes up to this much Syndrome, and cantrips if it did. */
   stabilize?: number
+  /** Renormalization: +n/+n per non-Field permanent you are behind, capped at +2n/+2n. */
+  zoom?: number
+  /** Renormalization: +n/+n at your upkeep while you are behind on non-Field permanents. */
+  flow?: number
 }
 
 export interface CardInstance {

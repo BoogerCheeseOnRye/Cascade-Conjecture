@@ -722,6 +722,20 @@ function startTurn(state: GameState, events: FxEvent[]) {
     }
   }
 
+  // Renormalization: a card that stays coarse keeps flowing. At most one neighbour is
+  // still a coarse description; a third body stops the flow dead.
+  {
+    for (const c of [...p.battlefield]) {
+      if (!c.def.flow || c.frozen) continue
+      const others = p.battlefield.filter((x) => x !== c && x.def.type !== 'Field').length
+      if (others > 1) continue
+      c.buffPower += c.def.flow
+      c.buffToughness += c.def.flow
+      events.push(FX('buff', boardOf(c.owner), { cardName: c.def.name, text: `ZOOM +${c.def.flow}/+${c.def.flow}` }))
+      pushLog(state, `${c.def.name} zooms out — +${c.def.flow}/+${c.def.flow}.`, p.id === 0 ? 'you' : 'them')
+    }
+  }
+
   // upkeep effects
   for (const c of [...p.battlefield]) {
     if (c.def.upkeep) applyEffects(state, c.def.upkeep, c.owner, c, events)
@@ -1031,6 +1045,24 @@ function reduceInner(prev: GameState, action: Action): StepResult {
         me.break += card.def.breakCost
         events.push(FX('infinite', boardOf(me.id), { cardName: card.def.name, text: `BREAK +${card.def.breakCost}` }))
         pushLog(state, `Break ${me.break}/${BREAK_LIMIT}: ${card.def.name} stresses the vacuum.`, 'system')
+      }
+
+      // Renormalization: a coarse cell is one object, not many. A card zooms out when it is
+      // the only thing on your board, and still counts as coarse with one neighbour to
+      // average over. A wide board is a fine-grained one, and gets nothing.
+      if (card.def.zoom) {
+        const others = me.battlefield.filter((c) => c !== card && c.def.type !== 'Field').length
+        const gain = others === 0 ? card.def.zoom * 2 : others === 1 ? card.def.zoom : 0
+        if (gain > 0) {
+          card.buffPower += gain
+          card.buffToughness += gain
+          events.push(FX('buff', boardOf(me.id), { cardName: card.def.name, text: `ZOOM +${gain}/+${gain}` }))
+          pushLog(
+            state,
+            `${card.def.name} arrives ${others === 0 ? 'alone — a coarse cell' : 'at one neighbour'} — +${gain}/+${gain}.`,
+            me.id === 0 ? 'you' : 'them',
+          )
+        }
       }
 
       // Error Correction: a card that measures errors puts counters on you, and a

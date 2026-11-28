@@ -14,6 +14,7 @@ import { SET14 } from './set14'
 import { SET15 } from './set15'
 import { SET16 } from './set16'
 import { SET17 } from './set17'
+import { SET18 } from './set18'
 import { buildCard, validate, type Problem } from './schema'
 
 export const EXPANSION_SETS = [
@@ -32,6 +33,7 @@ export const EXPANSION_SETS = [
   { name: 'Landscape Decay', rows: SET15 },
   { name: 'Tensor Networks', rows: SET16 },
   { name: 'Error Correction', rows: SET17 },
+  { name: 'Renormalization', rows: SET18 },
 ]
 
 export const EXPANSION_CARDS: CardDef[] = EXPANSION_SETS.flatMap((s) => s.rows.map(buildCard))

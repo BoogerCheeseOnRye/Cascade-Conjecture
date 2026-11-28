@@ -1252,6 +1252,7 @@ export const SET_META: Record<string, { sigil: string; label: string; accent: st
   'Landscape Decay': { sigil: '∇', label: 'DECAY', accent: '#d9f99d' },
   'Tensor Networks': { sigil: '⊗', label: 'BOND', accent: '#5eead4' },
   'Error Correction': { sigil: '⌗', label: 'SYNDROME', accent: '#fca5a5' },
+  'Renormalization': { sigil: '⤳', label: 'ZOOM', accent: '#fdba74' },
 }
 
 const SET_FALLBACK = SET_META['Base Set']
@@ -1359,6 +1360,24 @@ function setTexture(cascade: string | undefined, ctx: Ctx): string {
         const b = pts[i + 4] ?? pts[(i + 1) % pts.length]
         s += seg(a[0], a[1], b[0], b[1], lite, 0.8, 0.14)
       }
+      return s
+    }
+    case 'Renormalization': {
+      let s = ''
+      // three scales of the same lattice, drawn at three cell sizes
+      for (let level = 0; level < 3; level++) {
+        const side = 4 - level
+        const cell = 8 + level * 9
+        const x = 22 + level * 56
+        for (let j = 0; j <= side; j++) {
+          s += seg(x, 26 + j * cell, x + side * cell, 26 + j * cell, lite, 0.6, 0.18)
+          s += seg(x + j * cell, 26, x + j * cell, 26 + side * cell, lite, 0.6, 0.18)
+        }
+        for (let j = 0; j < side; j++) {
+          for (let i = 0; i < side; i++) s += dot(x + (i + 0.5) * cell, 26 + (j + 0.5) * cell, 1.2, style.accent, 0.22)
+        }
+      }
+      s += seg(28, 86, 170, 86, lite, 0.7, 0.2)
       return s
     }
     case 'Error Correction': {

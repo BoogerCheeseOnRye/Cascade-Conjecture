@@ -458,6 +458,32 @@ export const DECKS: Deck[] = [
       ec_lt_buffer: 1,
     },
   },
+  {
+    id: 'renormalization',
+    name: 'Renormalization',
+    blurb: 'Stay narrow: every card zooms out while you have fewer permanents than the opponent, and the engine stops the moment you match them.',
+    field: 'Planck',
+    cards: {
+      field_planck: 11,
+      field_geometry: 5,
+      rg_block_spin: 3,
+      rg_kadanoff: 1,
+      rg_coarse_grained: 2,
+      rg_fixed_point: 2,
+      rg_gaussian: 2,
+      rg_relevant: 2,
+      rg_beta: 2,
+      rg_running: 2,
+      rg_universality: 1,
+      rg_wilson_fisher: 1,
+      rg_continuum: 1,
+      rg_eq_block_transform: 1,
+      rg_eq_callan: 1,
+      rg_eq_decoupling: 1,
+      rg_thm_erg: 1,
+      rg_lt_blocker: 1,
+    },
+  },
 ]
 
 export const DECK_BY_ID: Record<string, Deck> = Object.fromEntries(DECKS.map((d) => [d.id, d]))

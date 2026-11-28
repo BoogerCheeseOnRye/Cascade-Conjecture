@@ -128,6 +128,10 @@ export interface Row {
   syndrome?: number
   /** Error Correction: this arrival clears up to this much Syndrome, and cantrips if it did. */
   stabilize?: number
+  /** Renormalization: +n/+n per non-Field permanent you are behind, capped at +2n. */
+  zoom?: number
+  /** Renormalization: +n/+n each upkeep while you are behind on non-Field permanents. */
+  flow?: number
 }
 
 export function buildCard(r: Row): CardDef {
@@ -177,6 +181,8 @@ export function buildCard(r: Row): CardDef {
     contract: r.contract,
     syndrome: r.syndrome,
     stabilize: r.stabilize,
+    zoom: r.zoom,
+    flow: r.flow,
   }
 }
 
@@ -291,6 +297,14 @@ export function validate(rows: Row[], seenIds = new Set<string>()): Problem[] {
       // The cascade clears the counter at 5, so clearing more than 3 at once is a lie.
       if (!Number.isInteger(r.stabilize) || r.stabilize < 1 || r.stabilize > 3) bad(`implausible stabilize ${r.stabilize}`)
       if (r.syndrome !== undefined) bad('a card cannot both measure and stabilize')
+    }
+    if (r.zoom !== undefined) {
+      if (r.type !== 'Anomaly') bad('only an Anomaly has a body to zoom')
+      if (!Number.isInteger(r.zoom) || r.zoom < 1 || r.zoom > 3) bad(`implausible zoom ${r.zoom}`)
+    }
+    if (r.flow !== undefined) {
+      if (r.type !== 'Anomaly') bad('only an Anomaly has a body to flow')
+      if (!Number.isInteger(r.flow) || r.flow < 1 || r.flow > 2) bad(`implausible flow ${r.flow}`)
     }
     if (r.faceCost !== undefined) {
       if (r.type === 'Field') bad('a Field cannot be paid for with faces')

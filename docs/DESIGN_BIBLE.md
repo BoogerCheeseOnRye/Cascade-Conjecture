@@ -747,6 +747,75 @@ bodies are doing the work.
 The schema caps `syndrome` and `stabilize` at 3 (the cascade clears the counter at 5, so clearing
 more than 3 at once is a lie) and forbids a card doing both.
 
+### Renormalization (Set 18: Zoom, measured)
+
+Coarse-graining means describing the same system with fewer objects. This set makes that a
+board-width rule, and it is the first deck in the game that is *paid to stay narrow*:
+
+- `zoom: n` — the card arrives with **+2n/+2n when it is your only non-Field permanent**, and
+  **+n/+n with exactly one other**. Two neighbours is a fine-grained board and gets nothing.
+- `flow: n` — at your upkeep, if the card has at most one neighbour, it gains +n/+n for good.
+
+Both read *your* board, not the opponent's. Every growth set so far rewards width (adjacency,
+vertex types, colour span); this one stops paying the moment you play a third body.
+
+The first specification compared your board with the opponent's — "+n/+n for each permanent you
+are behind". It measured **42.1%** on 760 games and the reason was structural: both seats develop
+one card per turn, so the two boards grow in parallel and the gap is almost always zero. A
+comparison against a mirror is not a resource. Rewriting the trigger to your own board sparseness
+is what turned the keyword on, and it also made the deck legible: your best board is one card.
+
+This deck is pathologically sensitive to mana, which is its own lesson:
+
+| Step | Change | Result |
+| --- | --- | --- |
+| 1 | opponent-relative zoom (rarely fired) | 42.1% (760) |
+| 2 | zoom/flow read your own board sparseness | 65.7% (760) |
+| 3 | +1 mana on four zoom bodies | 47.9% (760) → **42.2%** (1520) |
+| 4 | mana reverted; three zoom 2 cards cut to zoom 1 | 60.8% (760) → **57.0%** (1520) |
+| 5 | Block Spin 2 → 3 mana | 50.7% (760) → **45.3%** (1520) |
+| 6 | Block Spin +1 toughness at 3 mana | **46.3%** (1520) |
+
+Step 5 versus step 6 is the sharpest number in this whole bible: **one mana on a three-of moved
+eleven and a half points of win rate, and one toughness moved one point back.** A deck whose cards
+are individually huge is not on a smooth curve — it is on a cliff, because the turn it can start
+deploying decides the game before any body matters. Tuning such a deck by cost is guesswork; the
+honest instrument is the statline and the payoff size, and even those are coarse.
+
+Final measurement, 1520 AI-vs-AI games, both seats, 40 seeds per opponent:
+
+| Opponent | Zoom wins | rate |
+| --- | --- | --- |
+| Quantum Foam | 35/80 | 44% |
+| Arithmetic Order | 26/80 | 33% |
+| Holographic Boundary | 37/80 | 46% |
+| Planck Entropy | 44/80 | 55% |
+| Supersymmetry Break | 41/80 | 51% |
+| String Landscape | 42/80 | 53% |
+| Brane Worlds | 38/80 | 48% |
+| Loop Quantum Gravity | 42/80 | 53% |
+| Causal Sets | 36/80 | 45% |
+| Asymptotic Safety | 34/80 | 43% |
+| Twistor Theory | 40/80 | 50% |
+| Modal HoTT | 36/80 | 45% |
+| Spin Foam | 27/80 | 34% |
+| Foam Fluctuations | 33/80 | 41% |
+| Emergent Life | 32/80 | 40% |
+| Supersymmetry Restoration | 39/80 | 49% |
+| Landscape Decay | 33/80 | 41% |
+| Tensor Networks | 44/80 | 55% |
+| Error Correction | 29/80 | 36% |
+| **overall** | **704/1520** | **46.3%** |
+
+At 46.3% it sits just inside the floor of the band, and the spread says why: it beats decks that
+give it a turn to land one big body (Planck Entropy 55%, Tensor Networks 55%, String Landscape
+53%) and loses to everything that goes wider faster (Arithmetic Order 33%, Spin Foam 34%, Error
+Correction 36%). A one-body plan blocks one attacker, and this game has always punished that. The
+set is in band, but it is the most fragile set in the project and the next pass on it should start
+from the payoff (what one coarse cell is worth) rather than from costs.
+
+The schema keeps both keywords on Anomalies, caps `zoom` at 3 and `flow` at 2.
+
 ### Draft balance (measured)
 
 Draft arms are not decks, so they get their own harness (`.scratch/draftbal.ts`): each field drafts

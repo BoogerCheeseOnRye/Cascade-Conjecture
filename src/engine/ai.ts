@@ -115,6 +115,17 @@ function scoreCard(state: GameState, card: CardInstance, meId: 0 | 1): number {
     if (state.players[meId].syndromes >= SYNDROME_CASCADE - 1) score += 12
   }
 
+  // Renormalization: a zoom is worth the gap it lands in, so a card is best when the
+  // board is already behind — and worthless when it is ahead.
+  if (def.zoom) {
+    const mine = state.players[meId].battlefield.filter((c) => c.def.type !== 'Field').length
+    score += mine === 0 ? def.zoom * 9 : mine === 1 ? def.zoom * 5 : -10
+  }
+  if (def.flow) {
+    const mine = state.players[meId].battlefield.filter((c) => c.def.type !== 'Field').length
+    score += mine <= 1 ? 7 + def.flow * 4 : -8
+  }
+
   // Modal HoTT: a body is worth what it can prove — same-cost friends.
   if (def.equal) {
     const cost = totalCost(def.cost)
