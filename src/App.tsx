@@ -4,6 +4,7 @@ import Codex from './components/Codex'
 import Draft from './components/Draft'
 import Game from './components/Game'
 import HowToPlay from './components/HowToPlay'
+import FullscreenButton from './components/FullscreenButton'
 import type { GameConfig } from './types'
 import { DECKS } from './data/decks'
 import { recordRun } from './lib/storage'
@@ -17,6 +18,8 @@ export default function App() {
   const [config, setConfig] = useState<GameConfig | null>(null)
   const [run, setRun] = useState<RunState | null>(null)
   const [howto, setHowto] = useState(false)
+  const [portrait, setPortrait] = useState(false)
+  const [rotateDismissed, setRotateDismissed] = useState(false)
 
   const startRun = (deckId: string) => {
     const next = buildRun(deckId, DECKS.map((d) => d.id))
@@ -50,8 +53,20 @@ export default function App() {
     return () => window.removeEventListener('pointerdown', wake)
   }, [])
 
+  // The duel is built for landscape: two lines of permanents plus a hand need
+  // width. Portrait phones get a hint, never a lock — dismissing it keeps the
+  // game playable, because a hard block would strand anyone who cannot rotate.
+  useEffect(() => {
+    const mq = matchMedia('(orientation: portrait) and (pointer: coarse)')
+    const sync = () => setPortrait(mq.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
+  }, [])
+
   return (
     <div className={`app${screen === 'codex' ? ' is-codex' : ''}`}>
+      <FullscreenButton />
       {/* One cached layer: the nebula, grid and stars are painted once, not
           four composited layers fighting every scroll and animation frame. */}
       <div className="bg-layer" aria-hidden="true" />
@@ -101,6 +116,22 @@ export default function App() {
       )}
 
       {howto && <HowToPlay onClose={() => setHowto(false)} />}
+
+      {config && portrait && !rotateDismissed && (
+        <div className="rotate-hint" role="dialog" aria-label="Rotate your device">
+          <div>
+            <div className="rotate-glyph" aria-hidden="true" />
+            <p className="rotate-title">Turn your phone</p>
+            <p className="rotate-sub">
+              The duel runs wide: your hand sits along the bottom and both lines of permanents stay
+              visible. Rotating also lets the board use the whole screen.
+            </p>
+            <button type="button" onClick={() => setRotateDismissed(true)}>
+              Play in portrait anyway
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

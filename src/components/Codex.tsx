@@ -213,7 +213,7 @@ function CodexDetail({ card }: { card: CardDef }) {
   const meta = FIELD_META[card.field]
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-      <CardFace card={card} size="lg" />
+      <CardFace card={card} size="xl" />
 
       <div style={{ width: '100%', marginTop: 20 }}>
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>

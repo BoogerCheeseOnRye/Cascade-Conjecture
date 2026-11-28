@@ -1,5 +1,6 @@
 import { memo } from 'react'
 import ConjectureArt, { SET_META } from '../art/ConjectureArt'
+import CardShine from './CardShine'
 import { FIELD_META, RARITY_COLOR } from '../data/cards'
 import type { CardDef, CardInstance, Cost } from '../types'
 
@@ -75,6 +76,7 @@ function CardFaceImpl({
       className={[
         SIZE_CLASS[size],
         `type-${card.type.toLowerCase()}`,
+        `rarity-${card.rarity.toLowerCase()}`,
         playable ? 'playable' : '',
         dim ? 'not-playable' : '',
         selected ? 'selected' : '',
@@ -121,6 +123,7 @@ function CardFaceImpl({
           compact={size === 'sm'}
           raster={rasterArt}
         />
+        <CardShine card={card} size={size} />
         <div className="card-art-fade" />
         {count && count > 1 ? <span className="count-badge">×{count}</span> : null}
         {instance && instance.proof > 0 ? (
