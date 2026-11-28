@@ -498,6 +498,31 @@ function cone(ctx: GenCtx, slant: number, count: number, spread: number) {
   return s + txt(100, 118, `${k} events · ${Math.round(Math.tan(Math.PI / 4 + tilt) * 45)}° cone`, ctx.lite, 8)
 }
 
+/**
+ * Redundant copies: the same imprint repeated across the environment, all fading but one, which
+ * is the copy the observer actually reads. `copies` is how many are drawn, `fade` how fast the
+ * decohered ones disappear, `tilt` skews the row.
+ */
+function copies(ctx: GenCtx, count: number, fade: number, tilt: number) {
+  let s = grid(ctx, 26, 0.02)
+  const k = Math.max(2, Math.min(9, Math.round(count)))
+  const dim = Math.max(0, Math.min(1, fade))
+  const skew = (Math.max(0, Math.min(1, tilt)) - 0.5) * 44
+  const gap = 150 / Math.max(1, k - 1)
+  const survivor = Math.floor(k / 2)
+  for (let i = 0; i < k; i++) {
+    const x = 25 + i * gap
+    const y = 66 + (skew * (i - (k - 1) / 2)) / Math.max(1, k - 1)
+    const alive = i === survivor
+    const alpha = alive ? 1 : Math.max(0.08, 0.5 - dim * 0.4 * Math.abs(i - survivor))
+    const r = alive ? 9 : 7
+    s += ring(x, y, r, ctx.c, alive ? 2.4 : 1.4, alpha)
+    s += dot(x, y, alive ? 3 : 1.8, ctx.c, alpha)
+    if (!alive) s += seg(x - r, y - r, x + r, y + r, ctx.lite, 0.8, alpha * 0.5)
+  }
+  return s + txt(100, 118, `${k} copies · 1 read`, ctx.lite, 8)
+}
+
 /** A fluctuating foam: lattice sites displaced by a fixed pseudo-random jitter. */
 function flicker(ctx: GenCtx, cells: number, jitter: number, seed: number) {
   let s = grid(ctx, 30, 0.02)
@@ -714,6 +739,8 @@ export function drawGenerative(viz: string, ctx: GenCtx): string {
       return repair(ctx, p[0] ?? 4, p[1] ?? 8, p[2] ?? 0.5)
     case 'basin':
       return basin(ctx, p[0] ?? 4, p[1] ?? 0.6, p[2] ?? 0.4)
+    case 'copy':
+      return copies(ctx, p[0] ?? 4, p[1] ?? 0.5, p[2] ?? 0.5)
     case 'cone':
       return cone(ctx, p[0] ?? 0.5, p[1] ?? 4, p[2] ?? 0.5)
     case 'type':

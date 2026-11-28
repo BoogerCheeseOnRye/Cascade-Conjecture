@@ -390,6 +390,15 @@ function checkDeaths(state: GameState, events: FxEvent[], depth = 0) {
       if (inst.def.type !== 'Anomaly') continue
       const { toughness } = statsOf(state, inst)
       if (inst.damage >= toughness) {
+        // Quantum Darwinism: the environment holds many copies of the same information, so a
+        // body with a Record left is not the last copy — it takes the blow and stays.
+        if (inst.def.redundant && inst.counters > 0) {
+          inst.counters -= 1
+          inst.damage = 0
+          events.push(FX('infinite', boardOf(inst.owner), { cardName: inst.def.name, text: `REC ${inst.counters}` }))
+          pushLog(state, `${inst.def.name} loses a redundant copy and survives.`, 'system')
+          continue
+        }
         const where = state.players.findIndex((pl) => pl.id === p.id) as 0 | 1
         const dead = inst
         state.players[where].battlefield = state.players[where].battlefield.filter((c) => c.uid !== dead.uid)
@@ -397,6 +406,8 @@ function checkDeaths(state: GameState, events: FxEvent[], depth = 0) {
         events.push(FX('death', boardOf(dead.owner), { cardName: dead.def.name, big: true }))
         pushLog(state, `${dead.def.name} collapses.`, 'kill')
         if (dead.def.onDeath) applyEffects(state, dead.def.onDeath, dead.owner, dead, events)
+        // The body decohered, but the record of it was spread through the environment.
+        if (dead.def.redundant) drawCards(state, dead.owner, 1, events)
         died = true
       }
     }
@@ -1069,6 +1080,20 @@ function reduceInner(prev: GameState, action: Action): StepResult {
             `${card.def.name} arrives ${others === 0 ? 'alone — a coarse cell' : 'at one neighbour'} — +${gain}/+${gain}.`,
             me.id === 0 ? 'you' : 'them',
           )
+        }
+      }
+
+      // Quantum Darwinism: a state that has been copied into the environment arrives with
+      // Record counters — the copies that let the same information be read more than once.
+      if (card.def.redundant) {
+        // The armour is paid for in body: every Record costs one point of toughness, since
+        // a body that cannot be killed once does not need to be big.
+        card.counters += card.def.redundant
+        // Every copy is paid for in body. The price can never take a body below 1 toughness,
+        // or it would kill itself on arrival and spend its own records trying to survive.
+        {
+          const price = Math.min(card.def.redundant, Math.max(0, (card.def.toughness ?? 1) - 1))
+          card.buffToughness -= price
         }
       }
 

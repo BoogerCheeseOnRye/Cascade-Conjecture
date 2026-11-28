@@ -1053,6 +1053,96 @@ The schema allows one of `cone` or `breach` per card, never both, and caps the d
 set's harness had to re-find its target by `uid` after the play, and the first run of all six
 damage tests failed for exactly that reason while the engine was already correct.
 
+### Quantum Darwinism (Set 22: Redundancy, measured)
+
+A quantum state becomes classical by being copied into the environment. This set makes the copies
+physical armour:
+
+- `redundant: n` — the card arrives with n **Record** counters, at a price of n toughness. A
+  Record absorbs one lethal hit: the body loses the copy, loses its damage, and stays. When the
+  last copy goes the body decoheres — and because the record was already spread through the
+  environment, **you draw a card**.
+
+**The keyword was worth 38 points, and the deck underneath was already fine.** The strip-down:
+
+| Experiment | Result |
+| --- | --- |
+| no redundancy at all | 51.3% (460) |
+| redundancy, free | 89.8% (460) |
+
+So nearly everything above 51 is the armour, and the whole problem is pricing a Record. Four
+prices were tried, and two of them produced bugs rather than answers.
+
+| Step | Change | Result |
+| --- | --- | --- |
+| 1 | armour free | 89.8% (460) |
+| 2 | one Record fades at each upkeep | 89.3% (460) — no effect |
+| 3 | −1 power *and* toughness per Record | 32.6% (460) |
+| 4 | −1 toughness per Record, +1 mana | 48.7% (460) → 44.4% (1840) |
+| 5 | the toughness price applies only from two Records up | 53.3% (460) → 48.9% (1840) |
+| 6 | **bug**: a 2/3 with three Records arrived at 0 toughness | 65.4% (460) after the clamp |
+| 7 | price charged on every Record | 64.8% (460) |
+| 8 | +2 mana total | 41.3% (460) |
+| 9 | back to +1 mana, 12 Fields, six cards cut from two Records to one | 58.3% (460) |
+| 10 | −1 power across the set | 38.5% (460) |
+| 11 | two big bodies swapped for Equations | 55.0% (460) → 43.6% (1840) |
+| 12 | 13 Fields | **51.2%** (1840) |
+
+**Step 6 is a real bug that I measured through.** The price was `−n toughness`, so a 2/3 body with
+three Records arrived at zero toughness: `checkDeaths` saw `damage >= toughness` at once, spent a
+Record, reset the damage, saw it again, and ate all three on arrival. The harness caught it — the
+card arrived with two Records instead of three. The fix is a clamp, so the price can never take a
+body below 1 toughness, and the deck jumped 48.9% → 65.4% the moment the cards stopped killing
+themselves. *A cost that can zero a stat is not a price, it is a death trigger.*
+
+**Step 10 is the sharpest sensitivity in the project.** One point of power off every body cost
+**twenty points** of win rate (58.3% → 38.5%); one point of toughness off every body had cost
+almost nothing. In a deck whose plan is to be unkillable, power is the clock — toughness only
+decides how long the opponent needs, and the opponent's clock is not the one that ends the game.
+
+**Steps 11 and 12 are a sampling warning.** The same deck measured 55.0% at 460 games and 43.6% at
+1840; the build after it measured 64.8% at 460 and 51.2% at 1840. Every small-sample row in this
+table is optimistic by five to eleven points, which is wider than the target band. **For this deck,
+only 40-seed runs count**, and the ladder is best read as directions rather than values.
+
+Final measurement, 1840 AI-vs-AI games (23 opponents, both seats, 40 seeds per opponent):
+
+| Opponent | Records wins | rate |
+| --- | --- | --- |
+| Quantum Foam | 31/80 | 39% |
+| Arithmetic Order | 38/80 | 48% |
+| Holographic Boundary | 27/80 | 34% |
+| Planck Entropy | 49/80 | 61% |
+| Supersymmetry Break | 37/80 | 46% |
+| String Landscape | 36/80 | 45% |
+| Brane Worlds | 38/80 | 48% |
+| Loop Quantum Gravity | 37/80 | 46% |
+| Causal Sets | 45/80 | 56% |
+| Asymptotic Safety | 45/80 | 56% |
+| Twistor Theory | 46/80 | 57% |
+| Modal HoTT | 49/80 | 61% |
+| Spin Foam | 37/80 | 46% |
+| Foam Fluctuations | 54/80 | 68% |
+| Emergent Life | 32/80 | 40% |
+| Supersymmetry Restoration | 43/80 | 54% |
+| Landscape Decay | 45/80 | 56% |
+| Tensor Networks | 50/80 | 63% |
+| Error Correction | 40/80 | 50% |
+| Renormalization | 42/80 | 53% |
+| Cartan Geometry | 27/80 | 34% |
+| Modal Type Theory | 39/80 | 49% |
+| Causal Dynamics | 56/80 | 70% |
+| **overall** | **943/1840** | **51.2%** |
+
+The spread goes from 34% to 70%, and the split is what the mechanic predicts: it beats decks that give it time to set up a wall of records (Causal Dynamics 70%, Foam Fluctuations 68%, Tensor Networks 63%, Planck Entropy 61%, Modal HoTT 61%) and loses to decks that put several bodies on the board before the wall exists (Holographic Boundary 34%, Cartan Geometry 34%, Quantum Foam 39%, Emergent Life 40%) — because a Record absorbs one hit, and two attackers in one turn are two hits.
+
+The schema keeps `redundant` on Anomalies and caps it at 3; the engine resets damage when a Record
+is spent rather than healing it, and draws the card at decoherence rather than at the shield.
+
+**The rule that was cut:** Records fading one per upkeep. It measured 89.8% → 89.3%, and a rule
+that costs nothing but bookkeeping is worse than no rule at all — the same treatment Set 19's
+upkeep untap got.
+
 ### Draft balance (measured)
 
 Draft arms are not decks, so they get their own harness (`.scratch/draftbal.ts`): each field drafts

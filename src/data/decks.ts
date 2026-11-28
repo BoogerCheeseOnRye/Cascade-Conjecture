@@ -561,6 +561,32 @@ export const DECKS: Deck[] = [
       cd_lt_detector: 1,
     },
   },
+  {
+    id: 'quantum_darwinism',
+    name: 'Quantum Darwinism',
+    blurb: 'Copies of the same information keep a body alive: a Record absorbs a lethal hit, and when the last copy goes the state decoheres and hands you a card.',
+    field: 'Quantum',
+    cards: {
+      field_quantum: 13,
+      qd_imprint: 4,
+      qd_fragment: 3,
+      qd_replica: 2,
+      qd_witness_record: 2,
+      qd_pointer_state: 2,
+      qd_environment: 1,
+      qd_redundant_copy: 1,
+      qd_survivor: 2,
+      qd_subsystem: 2,
+      qd_decohered_state: 1,
+      qd_eq_decoherence_rate: 1,
+      qd_eq_mutual_info: 1,
+      qd_eq_redundancy: 1,
+      qd_eq_partial_trace: 1,
+      qd_thm_objectivity: 1,
+      qd_lt_record_reader: 1,
+      qd_lt_pointer_meter: 1,
+    },
+  },
 ]
 
 export const DECK_BY_ID: Record<string, Deck> = Object.fromEntries(DECKS.map((d) => [d.id, d]))

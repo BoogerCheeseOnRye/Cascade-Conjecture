@@ -149,6 +149,8 @@ export interface CardDef {
   cone?: number
   /** Causal Dynamics: this arrival strikes the furthest enemy Anomaly — a cone breach. */
   breach?: number
+  /** Quantum Darwinism: arrives with this many Record counters; each one absorbs a lethal hit. */
+  redundant?: number
 }
 
 export interface CardInstance {

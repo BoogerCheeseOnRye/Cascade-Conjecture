@@ -126,6 +126,9 @@ function scoreCard(state: GameState, card: CardInstance, meId: 0 | 1): number {
     score += mine <= 1 ? 7 + def.flow * 4 : -8
   }
 
+  // Quantum Darwinism: a Record is a hit the opponent has to spend twice.
+  if (def.redundant) score += 4 * def.redundant
+
   // Causal Dynamics: cone damage is worth more when it clears the front and less when the
   // opponent has nothing in reach (then it is a face hit).
   if (def.cone || def.breach) {

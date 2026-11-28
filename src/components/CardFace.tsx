@@ -280,6 +280,11 @@ function CardFaceImpl({
               BREACH {card.breach}
             </span>
           ) : null}
+          {card.redundant ? (
+            <span className="kw" style={{ color: meta.color }}>
+              REDUN {card.redundant}
+            </span>
+          ) : null}
           {card.encode ? (
             <span className="kw" style={{ color: '#67e8f9' }}>
               ENC
@@ -296,6 +301,12 @@ function CardFaceImpl({
             </span>
           ) : null}
         </span>
+
+        {instance && card.redundant ? (
+          <span className="flux-pip" title="Redundant copies left">
+            ≡{instance.counters}
+          </span>
+        ) : null}
 
         {instance && instance.fluct > 0 ? (
           <span className="flux-pip" title="Fluctuation counters left">

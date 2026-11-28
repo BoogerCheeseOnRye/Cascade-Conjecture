@@ -140,6 +140,8 @@ export interface Row {
   cone?: number
   /** Causal Dynamics: damage to the furthest enemy Anomaly on arrival. */
   breach?: number
+  /** Quantum Darwinism: Record counters that each absorb one lethal hit. */
+  redundant?: number
 }
 
 export function buildCard(r: Row): CardDef {
@@ -195,6 +197,7 @@ export function buildCard(r: Row): CardDef {
     prove: r.prove,
     cone: r.cone,
     breach: r.breach,
+    redundant: r.redundant,
   }
 }
 
@@ -317,6 +320,11 @@ export function validate(rows: Row[], seenIds = new Set<string>()): Problem[] {
     if (r.flow !== undefined) {
       if (r.type !== 'Anomaly') bad('only an Anomaly has a body to flow')
       if (!Number.isInteger(r.flow) || r.flow < 1 || r.flow > 2) bad(`implausible flow ${r.flow}`)
+    }
+    if (r.redundant !== undefined) {
+      if (r.type !== 'Anomaly') bad('only an Anomaly can be copied into the environment')
+      // Three records is a card that must be killed four times.
+      if (!Number.isInteger(r.redundant) || r.redundant < 1 || r.redundant > 3) bad(`implausible redundant ${r.redundant}`)
     }
     if (r.cone !== undefined || r.breach !== undefined) {
       if (r.type === 'Field') bad('a Field does not reach anything')

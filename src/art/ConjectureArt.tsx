@@ -1256,6 +1256,7 @@ export const SET_META: Record<string, { sigil: string; label: string; accent: st
   'Cartan Geometry': { sigil: '⌐', label: 'FRAME', accent: '#a5b4fc' },
   'Modal Type Theory': { sigil: '⊢', label: 'PROVE', accent: '#fca5a5' },
   'Causal Dynamics': { sigil: '◺', label: 'CONE', accent: '#7dd3fc' },
+  'Quantum Darwinism': { sigil: '≡', label: 'RECORD', accent: '#86efac' },
 }
 
 const SET_FALLBACK = SET_META['Base Set']
@@ -1362,6 +1363,17 @@ function setTexture(cascade: string | undefined, ctx: Ctx): string {
         const a = pts[i]
         const b = pts[i + 4] ?? pts[(i + 1) % pts.length]
         s += seg(a[0], a[1], b[0], b[1], lite, 0.8, 0.14)
+      }
+      return s
+    }
+    case 'Quantum Darwinism': {
+      let s = ''
+      for (let i = 0; i < 5; i++) {
+        const x = 34 + i * 33
+        const alive = i === 2
+        s += ring(x, 66, alive ? 9 : 6, style.accent, alive ? 1.4 : 0.8, alive ? 0.4 : 0.18)
+        s += dot(x, 66, alive ? 2.4 : 1.6, style.accent, alive ? 0.6 : 0.25)
+        if (!alive) s += seg(x - 6, 60, x + 6, 72, lite, 0.6, 0.15)
       }
       return s
     }
