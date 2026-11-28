@@ -433,7 +433,7 @@ function proof(ctx: GenCtx, depth: number, width: number, lean: number) {
   const rules = Math.max(2, Math.min(5, Math.round(depth)))
   const spread = 0.3 + 0.65 * Math.max(0, Math.min(1, width))
   const leanN = (Math.max(0, Math.min(1, lean)) - 0.5) * 30
-  const baseY = 108
+  const baseY = 110
   const rows: [number, number][][] = []
   for (let l = 0; l <= rules; l++) {
     const count = Math.max(1, Math.min(5, l + 1))
@@ -452,15 +452,15 @@ function proof(ctx: GenCtx, depth: number, width: number, lean: number) {
     for (const [ux, uy] of rows[l + 1]) {
       let best = lower[0]
       for (const n of lower) if (Math.abs(n[0] - ux) < Math.abs(best[0] - ux)) best = n
-      s += seg(ux, uy, best[0], best[1], ctx.lite, 1, 0.45)
+      s += seg(ux, uy, best[0], best[1], ctx.lite, 1.4, 0.45)
     }
   }
   // the bars and the terms
   for (let l = 0; l < rows.length; l++) {
     for (const [x, y] of rows[l]) {
-      const halfBar = l === rows.length - 1 ? 14 : 9 + l * 1.5
+      const halfBar = l === rows.length - 1 ? 22 : 11 + l * 2
       s += seg(x - halfBar, y - 2, x + halfBar, y - 2, ctx.c, l === rows.length - 1 ? 2.4 : 1.5, l === rows.length - 1 ? 1 : 0.8)
-      s += dot(x, y + 3, 2.4, ctx.c, 0.85)
+      s += dot(x, y + 3, l === rows.length - 1 ? 4 : 3, ctx.c, 0.9)
     }
   }
   return s + txt(102, 118, `⊢ ${rules} rules`, ctx.lite, 8)
