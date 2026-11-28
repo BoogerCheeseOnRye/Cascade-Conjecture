@@ -168,9 +168,22 @@ writes (schema lives in controlled server code), and one published site slot per
   published odds. Deterministic paid packs (route 1) avoid this completely. If random packs are ever
   sold, publish exact odds in the UI and gate by age.
 - **Tax and merchant of record.** Selling digital goods worldwide means VAT/GST registration in many
-  jurisdictions. Use a merchant of record (Paddle or Lemon Squeezy) rather than raw Stripe unless you
-  are prepared to file in every country. This is a business step, not a code step, and it cannot be
-  done from this workspace.
+  jurisdictions. A merchant of record takes that over; list prices as of late 2026, on a $10 sale:
+
+  | Route | Is MoR | Fee on $10 | You keep |
+  | --- | --- | --- | --- |
+  | Plain Stripe | no — you are the seller | 2.9% + 30¢ | $9.41 |
+  | Stripe Managed Payments | yes | 2.9% + 30¢ + 3.5% | $9.06 |
+  | Paddle | yes | 5% + 50¢ | $9.00 |
+  | Lemon Squeezy | yes | 5% + 50¢ | $9.00 |
+
+  **Recommendation: Paddle.** It is the only one of these that publishes custom pricing for
+  low-value products (relevant if a pack sells for $1.99, where 5% + 50¢ is 30% of the sale), and
+  Lemon Squeezy — the usual alternative — **stops processing on 31 March 2027**, so building against
+  it now means migrating later. Plain Stripe is the cheapest per sale until the first tax
+  registration, at which point the 3% saved is not worth the filing.
+
+  This is a business step, not a code step, and it cannot be done from this workspace.
 - **Ads need consent and an age story.** Ad networks require a CMP for EU traffic, and none of the
   mainstream ones will serve ads alongside content aimed at under-13s. A card game with no chat is
   well placed here — keep it that way.
@@ -215,3 +228,6 @@ writes (schema lives in controlled server code), and one published site slot per
 - GameAnalytics, *Ad ARPDAU is rising* (Nov 2026) — https://www.gameanalytics.com/blog/ad-arpdau-is-rising-2026
 - AppFollow, *Mobile Game Ads: 7 Ad Formats, eCPM Ranges* — https://appfollow.io/blog/mobile-game-ads-formats-monetization
 - Mistplay, *Mobile ads eCPM* — https://business.mistplay.com/resources/mobile-ads-ecpm
+- remwm, *Merchant of record explained* (fees as published Nov 2026) — https://remwm.com/payments/merchant-of-record
+- Startupik, *Paddle vs Stripe Managed Payments vs Lemon Squeezy* (notes Lemon Squeezy stops processing 31 Mar 2027) — https://startupik.com/merchant-of-record-for-saas-startups/
+- Paddle, *How Paddle handles VAT on your behalf* — https://www.paddle.com/help/sell/tax/how-paddle-handles-vat-on-your-behalf
