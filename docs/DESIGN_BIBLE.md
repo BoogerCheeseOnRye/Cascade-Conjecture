@@ -362,6 +362,55 @@ leaving the mechanic untouched, walked it down 58.6 → 55.6 → **53.2%**. The 
 (48–66%) because Planck Entropy and Supersymmetry both play long, grindy games where a vertex board
 has time to assemble — that is a design fact about the matchup, not a bug in the card.
 
+### Foam Fluctuations (Set 12: Flux, measured)
+
+The foam is never still: a virtual pair borrows energy, exists, and pays it back. Set 12 makes
+that disposable and explicit:
+
+- `fluct: n` — the card arrives with `n` fluctuation counters and **+1/+1 for each**, loses one at the
+  start of each of your turns, and at zero falls into the graveyard, firing its `death` effect.
+- `steady` — while you control a steady card, **none** of your counters decay. Three cards in the
+  deck hold the loan open; without one, every body is on a clock.
+
+Pricing rule for the set: a fluctuation body is priced on its **average** size, not its arrival size.
+A 2-drop with `fluct 2` reads 4/4 on arrival, 3/3 the turn after, then it is gone — so its base body
+sits *above* the cost curve, which is the opposite of every earlier set.
+
+Balance, 1040 AI-vs-AI games, both seats, 40 seeds per opponent:
+
+| Opponent | Flux wins | rate |
+| --- | --- | --- |
+| Quantum Foam | 26/80 | 33% |
+| Arithmetic Order | 23/80 | 29% |
+| Holographic Boundary | 31/80 | 39% |
+| Planck Entropy | 41/80 | 51% |
+| Supersymmetry Break | 36/80 | 45% |
+| String Landscape | 45/80 | 56% |
+| Brane Worlds | 48/80 | 60% |
+| Loop Quantum Gravity | 52/80 | 65% |
+| Causal Sets | 35/80 | 44% |
+| Asymptotic Safety | 37/80 | 46% |
+| Twistor Theory | 44/80 | 55% |
+| Modal HoTT | 53/80 | 66% |
+| Spin Foam | 33/80 | 41% |
+| **overall** | **504/1040** | **48.5%** |
+
+The first build measured **33.8%**, and two engine-level causes were found before any card was
+re-priced — both are rules, not numbers:
+
+1. **Shrinking retro-killed.** Toughness falls with the counters, so a fluctuation that had taken chip
+damage at its larger size *died to its own arithmetic* the moment it decayed. Now damage sheds with
+the counters: it fades instead of dying.
+2. **A parting effect with no legal target hit the player.** `damageAnomaly` with an empty enemy board
+falls through to player damage, so a fading card's `death` trigger could burn its own controller for
+2 Coherence. In Set 12 every such card now reads as reach, and the fall-through is documented as
+intended (it is how "damage" effects already behave).
+
+With those two rules fixed the deck measured **48.5%** with bodies untouched; the further re-price
+(peak size above curve, since average size is what a deck pays for) is what closed the last points.
+The spread is the widest of any set (29–66%): a tempo deck that loses its clock loses hard, and
+Arithmetic Order and Quantum Foam both punish small bodies efficiently.
+
 ### Draft balance (measured)
 
 Draft arms are not decks, so they get their own harness (`.scratch/draftbal.ts`): each field drafts

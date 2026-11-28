@@ -117,6 +117,10 @@ export interface CardDef {
   vertex?: number
   /** Spin Foam: taps this many untapped Lab Techs/Theorems you control to arrive. */
   faceCost?: number
+  /** Foam Fluctuations: arrives with this many fluctuation counters, +1/+1 each, decaying. */
+  fluct?: number
+  /** Foam Fluctuations: while you control this, your cards keep their fluctuation counters. */
+  steady?: boolean
 }
 
 export interface CardInstance {
@@ -129,6 +133,8 @@ export interface CardInstance {
   buffPower: number
   buffToughness: number
   counters: number
+  /** Foam Fluctuations: remaining borrowed energy; the card fades at zero. */
+  fluct: number
   /** Encode/Decode currency, separate from Entropy counters. */
   proof: number
   frozen: boolean

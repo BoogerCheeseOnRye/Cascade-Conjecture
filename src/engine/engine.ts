@@ -35,6 +35,7 @@ export function makeCard(def: CardDef, owner: 0 | 1): CardInstance {
     buffPower: 0,
     buffToughness: 0,
     counters: 0,
+    fluct: 0,
     proof: 0,
     frozen: false,
   }
@@ -98,6 +99,11 @@ export function statsOf(state: GameState, inst: CardInstance): { power: number; 
   if (inst.def.scaled) {
     power += mine.scale
     toughness += mine.scale
+  }
+  // Foam Fluctuations: borrowed energy is real body, and it leaks.
+  if (inst.fluct > 0) {
+    power += inst.fluct
+    toughness += inst.fluct
   }
   // Spin Foam: a vertex's amplitude is the number of kinds of thing meeting at it.
   if (inst.def.vertex) {
@@ -612,6 +618,26 @@ function startTurn(state: GameState, events: FxEvent[]) {
   pushLog(state, `— Turn ${state.turn} · ${p.name} —`, p.id === 0 ? 'you' : 'them')
   drawCards(state, p.id, 1, events)
 
+  // Foam Fluctuations: borrowed energy leaks one counter per turn, and at zero the
+  // card falls back into the vacuum. A steady card holds the loan open.
+  const steady = p.battlefield.some((c) => c.def.steady)
+  for (const c of [...p.battlefield]) {
+    if (!c.def.fluct || c.fluct <= 0 || steady) continue
+    c.fluct -= 1
+    // Shrinking must not retro-kill: damage taken at the larger body size sheds
+    // with the counters, so a fluctuation fades rather than dying to arithmetic.
+    c.damage = Math.max(0, c.damage - 1)
+    if (c.fluct > 0) {
+      pushLog(state, `${c.def.name} loses a fluctuation (${c.fluct} left).`, 'system')
+      continue
+    }
+    p.battlefield = p.battlefield.filter((x) => x.uid !== c.uid)
+    p.graveyard.push(c)
+    events.push(FX('death', boardOf(c.owner), { cardName: c.def.name }))
+    pushLog(state, `${c.def.name} fluctuates back into the vacuum.`, 'kill')
+    if (c.def.onDeath) applyEffects(state, c.def.onDeath, c.owner, c, events)
+  }
+
   // entropy counters
   for (const c of [...p.battlefield]) {
     if (!c.def.entropy) continue
@@ -848,6 +874,17 @@ function reduceInner(prev: GameState, action: Action): StepResult {
         me.area += card.def.area
         events.push(FX('infinite', boardOf(me.id), { cardName: card.def.name, text: `AREA +${card.def.area}` }))
         pushLog(state, `${card.def.name} banks ${card.def.area} Area (${me.area} total).`, me.id === 0 ? 'you' : 'them')
+      }
+
+      // Foam Fluctuations: the body is borrowed, and the loan comes due each turn.
+      if (card.def.fluct) {
+        card.fluct = card.def.fluct
+        events.push(FX('buff', boardOf(me.id), { cardName: card.def.name, text: `FLUX ${card.fluct}` }))
+        pushLog(
+          state,
+          `${card.def.name} fluctuates in with ${card.fluct} counter${card.fluct > 1 ? 's' : ''}.`,
+          me.id === 0 ? 'you' : 'them',
+        )
       }
 
       // Twistor Theory: an incident twistor draws a line to one card of its colour.

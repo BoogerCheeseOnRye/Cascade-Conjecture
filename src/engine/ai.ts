@@ -53,6 +53,11 @@ function scoreCard(state: GameState, card: CardInstance, meId: 0 | 1): number {
     score += Math.min(def.vertex, kinds.size) * 6
   }
   if (def.faceCost) score += faceReady(state.players[meId], def) ? 4 : -20
+  // Foam Fluctuations: borrowed body is tempo now, and a steady card keeps it.
+  if (def.fluct) score += def.fluct * 3
+  if (def.steady) {
+    score += state.players[meId].battlefield.some((c) => c.def.fluct) ? 9 : 1
+  }
 
   // Modal HoTT: a body is worth what it can prove — same-cost friends.
   if (def.equal) {

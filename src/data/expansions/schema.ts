@@ -108,6 +108,10 @@ export interface Row {
   vertex?: number
   /** Spin Foam: taps this many of your untapped Lab Techs/Theorems. */
   faceCost?: number
+  /** Foam Fluctuations: fluctuation counters on arrival, +1/+1 each, decaying. */
+  fluct?: number
+  /** Foam Fluctuations: while you control this, counters do not decay. */
+  steady?: boolean
 }
 
 export function buildCard(r: Row): CardDef {
@@ -147,6 +151,8 @@ export function buildCard(r: Row): CardDef {
     equal: r.equal,
     vertex: r.vertex,
     faceCost: r.faceCost,
+    fluct: r.fluct,
+    steady: r.steady,
   }
 }
 
@@ -214,6 +220,14 @@ export function validate(rows: Row[], seenIds = new Set<string>()): Problem[] {
     if (r.vertex !== undefined) {
       if (r.type !== 'Anomaly') bad('a vertex only applies to Anomalies')
       if (!Number.isInteger(r.vertex) || r.vertex < 1 || r.vertex > 3) bad(`implausible vertex ${r.vertex}`)
+    }
+    if (r.fluct !== undefined) {
+      if (r.type !== 'Anomaly') bad('fluctuations only apply to Anomalies')
+      if (!Number.isInteger(r.fluct) || r.fluct < 1 || r.fluct > 4) bad(`implausible fluct ${r.fluct}`)
+    }
+    if (r.steady !== undefined && r.steady) {
+      if (r.type !== 'Theorem' && r.type !== 'LabTech') bad('only support can be steady')
+      if (r.fluct !== undefined) bad('a steady card cannot also fluctuate')
     }
     if (r.faceCost !== undefined) {
       if (r.type === 'Field') bad('a Field cannot be paid for with faces')

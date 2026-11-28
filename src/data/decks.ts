@@ -305,6 +305,31 @@ export const DECKS: Deck[] = [
       sf_foam_vertex: 1,
     },
   },
+  {
+    id: 'fluctuations',
+    name: 'Foam Fluctuations',
+    blurb: 'The cheapest bodies in the game, each one on a countdown. Hold the clock still with one steady card, or spend them fast.',
+    field: 'Quantum',
+    cards: {
+      field_quantum: 12,
+      field_planck: 4,
+      ff_bubble: 3,
+      ff_ripple: 2,
+      ff_fluctuation: 3,
+      ff_virtual_pair: 2,
+      ff_jitter: 2,
+      ff_instanton: 1,
+      ff_tunnelling: 2,
+      ff_zero_point: 1,
+      ff_eternal: 1,
+      ff_lt_stabilizer: 2,
+      ff_thm_steady: 1,
+      ff_eq_pair: 1,
+      ff_eq_annihilate: 1,
+      ff_eq_resonance: 1,
+      ff_eq_damping: 1,
+    },
+  },
 ]
 
 export const DECK_BY_ID: Record<string, Deck> = Object.fromEntries(DECKS.map((d) => [d.id, d]))

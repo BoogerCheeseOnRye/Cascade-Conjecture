@@ -1246,6 +1246,7 @@ export const SET_META: Record<string, { sigil: string; label: string; accent: st
   'Twistor Theory': { sigil: '✧', label: 'INCIDENCE', accent: '#22d3ee' },
   'Modal HoTT': { sigil: '≡', label: 'PATH', accent: '#a3e635' },
   'Spin Foam': { sigil: '✦', label: 'AMPLITUDE', accent: '#818cf8' },
+  'Foam Fluctuations': { sigil: '~', label: 'FLUX', accent: '#22d3ee' },
 }
 
 const SET_FALLBACK = SET_META['Base Set']
@@ -1332,6 +1333,18 @@ function setTexture(cascade: string | undefined, ctx: Ctx): string {
       for (const [x, y] of pts) {
         const down = pts.find(([px, py]) => py > y && Math.abs(px - x) < 13)
         if (down) s += seg(x, y, down[0], down[1], lite, 0.5, 0.1)
+      }
+      return s
+    }
+    case 'Foam Fluctuations': {
+      let s = ''
+      let r = 41
+      for (let i = 0; i < 120; i++) {
+        r = (r * 16807) % 2147483647
+        const x = (r / 2147483647) * 180 + 10
+        r = (r * 16807) % 2147483647
+        const y = (r / 2147483647) * 104 + 8
+        s += dot(x, y, i % 9 === 0 ? 1.6 : 0.9, i % 9 === 0 ? style.accent : lite, i % 9 === 0 ? 0.5 : 0.28)
       }
       return s
     }

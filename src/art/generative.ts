@@ -264,6 +264,31 @@ function braid(ctx: GenCtx, strands: number, crossings: number, phase: number) {
   return s + txt(100, 112, `${k} strands · ${c} crossings`, ctx.lite, 8)
 }
 
+/** A fluctuating foam: lattice sites displaced by a fixed pseudo-random jitter. */
+function flicker(ctx: GenCtx, cells: number, jitter: number, seed: number) {
+  let s = grid(ctx, 30, 0.02)
+  const k = Math.max(2, Math.min(6, Math.round(cells)))
+  const j = Math.max(0, Math.min(1, jitter))
+  let r = Math.round(seed * 1000) || 7
+  const rnd = () => {
+    r = (r * 16807) % 2147483647
+    return r / 2147483647
+  }
+  const stepX = 156 / k
+  const stepY = 92 / Math.max(2, k - 1)
+  for (let i = 0; i <= k; i++) {
+    for (let row = 0; row < k; row++) {
+      const x0 = 22 + i * stepX
+      const y0 = 16 + row * stepY
+      const dx = (rnd() - 0.5) * 24 * j
+      const dy = (rnd() - 0.5) * 24 * j
+      s += seg(x0, y0, x0 + dx, y0 + dy, ctx.lite, 0.8, 0.32)
+      s += dot(x0 + dx, y0 + dy, 1.3 + rnd() * 1.7, ctx.c, 0.75)
+    }
+  }
+  return s + txt(100, 118, `⟨Δx²⟩ ${n(j)}`, ctx.lite, 8)
+}
+
 /** A spin-foam vertex: spokes to a central node, faces stitched between them. */
 function foam(ctx: GenCtx, nodes: number, valence: number, curvature: number) {
   let s = grid(ctx, 30, 0.02)
@@ -333,6 +358,8 @@ export function drawGenerative(viz: string, ctx: GenCtx): string {
       return braid(ctx, p[0] ?? 3, p[1] ?? 3, p[2] ?? 0.3)
     case 'foam':
       return foam(ctx, p[0] ?? 3, p[1] ?? 5, p[2] ?? 0.3)
+    case 'flicker':
+      return flicker(ctx, p[0] ?? 3, p[1] ?? 0.4, p[2] ?? 0.3)
     default:
       return grid(ctx, 20, 0.06) + txt(100, 62, '?', ctx.c, 18, 0.6)
   }

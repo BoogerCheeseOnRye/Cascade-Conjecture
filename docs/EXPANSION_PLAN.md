@@ -84,6 +84,7 @@ Twelve families cover the corpus's recurring objects:
 | `fibration` | base, fibre, twist | bundle with twisted fibres | Cartan Geometry, Twistor |
 | `hierarchy` | levels, ratio, spread | asymptotic-safety scale tower | Asymptotic Safety |
 | `braid` | strands, crossings, phase | anyon braid | Modal HoTT, Spin Foam |
+| `flicker` | cells, jitter, seed | lattice sites displaced by a fixed pseudo-random jitter | Foam Fluctuations |
 | `foam` | nodes, valence, curvature | spin-foam vertex | Loop Quantum Gravity |
 | `horizon` | rings, temp, evaporation | horizon with Hawking rings | Eternal Inflation |
 | `ladder` | rungs, offset, width | operator / creation ladder | String Landscape |
@@ -100,8 +101,8 @@ key, so the codex's virtualised scrolling is unaffected.
 
 ## 4. Set table
 
-Mechanics are the report's counters with their failure thresholds. "Status" is honest: sets 3–11
-exist and are measured; 12–24 are still plans.
+Mechanics are the report's counters with their failure thresholds. "Status" is honest: sets 3–12
+exist and are measured; 13–24 are still plans.
 
 | # | Set | Field focus | Core mechanic | Counter → failure | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -117,7 +118,7 @@ exist and are measured; 12–24 are still plans.
 | 9 | Twistor Theory | Geometry | Incidence: card pairs form a twistor line | Incidence | **30 cards + mechanic shipped; 54.6%** |
 | 10 | Modal HoTT | Arithmetic | Path types: identity proofs that copy/move | Path | **30 cards + mechanic shipped; 50.6%** |
 | 11 | Spin Foam | Quantum | Vertex amplitudes; faces pay for effects | Amplitude | **30 cards + mechanic shipped; 53.2%** |
-| 12 | Foam Fluctuations | Quantum | Bubble nucleation; tokens that decay | Nucleation | planned |
+| 12 | Foam Fluctuations | Quantum | Bubble nucleation; tokens that decay | Nucleus | **30 cards + mechanic shipped; 48.5%** |
 | 13 | Emergent Life | Relativity | Cellular automaton growth on your board | Entropy cost | planned |
 | 14 | Supersymmetry Restoration | Planck | Repair Break counters for a burst | Break (spent) | planned |
 | 15 | Landscape Decay | Planck | Vacuum decay waves across lanes | Vacua | planned |
@@ -139,7 +140,7 @@ exist and are measured; 12–24 are still plans.
 
 **P0 — pipeline (done).**
 Compact schema, builder, validator, generative art (12 families scaffolded, 7 implemented: lattice,
-flow, brane, graph, spectrum, orbit, hierarchy, fibration, braid, foam),
+flow, brane, graph, spectrum, orbit, hierarchy, fibration, braid, foam, flicker),
 Set 3's 30 cards authored and playable, unique-art guard extended to generated keys.
 *Done:* `check:cards` passes (98 cards, 98 ids, 98 graphics), `uniqueart` passes (98 unique images),
 codex shows `98 / 98`, build clean at 321 KB JS / 104 KB gzip. 30 Set 3 cards are authored, playable
@@ -155,7 +156,7 @@ values a pairing at +9 and refuses to volunteer the third Break.
 68 are untouched, so their balance is unaffected. `check:cards` now also fails a deck that cannot pay
 its own colour costs — the bug that had this deck at 1.6%.
 
-**P2 — Sets 4–11.**
+**P2 — Sets 4–12.**
 One set per iteration: data, art params, mechanic, tests, measurement. Each ends with the same
 checklist. New mechanics must be additive — no edits to the base 68.
 
@@ -201,6 +202,13 @@ build **64.9%**, because +1/+1 per same-cost friend doubled the bonus on 2-drops
 cannot be paid), which is the first mechanic that wants support cards to stay on the board. 30 cards,
 the `spin_foam` deck, codex `338 / 338`, unique art `338/338`, a `foam` art family. First build
 **58.6%**, body trims to curve landed **53.2%** over 960 games.
+
+*Set 12 (Foam Fluctuations) is done:* `fluct: n` arrives with n counters worth +1/+1 each, loses one a
+turn and fades at zero (firing its `death` effect), and `steady` stops the decay for your whole board.
+30 cards, the `fluctuations` deck, codex `368 / 368`, unique art `368/368`, a `flicker` art family.
+Two engine rules had to change first: decaying bodies now shed damage instead of dying to their own
+shrink, and a `death` effect with no legal target is read as reach. First build **33.8%**; after those
+rules and a peak-above-curve re-price it landed **48.5%** over 1040 games.
 
 **P3 — Sets 12–14.**
 Two sets per iteration once the mechanic vocabulary stabilises. Introduce the remaining six art

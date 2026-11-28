@@ -200,6 +200,16 @@ function CardFaceImpl({
               FACE {card.faceCost}
             </span>
           ) : null}
+          {card.fluct ? (
+            <span className="kw" style={{ color: meta.color }}>
+              FLUX {card.fluct}
+            </span>
+          ) : null}
+          {card.steady ? (
+            <span className="kw" style={{ color: meta.color }}>
+              STEADY
+            </span>
+          ) : null}
           {card.encode ? (
             <span className="kw" style={{ color: '#67e8f9' }}>
               ENC
@@ -216,6 +226,12 @@ function CardFaceImpl({
             </span>
           ) : null}
         </span>
+
+        {instance && instance.fluct > 0 ? (
+          <span className="flux-pip" title="Fluctuation counters left">
+            ~{instance.fluct}
+          </span>
+        ) : null}
 
         {card.type === 'Anomaly' ? (
           <span className={`card-pt ${hurt ? 'hurt' : buffed ? 'buffed' : ''}`}>
@@ -269,7 +285,8 @@ function sameFace(a: CardFaceProps, b: CardFaceProps): boolean {
     x.buffPower === y.buffPower &&
     x.buffToughness === y.buffToughness &&
     x.proof === y.proof &&
-    x.counters === y.counters
+    x.counters === y.counters &&
+    x.fluct === y.fluct
   )
 }
 

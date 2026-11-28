@@ -509,6 +509,14 @@ input { font-family: inherit; }
 .card.sm .kw { font-size: 4.6px; padding: 0 2px; }
 
 .rarity-dot { width: 6px; height: 6px; border-radius: 50%; }
+
+/* Foam Fluctuations: counters still on a card, shown in the type row. */
+.flux-pip {
+  font-family: var(--mono); font-weight: 800; font-size: 9px; letter-spacing: 0.02em;
+  color: #67e8f9; background: #05262ef2; border: 1px solid #67e8f966;
+  border-radius: 5px; padding: 0 4px; margin-left: auto; margin-right: 4px;
+}
+.card.sm .flux-pip { font-size: 6px; padding: 0 2px; }
 .card.sm .rarity-dot { width: 4px; height: 4px; }
 
 .card.is-tapped { transform: rotate(9deg) scale(0.97); opacity: 0.72; }
