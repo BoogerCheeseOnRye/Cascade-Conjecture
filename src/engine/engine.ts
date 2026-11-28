@@ -1,0 +1,1067 @@
+import { CARD_BY_ID, FIELDS } from '../data/cards'
+import { expandDeck, DECK_BY_ID } from '../data/decks'
+import type {
+  Action, CardDef, CardInstance, Cost, Effect, Field, FxEvent, FxKind,
+  GameState, LogEntry, Pick, PlayerState, StepResult, Zone,
+} from '../types'
+
+let uidSeq = 0
+let logSeq = 0
+let fxSeq = 0
+
+/** Both seats start here. Tuned by simulation to land games around 11–12 turns. */
+export const START_COHERENCE = 26
+/** The seat that moves second draws one extra card as compensation. */
+export const OPENING_HAND = 5
+
+const uid = (prefix = 'c') => `${prefix}_${Date.now().toString(36)}_${++uidSeq}`
+const FX = (kind: FxKind, zone: Zone, opts: Partial<FxEvent> = {}): FxEvent => ({
+  id: ++fxSeq,
+  kind,
+  zone,
+  ...opts,
+})
+
+const clone = <T,>(value: T): T => structuredClone(value)
+
+export function makeCard(def: CardDef, owner: 0 | 1): CardInstance {
+  return {
+    uid: uid(def.id),
+    def,
+    owner,
+    tapped: false,
+    sick: false,
+    damage: 0,
+    buffPower: 0,
+    buffToughness: 0,
+    counters: 0,
+    proof: 0,
+    frozen: false,
+  }
+}
+
+// ───────────────────────────── seeded randomness ─────────────────────────────
+// Deterministic so a recorded action list replays to exactly the same position.
+let rngState = 1
+
+export function seedRng(seed: number): void {
+  rngState = (seed >>> 0) || 1
+}
+
+function rand(): number {
+  rngState = (rngState + 0x6d2b79f5) | 0
+  let t = Math.imul(rngState ^ (rngState >>> 15), 1 | rngState)
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+}
+
+function shuffle<T>(arr: T[]): T[] {
+  const a = [...arr]
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1))
+    ;[a[i], a[j]] = [a[j], a[i]]
+  }
+  return a
+}
+
+function emptyPlayer(id: 0 | 1, name: string): PlayerState {
+  return {
+    id,
+    name,
+    coherence: START_COHERENCE,
+    maxCoherence: START_COHERENCE,
+    hand: [],
+    deck: [],
+    graveyard: [],
+    battlefield: [],
+    infinite: 0,
+    infiniteLog: [],
+    break: 0,
+    vacua: 0,
+    area: 0,
+    plays: 0,
+    scale: 0,
+    mulliganed: false,
+    fieldsPlayed: 0,
+  }
+}
+
+// ───────────────────────────── stats & resources ─────────────────────────────
+
+export function statsOf(state: GameState, inst: CardInstance): { power: number; toughness: number } {
+  if (inst.def.type !== 'Anomaly') return { power: 0, toughness: 0 }
+  let power = (inst.def.power ?? 0) + inst.buffPower
+  let toughness = (inst.def.toughness ?? 0) + inst.buffToughness
+
+  const mine = state.players[inst.owner]
+  // Asymptotic Safety: a scaling card is as big as the tower you have climbed.
+  if (inst.def.scaled) {
+    power += mine.scale
+    toughness += mine.scale
+  }
+  for (const c of mine.battlefield) {
+    const aura = c.def.aura
+    if (!aura) continue
+    if (aura.scope === 'yourAnomalies') {
+      power += aura.power
+      toughness += aura.toughness
+    } else if (aura.scope === 'yourQuantum' && inst.def.field === 'Quantum') {
+      power += aura.power
+      toughness += aura.toughness
+    }
+  }
+  const theirs = state.players[(1 - inst.owner) as 0 | 1]
+  for (const c of theirs.battlefield) {
+    const aura = c.def.aura
+    if (aura?.scope === 'enemyAnomalies') {
+      power += aura.power
+      toughness += aura.toughness
+    }
+  }
+  return { power: Math.max(0, power), toughness: Math.max(0, toughness) }
+}
+
+/** Total Proof banked across a player's Anomalies. */
+export function proofTotal(p: PlayerState): number {
+  return p.battlefield.reduce((sum, c) => sum + c.proof, 0)
+}
+
+/** Whether this card can be encoded right now (it taps itself to do it). */
+export function canEncode(inst: CardInstance): boolean {
+  return (
+    Boolean(inst.def.encode) &&
+    inst.def.type !== 'Field' &&
+    !inst.tapped &&
+    !inst.sick &&
+    !inst.frozen
+  )
+}
+
+/** Whether a Decode on this card is affordable with banked Proof. */
+export function canDecode(p: PlayerState, inst: CardInstance): boolean {
+  return Boolean(inst.def.decode) && proofTotal(p) >= (inst.def.decode?.cost ?? 0)
+}
+
+export function untappedFields(state: GameState, p: PlayerState): CardInstance[] {
+  return p.battlefield.filter((c) => c.def.type === 'Field' && !c.tapped)
+}
+
+export function resourcesOf(state: GameState, p: PlayerState): Record<Field, number> {
+  const res: Record<Field, number> = {
+    Quantum: 0, Planck: 0, Geometry: 0, Relativity: 0, Arithmetic: 0,
+  }
+  for (const f of untappedFields(state, p)) {
+    if (f.def.field) res[f.def.field] += 1
+  }
+  return res
+}
+
+export const totalCost = (cost: Cost): number =>
+  (cost.Quantum ?? 0) + (cost.Planck ?? 0) + (cost.Geometry ?? 0) +
+  (cost.Relativity ?? 0) + (cost.Arithmetic ?? 0) + (cost.Any ?? 0)
+
+/** Causal Sets: has this player played enough cards this turn to place the event? */
+export function orderReady(p: PlayerState, def: CardDef): boolean {
+  return (def.order ?? 0) <= p.plays
+}
+
+/** Asymptotic Safety: the tower tops out here, and the top is unstable. */
+export const SCALE_TOP = 4
+
+export function canAfford(p: PlayerState, cost: Cost): boolean {
+  const res: Record<Field, number> = {
+    Quantum: 0, Planck: 0, Geometry: 0, Relativity: 0, Arithmetic: 0,
+  }
+  for (const f of p.battlefield) {
+    if (f.def.type === 'Field' && !f.tapped && f.def.field) res[f.def.field] += 1
+  }
+  for (const f of FIELDS) {
+    if ((cost[f] ?? 0) > res[f]) return false
+  }
+  const available = res.Quantum + res.Planck + res.Geometry + res.Relativity + res.Arithmetic
+  return available >= totalCost(cost)
+}
+
+function payCost(p: PlayerState, cost: Cost): void {
+  const remaining: Record<Field, number> = {
+    Quantum: 0, Planck: 0, Geometry: 0, Relativity: 0, Arithmetic: 0,
+  }
+  for (const f of FIELDS) remaining[f] = cost[f] ?? 0
+
+  // specific pips first
+  for (const card of p.battlefield) {
+    if (card.def.type !== 'Field' || card.tapped || !card.def.field) continue
+    if (remaining[card.def.field] > 0) {
+      remaining[card.def.field] -= 1
+      card.tapped = true
+    }
+  }
+  // then Any
+  let any = cost.Any ?? 0
+  for (const card of p.battlefield) {
+    if (any <= 0) break
+    if (card.def.type !== 'Field' || card.tapped) continue
+    card.tapped = true
+    any -= 1
+  }
+}
+
+// ───────────────────────────── helpers ─────────────────────────────
+
+const zoneOf = (id: 0 | 1): Zone => (id === 0 ? 'player' : 'opponent')
+const boardOf = (id: 0 | 1): Zone => (id === 0 ? 'playerBoard' : 'opponentBoard')
+
+function pushLog(state: GameState, text: string, tone?: LogEntry['tone']) {
+  state.log.push({ id: ++logSeq, text, tone })
+  if (state.log.length > 80) state.log.splice(0, state.log.length - 80)
+}
+
+function pickTargets(list: CardInstance[], pick: Pick): CardInstance[] {
+  const alive = list.filter((c) => c.def.type === 'Anomaly')
+  if (alive.length === 0) return []
+  const scored = [...alive].sort((a, b) => {
+    const as = (a.def.power ?? 0) + (a.def.toughness ?? 0)
+    const bs = (b.def.power ?? 0) + (b.def.toughness ?? 0)
+    return bs - as
+  })
+  if (pick === 'all') return scored
+  if (pick === 'strongest') return [scored[0]]
+  if (pick === 'weakest') return [scored[scored.length - 1]]
+  return [scored[Math.floor(rand() * scored.length)]]
+}
+
+function damageAnomaly(state: GameState, inst: CardInstance, amount: number, events: FxEvent[]) {
+  if (amount <= 0) return
+  inst.damage += amount
+  events.push(
+    FX('damage', boardOf(inst.owner), {
+      amount,
+      cardName: inst.def.name,
+      big: amount >= 3,
+    }),
+  )
+}
+
+function damagePlayer(state: GameState, id: 0 | 1, amount: number, events: FxEvent[], kind: FxKind = 'damage') {
+  if (amount <= 0) return
+  const p = state.players[id]
+
+  // Brane Worlds: a brane takes the hit before Coherence does, and tightens.
+  const brane = p.battlefield.find(
+    (c) => c.def.brane && c.damage < (c.def.toughness ?? 0) + c.buffToughness,
+  )
+  if (brane && kind === 'damage' && !p.braneSpent) {
+    // A brane takes one blow per turn, and only as much as it can still carry.
+    const room = Math.max(0, (brane.def.toughness ?? 0) + brane.buffToughness - brane.damage)
+    const absorbed = Math.min(room, amount)
+    if (absorbed > 0) {
+      brane.damage += absorbed
+      p.braneSpent = true
+      brane.buffPower += 1
+      brane.buffToughness += 1
+      events.push(FX('infinite', zoneOf(id), { cardName: brane.def.name, text: `BRANE −${absorbed}` }))
+      pushLog(state, `${brane.def.name} absorbs ${absorbed} — tension rises.`, id === 0 ? 'you' : 'them')
+      amount -= absorbed
+      if (amount <= 0) return
+    }
+  }
+
+  p.coherence = Math.max(0, p.coherence - amount)
+  events.push(FX(kind, zoneOf(id), { amount, big: amount >= 3 }))
+  pushLog(state, `${p.name} loses ${amount} Coherence.`, id === 0 ? 'you' : 'them')
+}
+
+function healPlayer(state: GameState, id: 0 | 1, amount: number, events: FxEvent[]) {
+  const p = state.players[id]
+  p.coherence = Math.min(p.maxCoherence, p.coherence + amount)
+  events.push(FX('heal', zoneOf(id), { amount }))
+  pushLog(state, `${p.name} restores ${amount} Coherence.`, 'system')
+}
+
+function drawCards(state: GameState, id: 0 | 1, n: number, events: FxEvent[]) {
+  const p = state.players[id]
+  for (let i = 0; i < n; i++) {
+    if (p.deck.length === 0) {
+      if (!state.winner) {
+        state.winner = (1 - id) as 0 | 1
+        state.winType = 'deck'
+        events.push(FX('win', zoneOf((1 - id) as 0 | 1), { big: true, text: 'DECK OUT' }))
+        pushLog(state, `${p.name} has no cards left and loses.`, 'kill')
+      }
+      return
+    }
+    const card = p.deck.shift()!
+    p.hand.push(card)
+  }
+  events.push(FX('draw', zoneOf(id), { amount: n }))
+}
+
+function createToken(state: GameState, owner: 0 | 1, name: string, power: number, toughness: number): CardInstance | null {
+  const p = state.players[owner]
+  const tokens = p.battlefield.filter((c) => c.def.token).length
+  if (tokens >= 7) return null
+  const def: CardDef = {
+    id: `token_${name.toLowerCase().replace(/\s+/g, '_')}`,
+    name,
+    type: 'Anomaly',
+    field: p.battlefield[0]?.def.field ?? 'Arithmetic',
+    cost: {},
+    power,
+    toughness,
+    text: 'Token.',
+    flavor: 'Stray mathematics.',
+    rarity: 'Common',
+    cascade: 'Token',
+    math: { viz: 'fractal', formula: 'n + 1', note: 'A copy manufactured from nothing.' },
+    token: true,
+  }
+  const inst = makeCard(def, owner)
+  inst.sick = true
+  p.battlefield.push(inst)
+  return inst
+}
+
+function destroyInstance(state: GameState, inst: CardInstance, events: FxEvent[]) {
+  const p = state.players[inst.owner]
+  p.battlefield = p.battlefield.filter((c) => c.uid !== inst.uid)
+  p.graveyard.push(inst)
+  events.push(FX('death', boardOf(inst.owner), { cardName: inst.def.name }))
+  pushLog(state, `${inst.def.name} is destroyed.`, 'kill')
+}
+
+function checkDeaths(state: GameState, events: FxEvent[], depth = 0) {
+  if (depth > 3) return
+  let died = false
+  for (const p of state.players) {
+    for (const inst of [...p.battlefield]) {
+      if (inst.def.type !== 'Anomaly') continue
+      const { toughness } = statsOf(state, inst)
+      if (inst.damage >= toughness) {
+        const where = state.players.findIndex((pl) => pl.id === p.id) as 0 | 1
+        const dead = inst
+        state.players[where].battlefield = state.players[where].battlefield.filter((c) => c.uid !== dead.uid)
+        state.players[where].graveyard.push(dead)
+        events.push(FX('death', boardOf(dead.owner), { cardName: dead.def.name, big: true }))
+        pushLog(state, `${dead.def.name} collapses.`, 'kill')
+        if (dead.def.onDeath) applyEffects(state, dead.def.onDeath, dead.owner, dead, events)
+        died = true
+      }
+    }
+  }
+  if (died) checkDeaths(state, events, depth + 1)
+}
+
+function checkWin(state: GameState, events: FxEvent[]) {
+  if (state.winner !== undefined) return
+  for (const p of state.players) {
+    if (p.coherence <= 0) {
+      state.winner = (1 - p.id) as 0 | 1
+      state.winType = 'coherence'
+      state.phase = 'ended'
+      events.push(FX('win', zoneOf((1 - p.id) as 0 | 1), { big: true, text: 'COHERENCE ZERO' }))
+      pushLog(state, `${state.players[(1 - p.id) as 0 | 1].name} wins — ${p.name} decohered.`, 'big')
+    }
+  }
+}
+
+// ───────────────────────────── effects ─────────────────────────────
+
+function applyEffects(
+  state: GameState,
+  effects: Effect[],
+  controller: 0 | 1,
+  source: CardInstance | null,
+  events: FxEvent[],
+) {
+  const opp = (1 - controller) as 0 | 1
+  for (const ef of effects) {
+    switch (ef.kind) {
+      case 'damagePlayer': {
+        const who = ef.who === 'self' ? controller : opp
+        damagePlayer(state, who, ef.amount, events, ef.who === 'self' ? 'backlash' : 'damage')
+        break
+      }
+      case 'damageAnomaly': {
+        const side = ef.side === 'self' ? controller : opp
+        const targets = pickTargets(state.players[side].battlefield, ef.pick)
+        if (targets.length === 0) {
+          if (side === opp) damagePlayer(state, opp, ef.amount, events)
+          break
+        }
+        for (const t of targets) damageAnomaly(state, t, ef.amount, events)
+        break
+      }
+      case 'damageAll': {
+        const sides: (0 | 1)[] =
+          ef.side === 'both' ? [0, 1] : [ef.side === 'self' ? controller : opp]
+        for (const s of sides) {
+          for (const t of [...state.players[s].battlefield]) {
+            if (t.def.type !== 'Anomaly') continue
+            damageAnomaly(state, t, ef.amount, events)
+          }
+        }
+        break
+      }
+      case 'heal':
+        healPlayer(state, controller, ef.amount, events)
+        break
+      case 'draw':
+        drawCards(state, ef.opponent ? opp : controller, ef.n, events)
+        break
+      case 'token': {
+        for (let i = 0; i < ef.n; i++) createToken(state, controller, ef.name, ef.power, ef.toughness)
+        if (ef.n > 0) pushLog(state, `${state.players[controller].name} creates ${ef.n} ${ef.name} token${ef.n > 1 ? 's' : ''}.`, 'system')
+        break
+      }
+      case 'buff': {
+        const side = ef.side === 'self' ? controller : opp
+        if (ef.pick === 'source' && source) {
+          source.buffPower += ef.power
+          source.buffToughness += ef.toughness
+          events.push(FX('buff', boardOf(source.owner), { text: `+${ef.power}/+${ef.toughness}` }))
+          break
+        }
+        const targets = pickTargets(state.players[side].battlefield, ef.pick)
+        for (const t of targets) {
+          t.buffPower += ef.power
+          t.buffToughness += ef.toughness
+          events.push(FX('buff', boardOf(t.owner), { text: `+${ef.power}/+${ef.toughness}` }))
+        }
+        break
+      }
+      case 'destroy': {
+        const side = ef.side === 'self' ? controller : opp
+        const pool = state.players[side].battlefield.filter(
+          (c) => c.def.type === 'Anomaly' && (ef.maxPower === undefined || (c.def.power ?? 0) <= ef.maxPower),
+        )
+        const targets = pickTargets(pool, ef.pick)
+        for (const t of targets) destroyInstance(state, t, events)
+        break
+      }
+      case 'bounce': {
+        const side = opp
+        const targets = pickTargets(state.players[side].battlefield, ef.pick)
+        for (const t of targets) {
+          const p = state.players[side]
+          p.battlefield = p.battlefield.filter((c) => c.uid !== t.uid)
+          p.hand.push({ ...t, tapped: false, sick: true, damage: 0 })
+          events.push(FX('freeze', boardOf(side), { cardName: t.def.name }))
+          pushLog(state, `${t.def.name} is returned to hand.`, 'system')
+        }
+        break
+      }
+      case 'freeze': {
+        const side = ef.side === 'self' ? controller : opp
+        const targets = pickTargets(state.players[side].battlefield, ef.pick)
+        for (const t of targets) {
+          t.frozen = true
+          t.tapped = true
+          events.push(FX('freeze', boardOf(side), { cardName: t.def.name, big: true }))
+          pushLog(state, `${t.def.name} is frozen out of time.`, 'system')
+        }
+        break
+      }
+      case 'ignite': {
+        const targets = pickTargets(state.players[opp].battlefield, ef.pick)
+        if (targets.length === 0) {
+          damagePlayer(state, opp, 2, events)
+          break
+        }
+        const t = targets[0]
+        const power = statsOf(state, t).power
+        destroyInstance(state, t, events)
+        damagePlayer(state, opp, power, events)
+        events.push(FX('damage', zoneOf(opp), { amount: power, big: true, text: 'SINGULARITY' }))
+        break
+      }
+      case 'boundary': {
+        const mine = state.players[controller].battlefield.filter((c) => c.def.type === 'Anomaly')
+        if (mine.length >= ef.need) {
+          damagePlayer(state, opp, ef.amount, events)
+        } else {
+          pushLog(state, `Boundary Projection fizzles — ${ef.need}+ Anomalies needed.`, 'system')
+        }
+        break
+      }
+      case 'untapFields': {
+        const fields = state.players[controller].battlefield.filter(
+          (c) => c.def.type === 'Field' && c.tapped,
+        )
+        for (const f of fields.slice(0, ef.n)) f.tapped = false
+        pushLog(state, `${state.players[controller].name} untaps ${Math.min(ef.n, fields.length)} Field(s).`, 'system')
+        break
+      }
+      case 'sacrificeSelf':
+        if (source && state.players[source.owner].battlefield.some((c) => c.uid === source.uid)) {
+          destroyInstance(state, source, events)
+        }
+        break
+      case 'buffSelf': {
+        if (!source) break
+        source.buffPower += ef.power
+        source.buffToughness += ef.toughness
+        events.push(FX('buff', boardOf(source.owner), { cardName: source.def.name }))
+        pushLog(state, `${source.def.name} reads its own boundary — ${ef.power >= 0 ? '+' : ''}${ef.power}/${ef.toughness >= 0 ? '+' : ''}${ef.toughness}.`, 'system')
+        break
+      }
+      case 'copySelf': {
+        if (!source) break
+        const copy = makeCard(source.def, source.owner)
+        copy.sick = true
+        copy.buffPower = source.buffPower
+        copy.buffToughness = source.buffToughness
+        state.players[source.owner].battlefield.push(copy)
+        events.push(FX('play', boardOf(source.owner), { cardName: `COPY: ${source.def.name}`, big: true }))
+        pushLog(state, `${source.def.name} duplicates itself.`, 'big')
+        break
+      }
+    }
+  }
+}
+
+function triggerInfinite(state: GameState, inst: CardInstance, events: FxEvent[]) {
+  const inf = inst.def.infinite
+  if (!inf) return
+  const p = state.players[inst.owner]
+  // The ladder is a track of distinct discoveries: a second copy of a card you
+  // have already proven does not claim another rung.
+  if (p.infiniteLog.includes(inst.def.id)) return
+  p.infinite += 1
+  p.infiniteLog.push(inst.def.id)
+  events.push(
+    FX('infinite', boardOf(inst.owner), {
+      amount: p.infinite,
+      cardName: inst.def.name,
+      big: true,
+      text: `∞ ${p.infinite}/5`,
+    }),
+  )
+  pushLog(state, `∞ ${inst.def.name} triggers Infinite — ${p.infinite}/5 Ascension.`, 'big')
+
+  if (inf.effect) applyEffects(state, inf.effect, inst.owner, inst, events)
+  if (inf.backlash) applyEffects(state, inf.backlash, inst.owner, inst, events)
+
+  if (p.infinite >= 5) {
+    state.winner = inst.owner
+    state.winType = 'ascension'
+    state.phase = 'ended'
+    events.push(FX('ascend', zoneOf(inst.owner), { big: true, text: 'ASCENSION' }))
+    pushLog(state, `${p.name} ASCENDS. Reality folds like cheap origami.`, 'big')
+  }
+}
+
+// ───────────────────────────── turn flow ─────────────────────────────
+
+function startTurn(state: GameState, events: FxEvent[]) {
+  const p = state.players[state.active]
+  p.fieldsPlayed = 0
+  p.braneSpent = false
+  p.plays = 0
+
+  for (const c of p.battlefield) {
+    if (c.frozen) {
+      c.frozen = false
+      c.tapped = true
+    } else {
+      c.tapped = false
+    }
+    c.sick = false
+  }
+  state.attackers = []
+  state.phase = 'main'
+
+  pushLog(state, `— Turn ${state.turn} · ${p.name} —`, p.id === 0 ? 'you' : 'them')
+  drawCards(state, p.id, 1, events)
+
+  // entropy counters
+  for (const c of [...p.battlefield]) {
+    if (!c.def.entropy) continue
+    c.counters += 1
+    if (c.counters === c.def.entropy.at) {
+      events.push(FX('infinite', boardOf(c.owner), { cardName: c.def.name, text: `Δ ${c.counters}` }))
+      pushLog(state, `${c.def.name} reaches ${c.def.entropy.at} Entropy.`, 'big')
+      applyEffects(state, c.def.entropy.effect, c.owner, c, events)
+    }
+  }
+
+  // upkeep effects
+  for (const c of [...p.battlefield]) {
+    if (c.def.upkeep) applyEffects(state, c.def.upkeep, c.owner, c, events)
+  }
+
+  // Asymptotic Safety: the top of the tower is unstable; below it, a rung settles
+  // each turn, so power has to be climbed for, not banked.
+  if (p.scale >= SCALE_TOP) {
+    p.scale = 0
+    pushLog(state, `${p.name}'s scale tower topples — 2 Coherence lost.`, 'big')
+    events.push(FX('infinite', boardOf(p.id), { cardName: 'Scale', text: '−2' }))
+    applyEffects(state, [{ kind: 'damagePlayer', amount: 2, who: 'self' }], p.id, null, events)
+  } else if (p.scale > 0) {
+    p.scale -= 1
+    pushLog(state, `${p.name}'s scale settles to ${p.scale}.`, 'system')
+  }
+
+  // String Landscape: too many branches and the landscape collapses.
+  if (p.vacua >= VACUA_LIMIT) {
+    p.vacua = 0
+    pushLog(state, `${p.name}'s landscape collapses — 2 Coherence lost.`, 'big')
+    events.push(FX('infinite', boardOf(p.id), { cardName: 'Vacua', text: '−2' }))
+    applyEffects(state, [{ kind: 'damagePlayer', amount: 2, who: 'self' }], p.id, null, events)
+  }
+
+  // Supersymmetry breaks: too many unpartnered arrivals and the vacuum pays for it.
+  if (p.break >= BREAK_LIMIT) {
+    p.break = 0
+    pushLog(state, `${p.name} breaks symmetry — 2 Coherence lost.`, 'big')
+    events.push(FX('infinite', boardOf(p.id), { cardName: 'Break', text: '−2' }))
+    applyEffects(state, [{ kind: 'damagePlayer', amount: 2, who: 'self' }], p.id, null, events)
+  }
+
+  checkDeaths(state, events)
+  checkWin(state, events)
+}
+
+/** Unpartnered Set 3 arrivals allowed before the symmetry collapses. */
+export const BREAK_LIMIT = 3
+
+/** Branches Set 4 allows before the landscape collapses. */
+export const VACUA_LIMIT = 3
+
+export function initGame(opts: {
+  playerDeck: string
+  aiDeck: string
+  playerName: string
+  opponentName: string
+  hotseat?: boolean
+  /** Explicit card lists (draft mode); takes precedence over the deck ids. */
+  playerCards?: string[]
+  aiCards?: string[]
+  /** Optional seed; otherwise a fresh random one is drawn. */
+  seed?: number
+  /** Difficulty handicap: extra (or missing) starting Coherence per seat. */
+  coherenceDelta?: [number, number]
+}): StepResult {
+  uidSeq = 0
+  logSeq = 0
+  seedRng(opts.seed ?? Math.floor(Math.random() * 0xffffffff))
+  const events: FxEvent[] = []
+  const p0 = emptyPlayer(0, opts.playerName || 'You')
+  const p1 = emptyPlayer(1, opts.opponentName || 'Opponent')
+
+  const deck0 =
+    opts.playerCards ?? expandDeck(DECK_BY_ID[opts.playerDeck] ?? Object.values(DECK_BY_ID)[0])
+  const deck1 =
+    opts.aiCards ?? expandDeck(DECK_BY_ID[opts.aiDeck] ?? Object.values(DECK_BY_ID)[1])
+
+  p0.deck = shuffle(deck0.map((id) => makeCard(CARD_BY_ID[id], 0)))
+  p1.deck = shuffle(deck1.map((id) => makeCard(CARD_BY_ID[id], 1)))
+
+  const state: GameState = {
+    turn: 1,
+    active: 0,
+    phase: 'main',
+    players: [p0, p1],
+    attackers: [],
+    log: [],
+    hotseat: Boolean(opts.hotseat),
+    attacked: false,
+    rng: rngState,
+  }
+
+  for (let i = 0; i < OPENING_HAND; i++) {
+    p0.hand.push(p0.deck.shift()!)
+    p1.hand.push(p1.deck.shift()!)
+  }
+  // Going second is a real disadvantage at this speed. Balance it with a card
+  // for seat two and a little extra stability for seat one.
+  p0.maxCoherence += 2
+  if (opts.coherenceDelta) {
+    p0.maxCoherence += opts.coherenceDelta[0]
+    p1.maxCoherence += opts.coherenceDelta[1]
+  }
+  p0.coherence = p0.maxCoherence
+  p1.coherence = p1.maxCoherence
+  p1.hand.push(p1.deck.shift()!)
+
+  pushLog(state, 'The Cascade opens. Coherence is finite. Be unreasonable.', 'system')
+  startTurn(state, events)
+  state.rng = rngState
+  return { state, events }
+}
+
+// ───────────────────────────── public reducer ─────────────────────────────
+
+export function reduce(prev: GameState, action: Action): StepResult {
+  rngState = prev.rng >>> 0
+  const out = reduceInner(prev, action)
+  out.state.rng = rngState
+  return out
+}
+
+function reduceInner(prev: GameState, action: Action): StepResult {
+  const state = clone(prev)
+  const events: FxEvent[] = []
+  const me = state.players[state.active]
+  const opp = state.players[(1 - state.active) as 0 | 1]
+
+  if (state.winner !== undefined && action.type !== 'endTurn') return { state, events }
+
+  // A branch must be resolved before anything else happens.
+  if (state.pendingMode && action.type !== 'chooseMode') return { state, events }
+
+  switch (action.type) {
+    case 'playCard': {
+      if (state.phase !== 'main') return { state, events }
+      const idx = me.hand.findIndex((c) => c.uid === action.uid)
+      if (idx === -1) return { state, events }
+      const card = me.hand[idx]
+
+      if (card.def.type === 'Field') {
+        if (me.fieldsPlayed >= 1) {
+          pushLog(state, 'One Field per turn.', 'system')
+          return { state, events }
+        }
+        me.hand.splice(idx, 1)
+        card.tapped = false
+        card.sick = false
+        me.battlefield.push(card)
+        me.fieldsPlayed += 1
+        events.push(FX('play', boardOf(me.id), { cardName: card.def.name }))
+        pushLog(state, `${me.name} plays ${card.def.name}.`, me.id === 0 ? 'you' : 'them')
+        return { state, events }
+      }
+
+      if (!canAfford(me, card.def.cost)) {
+        pushLog(state, `Not enough energy for ${card.def.name}.`, 'system')
+        return { state, events }
+      }
+
+      // Loop Quantum Gravity: heavy cards are paid for in Area as well as energy.
+      if (card.def.areaCost) {
+        if (me.area < card.def.areaCost) {
+          pushLog(state, `Not enough Area for ${card.def.name}.`, 'system')
+          return { state, events }
+        }
+        me.area -= card.def.areaCost
+      }
+
+      // Causal Sets: an event cannot arrive before its causal past.
+      if (!orderReady(me, card.def)) {
+        pushLog(
+          state,
+          `${card.def.name} needs ${card.def.order} earlier card${(card.def.order ?? 0) > 1 ? 's' : ''} this turn.`,
+          'system',
+        )
+        return { state, events }
+      }
+      const earlier = me.plays
+
+      payCost(me, card.def.cost)
+      me.hand.splice(idx, 1)
+      me.plays += 1
+      events.push(FX('play', boardOf(me.id), { cardName: card.def.name, big: card.def.rarity === 'Mythic' }))
+      pushLog(state, `${me.name} casts ${card.def.name}.`, me.id === 0 ? 'you' : 'them')
+
+      if (card.def.type === 'Anomaly') {
+        card.sick = !card.def.keywords?.includes('Haste')
+        me.battlefield.push(card)
+      } else if (card.def.type === 'LabTech' || card.def.type === 'Theorem') {
+        card.sick = false
+        me.battlefield.push(card)
+      } else {
+        me.graveyard.push(card)
+      }
+
+      if (card.def.chain) {
+        const growth = Math.min(card.def.chain, earlier)
+        if (growth > 0) {
+          card.buffPower += growth
+          card.buffToughness += growth
+          events.push(FX('buff', boardOf(me.id), { cardName: card.def.name, text: `+${growth}/+${growth}` }))
+          pushLog(
+            state,
+            `${card.def.name} inherits ${growth} earlier event${growth > 1 ? 's' : ''} — +${growth}/+${growth}.`,
+            me.id === 0 ? 'you' : 'them',
+          )
+        }
+      }
+
+      // Asymptotic Safety: arrivals push the tower up, capped at the top.
+      if (card.def.climb) {
+        const from = me.scale
+        me.scale = Math.min(SCALE_TOP, me.scale + card.def.climb)
+        if (me.scale !== from) {
+          events.push(FX('buff', boardOf(me.id), { cardName: card.def.name, text: `SCALE ${me.scale}` }))
+          pushLog(state, `${card.def.name} climbs to Scale ${me.scale}.`, me.id === 0 ? 'you' : 'them')
+        }
+      }
+
+      if (card.def.area) {
+        me.area += card.def.area
+        events.push(FX('infinite', boardOf(me.id), { cardName: card.def.name, text: `AREA +${card.def.area}` }))
+        pushLog(state, `${card.def.name} banks ${card.def.area} Area (${me.area} total).`, me.id === 0 ? 'you' : 'them')
+      }
+
+      if (card.def.modes?.length) {
+        state.pendingMode = {
+          player: me.id,
+          uid: card.uid,
+          cardName: card.def.name,
+          modes: card.def.modes.map((m) => m.label),
+        }
+        pushLog(state, `${card.def.name} branches — choose a vacuum.`, me.id === 0 ? 'you' : 'them')
+        events.push(FX('infinite', boardOf(me.id), { cardName: card.def.name, text: 'BRANCH' }))
+        return { state, events }
+      }
+
+      if (card.def.onPlay) applyEffects(state, card.def.onPlay, me.id, card, events)
+
+      // Supersymmetry Break: a partner arriving next to its other half strengthens both.
+      if (card.def.partnerField && card.def.type === 'Anomaly') {
+        const mate = me.battlefield.find(
+          (c) => c !== card && c.def.partnerField === card.def.partnerField && c.def.type === 'Anomaly',
+        )
+        if (mate) {
+          card.buffPower += 1
+          card.buffToughness += 1
+          mate.buffPower += 1
+          mate.buffToughness += 1
+          events.push(FX('infinite', boardOf(me.id), { cardName: card.def.name, text: 'Partner' }))
+          pushLog(state, `${card.def.name} partners ${mate.def.name} — both +1/+1.`, me.id === 0 ? 'you' : 'them')
+        } else {
+          me.break += 1
+          pushLog(state, `Break ${me.break}/${BREAK_LIMIT}: ${card.def.name} arrives unpartnered.`, 'system')
+        }
+      }
+
+      if (card.def.infinite && card.def.type === 'Anomaly') triggerInfinite(state, card, events)
+
+      checkDeaths(state, events)
+      checkWin(state, events)
+      return { state, events }
+    }
+
+    case 'chooseMode': {
+      const p = state.pendingMode
+      if (!p || p.player !== me.id) return { state, events }
+      const card = [...me.battlefield, ...me.graveyard].find((c) => c.uid === p.uid)
+      const mode = card?.def.modes?.[action.mode ?? 0]
+      state.pendingMode = undefined
+      if (!card || !mode) return { state, events }
+      pushLog(state, `${me.name} takes “${mode.label}”.`, me.id === 0 ? 'you' : 'them')
+      applyEffects(state, mode.effects, me.id, card, events)
+      if ((action.mode ?? 0) > 0) {
+        me.vacua += 1
+        if (me.vacua > 0) pushLog(state, `Vacua ${me.vacua}/${VACUA_LIMIT}.`, 'system')
+      }
+      if (card.def.infinite && card.def.type === 'Anomaly') triggerInfinite(state, card, events)
+      checkDeaths(state, events)
+      checkWin(state, events)
+      return { state, events }
+    }
+
+    case 'activate': {
+      if (state.phase !== 'main') return { state, events }
+      const card = me.battlefield.find((c) => c.uid === action.uid)
+      if (!card || card.def.type !== 'LabTech' || card.tapped || !card.def.tapAbility) {
+        return { state, events }
+      }
+      card.tapped = true
+      events.push(FX('play', boardOf(me.id), { cardName: card.def.name }))
+      pushLog(state, `${me.name} taps ${card.def.name}.`, me.id === 0 ? 'you' : 'them')
+      applyEffects(state, card.def.tapAbility, me.id, card, events)
+      checkDeaths(state, events)
+      checkWin(state, events)
+      return { state, events }
+    }
+
+    case 'mulligan': {
+      // One redraw per player, on turn one, before any permanent is committed.
+      if (state.turn !== 1 || state.phase !== 'main' || me.mulliganed) return { state, events }
+      if (me.battlefield.some((c) => c.def.type === 'Field')) return { state, events }
+      const keep = Math.max(0, me.hand.length - 1)
+      me.deck.push(...me.hand)
+      me.hand = []
+      me.deck = shuffle(me.deck)
+      me.mulliganed = true
+      drawCards(state, me.id, keep, events)
+      events.push(FX('draw', zoneOf(me.id), { text: 'MULLIGAN' }))
+      pushLog(state, `${me.name} mulligans — one fewer card.`, me.id === 0 ? 'you' : 'them')
+      return { state, events }
+    }
+
+    case 'encode': {
+      if (state.phase !== 'main') return { state, events }
+      const card = me.battlefield.find((c) => c.uid === action.uid)
+      if (!card || !canEncode(card)) return { state, events }
+      card.tapped = true
+      card.proof += 1
+      events.push(FX('buff', boardOf(me.id), { cardName: card.def.name, text: `⟐ ${card.proof}` }))
+      pushLog(
+        state,
+        `${me.name} encodes ${card.def.name} — Proof ${card.proof}.`,
+        me.id === 0 ? 'you' : 'them',
+      )
+      return { state, events }
+    }
+
+    case 'decode': {
+      if (state.phase !== 'main') return { state, events }
+      const card = me.battlefield.find((c) => c.uid === action.uid)
+      if (!card?.def.decode) return { state, events }
+      const cost = card.def.decode.cost
+      if (proofTotal(me) < cost) return { state, events }
+
+      let left = cost
+      for (const c of [card, ...me.battlefield.filter((x) => x !== card && x.proof > 0)]) {
+        const take = Math.min(c.proof, left)
+        c.proof -= take
+        left -= take
+        if (left === 0) break
+      }
+
+      events.push(FX('play', boardOf(me.id), { cardName: card.def.name, text: 'DECODE', big: true }))
+      pushLog(
+        state,
+        `${me.name} decodes ${card.def.name} — spends ${cost} Proof.`,
+        me.id === 0 ? 'you' : 'them',
+      )
+      applyEffects(state, card.def.decode.effect, me.id, card, events)
+      checkDeaths(state, events)
+      checkWin(state, events)
+      return { state, events }
+    }
+
+    case 'attack': {
+      if (state.phase !== 'main' || state.attacked) return { state, events }
+      state.phase = 'combat'
+      pushLog(state, 'Combat declared.', 'system')
+      return { state, events }
+    }
+
+    case 'clearAttackers': {
+      state.attackers = []
+      return { state, events }
+    }
+
+    case 'cancelAttack': {
+      if (state.phase !== 'combat') return { state, events }
+      state.phase = 'main'
+      state.attackers = []
+      pushLog(state, 'Combat cancelled.', 'system')
+      return { state, events }
+    }
+
+    case 'confirmAttackers': {
+      if (state.phase !== 'combat') return { state, events }
+      const chosen = (action.uids ?? state.attackers).filter((u) => {
+        const c = me.battlefield.find((x) => x.uid === u)
+        return (
+          c &&
+          c.def.type === 'Anomaly' &&
+          !c.tapped &&
+          !c.sick &&
+          !c.frozen &&
+          !c.def.keywords?.includes('Defender')
+        )
+      })
+
+      const defenders = opp.battlefield.filter(
+        (c) => c.def.type === 'Anomaly' && !c.tapped && !c.frozen,
+      )
+
+      for (const au of chosen) {
+        const attacker = me.battlefield.find((c) => c.uid === au)!
+        const { power, toughness } = statsOf(state, attacker)
+        const dmgOut = power + (attacker.def.keywords?.includes('Sharp') ? 1 : 0)
+
+        // Phase attackers cannot be blocked at all
+        const phased = attacker.def.keywords?.includes('Phase')
+
+        // pick the best available block: survives and kills, then survives, then chump
+        let blocker: CardInstance | null = null
+        let bestScore = -Infinity
+        if (!phased) {
+          for (const cand of defenders) {
+            const cs = statsOf(state, cand)
+            const survives = cs.toughness > dmgOut
+            const kills = cs.power >= toughness
+            const score = (survives ? 100 : 0) + (kills ? 50 : 0) + cs.toughness - cs.power
+            if (score > bestScore) {
+              bestScore = score
+              blocker = cand
+            }
+          }
+        } else if (defenders.length > 0) {
+          events.push(FX('block', boardOf(opp.id), { text: 'PHASED THROUGH' }))
+        }
+
+        if (!attacker.def.keywords?.includes('Vigilance')) attacker.tapped = true
+
+        if (blocker) {
+          const before = statsOf(state, blocker)
+          defenders.splice(defenders.indexOf(blocker), 1)
+          events.push(
+            FX('block', boardOf(opp.id), { cardName: `${attacker.def.name} ⚔ ${blocker.def.name}` }),
+          )
+          pushLog(
+            state,
+            `${attacker.def.name} (${power}/${toughness}) is blocked by ${blocker.def.name} (${before.power}/${before.toughness}).`,
+            'system',
+          )
+          blocker.damage += dmgOut
+          attacker.damage += before.power
+          events.push(FX('damage', boardOf(opp.id), { amount: dmgOut, cardName: blocker.def.name }))
+          events.push(FX('damage', boardOf(me.id), { amount: before.power, cardName: attacker.def.name }))
+        } else {
+          events.push(
+            FX('damage', zoneOf(opp.id), {
+              amount: dmgOut,
+              big: dmgOut >= 4,
+              text: attacker.def.name.toUpperCase(),
+            }),
+          )
+          pushLog(state, `${attacker.def.name} connects for ${dmgOut}.`, me.id === 0 ? 'you' : 'them')
+          // Combat damage runs through the same path as effect damage, so branes absorb it.
+          damagePlayer(state, opp.id, dmgOut, events)
+        }
+      }
+
+      state.attackers = []
+      state.attacked = true
+      state.phase = 'main'
+
+      checkDeaths(state, events)
+      checkWin(state, events)
+      return { state, events }
+    }
+
+    case 'endTurn': {
+      if (state.winner !== undefined) return { state, events }
+      state.active = (1 - state.active) as 0 | 1
+      if (state.active === 0) state.turn += 1
+      state.attacked = false
+      startTurn(state, events)
+      return { state, events }
+    }
+
+    case 'aiStep':
+      return { state, events }
+  }
+}
+
+export function validAttackers(state: GameState): CardInstance[] {
+  const me = state.players[state.active]
+  return me.battlefield.filter(
+    (c) =>
+      c.def.type === 'Anomaly' &&
+      !c.tapped &&
+      !c.sick &&
+      !c.frozen &&
+      !c.def.keywords?.includes('Defender'),
+  )
+}
+
+export function logLine(text: string): LogEntry {
+  return { id: ++logSeq, text }
+}

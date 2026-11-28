@@ -1,93 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Conjecture Cascade</title>
-  <link rel="stylesheet" href="/src/style.css" />
-</head>
-<body>
-  <div id="app">
-    <div id="game-setup">
-      <div class="setup-container">
-        <h1>Conjecture Cascade</h1>
-        <p class="subtitle">A Physics/Math Card Game</p>
-        <div class="setup-deck-row">
-          <button id="btn-build-deck" class="setup-btn setup-btn-secondary">Build Deck</button>
-          <select id="deck-select" class="setup-select">
-            <option value="__auto__">Auto Deck</option>
-          </select>
-        </div>
-        <div class="setup-options">
-          <button id="btn-tutorial" class="setup-btn setup-btn-primary">Play Tutorial</button>
-          <button id="btn-vs-ai" class="setup-btn">Play vs AI</button>
-          <button id="btn-hotseat" class="setup-btn">Hotseat (2 Players)</button>
-        </div>
-        <div class="setup-info">
-          <p>Play Anomalies, deploy Lab Techs, cast Theorems, and invoke Axioms.</p>
-          <p>5 energy types: <span style="color:var(--quantum)">Quantum</span>, <span style="color:var(--planck)">Planck</span>, <span style="color:var(--geometry)">Geometry</span>, <span style="color:var(--relativity)">Relativity</span>, <span style="color:var(--arithmetic)">Arithmetic</span></p>
-          <p>Reduce opponent's <span style="color:var(--accent)">Coherence</span> to 0, or trigger 5 <span style="color:#7c3aed">∞ Infinite</span> effects for Ascension win!</p>
-        </div>
-        <div class="setup-stats">
-          <button id="btn-leaderboard" class="setup-btn-link">Leaderboard</button>
-        </div>
-      </div>
-    </div>
-
-    <div id="deck-builder" class="hidden"></div>
-
-    <div id="leaderboard" class="hidden">
-      <div class="lb-container">
-        <h2>Leaderboard</h2>
-        <div id="lb-content"></div>
-        <button id="lb-close" class="setup-btn">Close</button>
-      </div>
-    </div>
-
-    <div id="game-board" class="hidden">
-      <div id="top-player" class="player-area">
-        <div id="top-battlefield" class="battlefield"></div>
-        <div id="top-hand" class="hand"></div>
-        <div class="player-info">
-          <span id="top-name" class="player-name">Opponent</span>
-          <span id="top-life" class="player-life">❤ 20</span>
-          <span id="top-mana" class="player-mana">Energy: 0</span>
-          <span id="top-hand-count" class="hand-count">Hand: 0</span>
-        </div>
-      </div>
-
-      <div id="game-middle" class="middle-area">
-        <div id="phase-indicator" class="phase-indicator">Loading...</div>
-        <div style="display:flex;gap:0.5rem;align-items:center">
-          <button id="btn-attack" class="attack-btn hidden">⚔ Attack</button>
-          <button id="btn-end-turn" class="end-turn-btn hidden">⏭ End Turn</button>
-        </div>
-      </div>
-
-      <div id="bottom-player" class="player-area">
-        <div class="player-info">
-          <span id="bottom-name" class="player-name">You</span>
-          <span id="bottom-life" class="player-life">❤ 20</span>
-          <span id="bottom-mana" class="player-mana">Energy: 0</span>
-          <span id="bottom-hand-count" class="hand-count">Hand: 0</span>
-        </div>
-        <div id="bottom-hand" class="hand"></div>
-        <div id="bottom-battlefield" class="battlefield"></div>
-      </div>
-
-      <div class="game-log">
-        <div class="log-header">Game Log</div>
-        <div id="log-messages" class="log-messages"></div>
-      </div>
-    </div>
-
-    <div id="game-over" class="hidden">
-      <div class="gameover-container">
-        <h1 id="winner-text">Game Over</h1>
-        <button id="btn-restart" class="setup-btn">Play Again</button>
-      </div>
-    </div>
-  </div>
-  <script type="module" src="/src/main.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05060a" />
+    <meta
+      name="description"
+      content="Conjecture Cascade — a fast physics-and-math card duel. Break your opponent's Coherence, or ascend."
+    />
+    <title>Conjecture Cascade — d² = 0</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305060a'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='30' font-weight='700' fill='%238b7bff' text-anchor='middle'%3Ed%C2%B2%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

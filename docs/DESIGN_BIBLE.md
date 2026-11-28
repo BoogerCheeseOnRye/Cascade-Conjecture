@@ -1,0 +1,660 @@
+# Conjecture Cascade — Design Bible
+
+> Working title: **Conjecture Cascade** · Brand mark: **d² = 0**
+> Status: v1 rebuild — one codebase, one canonical card set, everything on screen works.
+> Source material: 33 Grok report PDFs (archived in `docs/reports/`), two prototype codebases.
+
+---
+
+## 1. What this game is
+
+A fast, legible **physics-and-math card duel**. You are a researcher whose theories have
+become real, hostile objects ("Anomalies"). You break your opponent's **Coherence** to zero —
+or you prove reality inconsistent and **Ascend**.
+
+- 26 Coherence per player — 28 for the player going second, who also draws an extra card.
+- 5 energy fields drawn from physics and mathematics.
+- 218-card canonical set. Every card's rules text is implemented. No decoration mechanics.
+
+### Supersymmetry Break (Set 3 mechanic, measured)
+
+Every Set 3 Anomaly carries `partnerField`. When one arrives while you already control another
+Set 3 Anomaly of the same field, both halves gain +1/+1 and no Break is added. Arrive with no
+same-field partner and you take a Break counter; at 3 counters the symmetry collapses at your
+upkeep, costing 2 Coherence and resetting the count. The pairing reward is small and repeatable;
+the Break is the price of curving out in the wrong order.
+
+The first implementation paired two *specific* cards. Measured over 320 AI-vs-AI games it fired
+0.04–0.06 times per game — a lottery with a tax attached — and the deck won 1.6%. The rule was
+changed to same-field partnering: 2.0–2.3 pairings per game, 52% win rate (see below).
+
+Balance, 320 AI-vs-AI games, both seats, 40 seeds per opponent (`node .scratch/susybal.mjs 40`):
+
+| Opponent | SUSY wins | rate |
+| --- | --- | --- |
+| Quantum Foam | 39/80 | 49% |
+| Arithmetic Order | 43/80 | 54% |
+| Holographic Boundary | 41/80 | 51% |
+| Planck Entropy | 43/80 | 54% |
+| **overall** | **166/320** | **51.9%** |
+
+Three earlier builds of the same deck measured 1.6%, 4.4% and 6.3%. The cause was mana, not card
+power: the deck ran 4-cost cards with two or three Fields of that colour, so half of it was
+uncastable. `check:cards` now fails any deck whose maximum cost in a colour exceeds its Field count
+in that colour, so this cannot ship again.
+
+- Set 3 (**Supersymmetry Break**, 30 cards) ships as the first expansion, with one generated
+graphic per card from six parametric art families (`lattice`, `flow`, `brane`, `graph`, `spectrum`,
+`orbit`). See `docs/EXPANSION_PLAN.md` for how the remaining 21 sets reach ~700 cards.
+- Six expansion cards fill the thin draft fields: Geometry (`Euler's Polyhedron`, `Gauss Curvature`, `Aperiodic Tiling`) and Relativity (`Lorentz Factor`, `Twin Paradox`, `Gravitational Lensing`). Each ships a new hand-drawn visualization (`χ = V−E+F`, `K = 1/(r₁r₂)`, aperiodic tiling, the γ curve, twin worldlines, an Einstein ring). The Geometry/Relativity draft pool is 14 cards instead of 8. Decks are explicit card lists, so none of this moves constructed balance.
+
+### String Landscape (Set 4: branching, measured)
+
+A branching card resolves in two steps: it arrives, the game pauses, and its controller picks one
+of two modes. Mode I is the safe line. Mode II is stronger and banks a **Vacua**; at 3 Vacua the
+landscape collapses at upkeep for 2 Coherence and resets. The AI takes Mode II only while it holds
+no Vacua, so it branches deep once per game rather than walking into the collapse.
+
+Branching needed real engine machinery (a `pendingMode` pause, a `chooseMode` action, and a rule
+that no other action resolves until the branch is chosen), because every later choice-based set
+will reuse it.
+
+Balance, 320 AI-vs-AI games, both seats, 40 seeds per opponent (`node .scratch/setbal.mjs string_landscape 40`):
+
+| Opponent | Landscape wins | rate |
+| --- | --- | --- |
+| Quantum Foam | 38/80 | 48% |
+| Arithmetic Order | 38/80 | 48% |
+| Holographic Boundary | 45/80 | 56% |
+| Planck Entropy | 49/80 | 61% |
+| Supersymmetry Break | 45/80 | 56% |
+| **overall** | **215/400** | **53.8%** |
+
+The first three builds measured 22.5%, 22.3% and 27.3%. Substituting eight base 2-drops into the
+same deck lifted it to 45.8%, which located the fault precisely: the set's cheap slots were
+effect-only cards with no bodies. Re-costing one body and thickening four raised it to 53.8%.
+Two deck-structure changes (16 Fields → 12, curve lowered) had moved the number by less than a point,
+so the deck was never the main problem.
+
+**Bug found by the uniqueness guard:** the raster cache keyed on the SVG's *length*, so two
+different drawings of equal length could serve one cached image. It is now keyed on a hash of the
+markup; `uniqueart` reports 128/128.
+
+### Brane Worlds (Set 5: absorption, measured)
+
+A brane takes the first hit that would reach your Coherence each turn — up to its remaining
+toughness — and gains +1/+1 for doing it. Excess still lands on you, and a brane that takes lethal
+damage dies like any Anomaly, so a brane is a shield that hardens and eventually breaks.
+
+Balance, 480 AI-vs-AI games, both seats, 40 seeds per opponent (`node .scratch/setbal.mjs brane_worlds 40`):
+
+| Opponent | Brane wins | rate |
+| --- | --- | --- |
+| Quantum Foam | 45/80 | 56% |
+| Arithmetic Order | 32/80 | 40% |
+| Holographic Boundary | 44/80 | 55% |
+| Planck Entropy | 53/80 | 66% |
+| Supersymmetry Break | 42/80 | 53% |
+| String Landscape | 44/80 | 55% |
+| **overall** | **260/480** | **54.2%** |
+
+The first implementation measured 58.5%. Two caps were tried: at most 3 damage per hit changed
+nothing (most hits are smaller than that), and one absorption per turn brought it to 54.2%, which is
+the shipped rule — it also fits the card text better than a numeric cap.
+
+**Bug found while writing the tests:** combat damage did not go through `damagePlayer` at all; it
+subtracted Coherence inline. Branes would have absorbed spell damage but not attacks. Combat now
+routes through the same function, so every source of damage is consistent.
+
+### Loop Quantum Gravity (Set 6: Area, measured)
+
+Area is a second currency, banked rather than earned. Nodes and Equations with `area` add to
+`PlayerState.area` the moment they arrive; cards with `areaCost` require that much Area and spend it.
+A card you cannot cover is refused with a log line, not silently dropped, and the AI filters
+unaffordable Area cards out of its candidate list so it cannot stall on them.
+
+Balance, 560 AI-vs-AI games, both seats, 40 seeds per opponent:
+
+| Opponent | Loop wins | rate |
+| --- | --- | --- |
+| Quantum Foam | 42/80 | 53% |
+| Arithmetic Order | 40/80 | 50% |
+| Holographic Boundary | 45/80 | 56% |
+| Planck Entropy | 44/80 | 55% |
+| Supersymmetry Break | 56/80 | 70% |
+| String Landscape | 40/80 | 50% |
+| Brane Worlds | 26/80 | 33% |
+| **overall** | **293/560** | **52.3%** |
+
+The first build was **30.0%**, and the cause was structural, not a missing number: the deck banked Area
+with nothing to spend it on, and its bodies were 2/2s for two fields against decks full of 3/3s. Two
+controlled changes fixed it — efficient nodes (2/3, 3/4, 2/2-for-one) and exactly two payoff cards
+(Bekenstein Counting, Planck Star) rather than six. Sixteen fields stay, because the Area cards need
+double-colour support.
+
+Names are content too: the first draft shipped two different cards both called "Horizon Microstates".
+`check:cards` checks ids and set names, not display names — the codex screenshot caught it, and the
+Theorem is now "Microstate Count".
+
+### Causal Sets (Set 7: Order, measured)
+
+A causal set is a locally finite partial order, so Set 7 makes *sequence* the resource. Every player
+keeps `plays`, the number of non-Field cards they have cast this turn; it resets at the start of
+each turn. Two hooks read it:
+
+- `order: 1` — the card cannot arrive until at least one other card has been played this turn. A
+  refused event is logged, taps no Fields and does not count as an event.
+- `chain: n` — the card arrives with +1/+1 for every card already in its past this turn, up to `n`.
+
+Cheap events build the past; the expensive ones land last and inherit it. Fields deliberately do
+not count: casting a land is not an event.
+
+Balance, 640 AI-vs-AI games, both seats, 40 seeds per opponent:
+
+| Opponent | Causal wins | rate |
+| --- | --- | --- |
+| Quantum Foam | 39/80 | 49% |
+| Arithmetic Order | 40/80 | 50% |
+| Holographic Boundary | 39/80 | 49% |
+| Planck Entropy | 45/80 | 56% |
+| Supersymmetry Break | 48/80 | 60% |
+| String Landscape | 37/80 | 46% |
+| Brane Worlds | 25/80 | 31% |
+| Loop Quantum Gravity | 42/80 | 53% |
+| **overall** | **315/640** | **49.2%** |
+
+The first build measured **24.2%**. Rather than buff numbers, a probe ran the same deck four ways:
+delete `order`, delete `chain`, lower every `order: 2` to 1, and delete both.
+
+| Variant | Rate |
+| --- | --- |
+| shipped build | 30.9% |
+| gate removed | 43.1% |
+| growth removed | 29.7% |
+| order 2 → order 1 | 34.1% |
+| both removed (vanilla bodies) | 42.5% |
+
+Two structural facts fell out. The gate is expensive (+12 points when deleted), and even with no
+mechanic at all the card pool only reached 42.5% — it was simply under-costed bodies. `order: 2` was
+worse than expensive: satisfying it meant casting two cards *and* paying the card's own cost from
+untapped Fields in the same turn, which the one-Field-per-turn economy almost never allows. Those
+cards were dead weight, which is why lowering them was worth +3 on its own.
+
+The fix was pricing, not a new rule: every `order` card is now `order: 1` and sits clearly above the
+curve for its cost (Maximal Element 5/5 for three Fields, Future Cone 5/6, Chain Rig three damage for
+one), while the chain bodies were trimmed back to curve so the growth is the bonus rather than the
+baseline. Same deck, 49.2%. Note `chain` alone is worth roughly nothing (−1.2 points when deleted):
+it is a sequencing reward, not a power source, and the set's weight sits in the gate.
+
+### Asymptotic Safety (Set 8: Scale, measured)
+
+Gravity is not asymptotically free — its coupling grows at short distances — so the programme that
+would keep it predictive is *asymptotic safety*: a non-trivial ultraviolet fixed point. Set 8 turns
+that into a resource that must be climbed for and can be lost:
+
+- `climb: n` — the card pushes your Scale up by `n` rungs on arrival, capped at 4.
+- `scaled` — the body is +1/+1 for every rung you currently hold, recomputed live in `statsOf`.
+- Rungs settle by one at the start of each of your turns, and a tower still standing at the top
+  topples: every rung is lost and the player takes 2 Coherence.
+
+That is the whole tension. Height is power, but height decays, and standing at the top costs more than
+it earns. Unlike Area (spent) or Proof (banked), Scale is a *state you are currently in*, which is why
+it is read inside `statsOf` rather than paid on arrival: a Scaling body shrinks the moment the tower
+does, without tracking counters on the card.
+
+Balance, 720 AI-vs-AI games, both seats, 40 seeds per opponent:
+
+| Opponent | Asymptotic wins | rate |
+| --- | --- | --- |
+| Quantum Foam | 35/80 | 44% |
+| Arithmetic Order | 39/80 | 49% |
+| Holographic Boundary | 41/80 | 51% |
+| Planck Entropy | 46/80 | 57% |
+| Supersymmetry Break | 47/80 | 59% |
+| String Landscape | 44/80 | 55% |
+| Brane Worlds | 40/80 | 50% |
+| Loop Quantum Gravity | 42/80 | 53% |
+| Causal Sets | 36/80 | 45% |
+| **overall** | **370/720** | **51.4%** |
+
+The first 40-seed build measured **56.8%**. A probe asked where those points came from: the same deck
+with Scaling deleted, with climbing deleted, and with both halves stripped from its two flagship
+bodies (20 seeds per opponent, both seats, so roughly ±5 points).
+
+| Variant | Rate |
+| --- | --- |
+| shipped build | 61.9% |
+| no `scaled` anywhere | 58.6% |
+| no `climb` anywhere | 59.7% |
+| UV Attractor + UV Gravity bare | 58.9% |
+
+The mechanic was worth about three points; the rest was raw card quality. The base curve made the
+cause obvious: base Anomalies average 6.3 power+toughness at cost 3, while Graviton at Scale was 9 and
+Anomalous Dimension 10, and UV Attractor was 14 at cost 5 against 12.0. Trimming those three plus the
+two cheap climb bodies back to curve took the deck from 56.8% to **51.4%** without changing a rule —
+the same lesson as Set 7, in the opposite direction: price the bodies first, touch the mechanic last.
+
+The per-opponent spread is 44–59%. The worst point in the expansion pool is still Causal Sets against
+Brane Worlds (31%); that matchup, not Set 8, is the next balance job.
+
+### Draft balance (measured)
+
+Draft arms are not decks, so they get their own harness (`.scratch/draftbal.ts`): each field drafts
+its pair with the shipped picker, then plays 200 games — both seats — against one fixed reference
+draft (Quantum primary, Planck splash). AI vs AI, fixed seeds, ~3 points of noise per field.
+
+| Field (pairing) | With expansion | Same seeds, expansion cards removed |
+| --- | --- | --- |
+| Quantum (Quantum/Geometry) | 68.0% | 68.5% |
+| Planck (Planck/Relativity) | 62.0% | 66.0% |
+| Geometry (Geometry/Arithmetic) | **73.0%** | 60.0% |
+| Relativity (Relativity/Quantum) | 64.0% | 67.0% |
+| Arithmetic (Arithmetic/Relativity) | 57.5% | 57.5% |
+
+The six cards are worth **+13 points to the Geometry arm and −3 to Relativity**; the first pass was
++26 / −12, and tuning the bodies, the token and the two Relativity effects closed most of the gap.
+Spread across fields is 15.5 points against 11.0 without the expansion. Draft is looser than
+constructed because colour fixing dominates — the same Geometry cards that carry a Geometry-primary
+deck are near-dead as a three-field splash — so these numbers compare arms, not card quality in a
+vacuum.
+- Games target **6–10 minutes**.
+
+### Design pillars
+
+| Pillar | What it means in practice |
+| --- | --- |
+| **Readable at a glance** | One number to protect, one number to spend, one button to advance the turn. |
+| **The math is the art** | Every card's illustration is a real visualization of the conjecture it is named after. |
+| **Impacts feel like impacts** | Damage is loud: impact frames, screen shake, oversized numbers, particle bursts. |
+| **No dead text** | If it is printed on a card, the engine executes it. Cut everything else. |
+| **Ten-second teach** | Play a Field, play an Anomaly, attack, end turn. Keywords are one line each. |
+
+---
+
+## 2. Canon decisions (from the report corpus)
+
+- **Name**: *Conjecture Cascade* (the reports also float "Anomaly Cascade" as a placeholder; the
+  shipped name stays Conjecture Cascade, mark `d² = 0`).
+- **Fields are colorless card types with a field identity** — not MTG colors.
+- **Five fields and their identities** (established in `grok_report.pdf`):
+
+  | Field | Symbol | Identity | In play |
+  | --- | --- | --- | --- |
+  | Arithmetic | ∑ | Order, proof, control | Buffs, card draw, precision removal |
+  | Geometry | ⬡ | Growth, shape, self-similarity | Tokens, scaling bodies |
+  | Quantum | ~ | Uncertainty, chaos, evasion | Phase, random payoffs, draw |
+  | Planck | ħ | Tiny scale, destruction, heat | Burn, self-damage, entropy |
+  | Relativity | c | Speed, time, tempo | Haste, freezing, unblockable strikes |
+
+- **Win conditions**: Coherence 0, **or** trigger five **Infinite** effects (**Ascension**).
+- **Signature mythic**: *Singularity Ignition* — "d² = 0. Reality folds like cheap origami."
+  Art direction from `grok_report (31).pdf`: black void, nested collapsing card frames,
+  floating `d²` glyphs, cracked obsidian border, Hawking sparks.
+- **Backlash** is the identity mechanic: power now, Coherence later.
+
+### What was cut, and why
+
+The corpus describes **sets up to #24, 30 cards each (~700 cards)**, each with a bespoke
+mechanic and a "failure at N counters" backlash. That is 20+ parallel rules systems. For v1:
+
+| Cut | Reason |
+| --- | --- |
+| Sets 3, 8–24 (Fluctuations, Supersymmetry, String Landscape, Brane, Spin Foam, Causal Sets, Asymptotic Safety, Twistor, Cartan, Modal HoTT, …) | Each introduced an unimplemented mechanic. Their *best cards* survive as individual cards in the 158-card set; the sets themselves are archived. |
+| Boundary Encode / Decode, Prune, Emergence, Bubble, Symmetry Break, Landscape Flux, RG Flow, Twistor Correspondence | Nine mutually incompatible counter systems. Replaced by four keywords + one counter type (Entropy). |
+| Manual blocker assignment | Slows every combat and confuses new players. Combat auto-blocks with the defender's best available body; the attacker's decision is the interesting one. |
+| Main phase 2 | Nothing in the set needs it. One main phase, then attack, then end. |
+| Deck builder, leaderboard, local multiplayer ranking | Not needed to prove the game. Stats persist locally; decks are curated. |
+| Two prototype codebases (vanilla DOM game + React game) | Kept one: React + TypeScript + Vite. The vanilla build is recoverable from git history. |
+| 60 MB of PDFs at repo root | Moved to `docs/reports/`, excluded from the app bundle. |
+
+### Mechanics that shipped
+
+- **Infinite ∞** — when played, counts toward Ascension (5 wins). Usually comes with Backlash.
+- **Encode ⟐** — tap a non-Field permanent you control to bank a **Proof** counter on it. Tapped
+  Anomalies cannot attack or block, so encoding is a real tempo trade. Proof is a separate currency
+  from Entropy counters and never expires.
+- **Decode ⟐n** — spend n Proof counters from across your permanents to fire the printed effect. It
+  does not tap the card, so a single banked Proof can be read back the moment it is affordable.
+- **Ascension ladder** — every ∞ card that resolves claims the next rung, and the rung is named after
+  the card that claimed it. Each player's strip carries the five-pip track; clicking it opens the
+  ledger of rungs with each card's exact payoff, so the win condition is legible without the log.
+- **Backlash ⚠** — a real cost paid by the controller.
+- **Entropy Δ** — counters tick up each of your upkeeps; at the printed threshold, the card fires.
+- **Keywords**: Haste, Defender, Phase (can't be blocked), Vigilance, Sharp (+1 while attacking).
+- **Auras** — Theorems modify your Anomalies' stats while in play.
+- **Tap abilities** — Lab Techs tap for a repeatable effect.
+
+---
+
+## 3. Rules (the shipped ruleset)
+
+**Setup.** 26 Coherence (28 on the draw). 40-card deck, 16 Fields. Both players draw 5, then
+the player going second draws one more. You go first, and on turn one you get **one mulligan**:
+shuffle the opening hand back into the deck and draw one fewer. It is offered as a full-screen
+opening-hand sheet with Keep / Mulligan, closes as soon as you act, and is recorded like any other
+action, so replays include it. The Machine mulligans automatically when its average card score is
+below 16 (about 1 game in 8 in simulation).
+
+### Draft mode
+A second on-ramp. Pick a **primary** and a **splash** Field, then draft 13 cards out of three packs
+(5 / 4 / 4), taking one of three each round. Every offer is filtered to cards whose costs are payable
+with those two colours, so no pick is dead on arrival, and each offer always contains at least one
+on-colour card. The Machine takes the best of the two cards you leave behind, scored on stats, type,
+Infinite/Entropy value and curve. Both decks are completed with 4 basic primary Fields and 3 basic
+splash Fields — 20 cards each — and handed to the engine as explicit card lists instead of curated
+deck ids.
+
+### Set 2: Holographic Boundary
+A fourth curated deck and the home of Encode/Decode. Four cards carry the pair: **AdS/CFT
+Correspondence** (Anomaly, encode, Decode 2 → +3/+3 on itself), **Bekenstein Bound Violator**
+(Anomaly, encode), **Holographic Projector** (LabTech, encode, Decode 1 → 3 damage) and
+**Holographic Principle** (Theorem, Decode 2 → draw 2). The deck runs 9 Quantum / 6 Planck Fields, 15 Fields and 25 spells, and it is the only list
+that can reliably decode more than once a game. Cards show `ENC` / `DEC n` chips and a cyan `⟐n`
+badge for banked Proof; clicking any of your permanents opens the sheet with Encode/Decode actions
+and a Proof readout.
+
+The AI banks Proof only when a decoder is on board and total Proof is under 6, and it prefers to tap
+the weakest of two or more attackers, so the keyword costs it a swing rather than a turn.
+
+**Turn.**
+1. **Upkeep** — untap everything, draw 1, tick Entropy, fire Theorem auras/upkeeps.
+2. **Main** — play one Field (free), cast any number of affordable cards, tap Lab Techs.
+3. **Attack** — optional. Select any untapped, non-sick Anomalies (not Defender), confirm.
+   The defender auto-blocks with the best available bodies. Damage is simultaneous.
+4. **End** — pass.
+
+**Casting.** Costs are specific field pips plus optional `Any`. Tapping a Field pays for it.
+Untapped Fields are your available energy; there is no separate mana pool to track.
+
+**Combat.** Blocked pairs trade power simultaneously. Unblocked attackers hit Coherence.
+Toughness ≤ 0 sends an Anomaly to the graveyard.
+
+**Losing.** Coherence 0, or drawing from an empty deck with no cards left.
+**Winning.** Coherence 0 for the opponent, or 5 Infinite triggers (Ascension).
+
+**Auto-targeting.** Cards name their targets ("strongest enemy Anomaly", "weakest with power 2
+or less"). No targeting submenu — one click resolves the card exactly as printed.
+
+---
+
+### Balance (measured, not guessed)
+A headless harness drives the shipped AI on both seats and plays ~3,600 games per tuning pass
+(`.scratch/balance.ts`, gitignored). What it found and what changed:
+
+| Finding | Fix |
+| --- | --- |
+| The first seat won 58–61% of mirror matches. | Second seat gets +2 Coherence and an extra card; mirrors now sit at 50–53%. |
+| Games ended in ~8.5 turns, too fast for Ascension to matter. | Coherence raised 20 → 26; games now run 9–10 turns with Ascension roughly 45% of wins. |
+| Arithmetic Order won 80/20 against Planck. | Planck's bodies buffed (Vacuum Eruption 3/1, Heat Death 2/6, Singularity Pup 3/2, Absolute Zero 2/3, False Vacuum 2/2, Bekenstein 4/5), Heat Death's sweep moved to 2 counters, Entropy Spike now hits enemies only, self-Backlash reduced. |
+| Six cards were literally uncastable in their own decks (AdS/CFT and Holographic Principle needed Relativity; Banach–Tarski, Infinite Loop and d² needed colours their decks could not produce). | Off-colour splash costs re-pointed at colours the deck actually runs. Every card now gets played in simulation. |
+| Arithmetic's snowball was too efficient. | Pythagorean 3/3 → 3/2, Russell 4/2 → 3/2, Probability Forger +1/+1 → +1/+0, Prime Sieve 2 → 3 mana, d² 4 → 5 mana, Golden Ratio 3 → 4 mana. |
+
+Current spread over the last full pass (N=100 per matchup): Quantum Foam ~56%, Planck Entropy ~54%,
+Arithmetic Order ~47%, Holographic Boundary ~44–48%, mirrors 49–51%. The new deck started at 40% and
+gained roughly five to eight points from a 9/6 Field split, cheaper early bodies (Quantum Tunnel Rat),
+a 2/3 freeze body, 3-damage Decode on Holographic Projector and +3/+3 on AdS/CFT's Decode. It is the
+weakest list and the AI is its weaker pilot (it taps attackers for Proof), so the number is a floor.
+Seat effects are still ±8 at this sample size. The keyword is live, not decorative: across 1,600
+games the AI encoded 839 times and decoded 420 times.
+
+Arithmetic Order was the weak list (38% at N=60), with two 3-cost 1/1 bodies and no way to close.
+Three small buffs — Busy Beaver to 2 cost, Russell's Barber to 4/2, Prime Sieve to 3/3 — moved it to
+**43.3%** in the next N=60 pass, with the full spread now Quantum 50.0%, Planck 53.9%, Holographic
+Boundary 45.6%, Arithmetic 43.3% (180 games per deck, ±~4). Mirror matches still swing 57/43 and
+62/38 on seat, which is sample noise at this size, not a seat fix.
+
+---
+
+## 4. Presentation
+
+### Visual language
+- Void black (`#05060a`) with field-tinted nebulae; thin luminous rules; monospace numerals.
+- Card frames are cut-corner plates with a hairline field-colored border and a glass sheen.
+- Numbers are the loudest element on screen: oversized, outlined, gradient-filled.
+
+### Impact system
+| Event | Treatment |
+| --- | --- |
+| Any damage | Floating number over the victim, scaled by magnitude, random tilt, rise-and-fade. |
+| 3+ damage | Full-screen impact frame: white flash, radial speed lines, `IMPACT` word, ≈680 ms. |
+| 6+ damage / Infinite / lethal | Impact frame + screen shake + particle burst, `DEVASTATING` word. |
+| Anomaly death | Spark burst and a skull tick in the log. |
+| Ascension | Full-screen gold cinematic (≈4.3 s, skippable): three expanding rings, ascending motes, `∞` slam, `ASCENSION` title, then the result screen. |
+| Infinite trigger | One rung of the strip's five-pip ladder lights gold; the ladder ledger gains a row naming the card and its payoff. |
+| Turn change | Full-width banner wipe. |
+| Playable card | Slow pulse on the frame's border. |
+| Lethal available | Opponent's Coherence bar burns red and pulses. |
+
+### Math art
+Each card carries `math.formula`, `math.note` and a `math.viz` key. The renderer draws the
+visualization deterministically from the card id — the same card always looks the same, and the
+picture is the actual object (Cantor set after five middle-third removals, a Hilbert curve, the
+Zeno partial sums, two spheres from one, an Erdős–Szekeres-style prime grid, an AdS bulk with its
+boundary, a twistor null line, and so on). The Codex shows the formula and a one-paragraph
+explanation beside the art.
+
+### Set direction
+Each of the seven cascades has a house texture drawn behind the math, so a card's set is legible
+before you read a word: Base Set (drafting grid), Infinite Horizons (perspective horizon lines),
+Holographic Boundary (rim-dotted boundary circle), Multiverse Pruning (self-pruning branch tree),
+Entropy Descent (density-graded heat scatter), Eternal Inflation (overlapping bubble fronts),
+Quantum Geometry (spin lattice). The set sigil sits in the art's corner and in the card's type row.
+
+### Sound
+Everything is synthesized at runtime with Web Audio — no audio files, no downloads. Cards, attacks,
+hits, big hits, blocks, heals, draws, Infinite chimes, the Ascension chord, win/lose stings and a
+soft turn whoosh. Under it all runs an ambient bed: a four-voice pad drifting through Am – F – C – G
+every nine seconds, a whisper of filtered air, and a slow pentatonic bell motif, voiced between
+110 Hz and 523 Hz so laptop and phone speakers reproduce it. The bed starts on the first tap (browser
+autoplay rules) and keeps running across menu, codex and match. The master mute lives in
+`localStorage` and is exposed in the menu footer and the game rail.
+
+### Mobile
+Below 720 px the hand becomes a fanned arc of `md` cards (responsive overlap keeps any hand count
+on screen), the battlefield drops to `sm` cards, and tapping a hand card opens a bottom sheet with
+the full plate, the rules text and the formula, plus a guarded **Play** button. The coach, rail and
+strips reflow for a 390 px viewport.
+
+A 390 × 844 audit of the newer surfaces fixed three real defects: the run setup sheet's sticky
+footer covered the last ladder rungs (actions are static below 640 px, so the three rows and the
+"coherence resets" note are readable), the codex header squeezed the search box into a sliver beside
+the title (it now takes its own full-width row below 700 px), and the result screen's "your
+coherence" label wrapped to two lines making its stat box taller than its neighbours (labels are
+single-line at 9 px under 700 px, all three boxes now measure 72 px).
+
+## Art contract
+
+Every card owns its own visualization: one `VizKey` per card, no sharing. 158 cards, 158 keys, 158
+distinct rendered images. The 37 base-set cards that used to sit on 16 shared motifs now each have a bespoke
+drawing — scribbled probability fields, blur trails, virtual-pair bubbles, harvested pairs, nested
+echoes, L-system growth, cracked axioms, posterior histograms, collapse spirals, distillation funnels,
+warped metrics, eigenstate bars, pruning shears, boundary projections, implosion rings, vacuum
+siphons, self-referential loops, dilated clock faces, entropy sinks, brane-to-boundary projection and
+proof-by-contradiction arrows.
+
+The contract is enforced, not just documented: `node .scratch/uniqueart.mjs` regenerates the art for
+all 158 cards with identical colour, seed and set, then fails if any two keys or any two rendered
+images match, or if a drawing comes out suspiciously empty. Adding a card therefore requires a new
+`VizKey` and a new drawing — it cannot quietly reuse an existing one.
+
+## Performance
+
+Everything below is measured, not estimated: a `requestAnimationFrame` sampler in the cloud browser
+at 1440×900, 3 s per sample, against the dev server (production is the same DOM and CSS). The same
+sampler on a stripped static page in the same browser reads **60.1 fps**, so that is the ceiling —
+these numbers are within 1–2 fps of it except where noted.
+
+| What | First pass | Second pass | Now |
+| --- | --- | --- | --- |
+| Menu idle | 10 fps | 47–56 fps | **58.3–59.7 fps** |
+| Codex scroll (wheel) | 17 fps | 21 fps | **54.8–58.4 fps** |
+| Codex first paint | 1.06 s | 0.69–0.72 s | 0.69 s |
+| Board idle | — | — | **58.1–58.4 fps** |
+| AI turn (animations + FX) | — | — | **57.5 fps** |
+| Worst frame in a sample | 300 ms+ | 100 ms | 33–83 ms (50 ms typical) |
+
+The first pass cut the obvious paint costs; this pass found the structural ones:
+
+- **The scroll surface was transparent.** Every wheel frame re-composited the fixed nebula behind the
+  card grid. Giving `.card-grid` an opaque background alone took the codex from 17 to 44 fps.
+- **The atmosphere was four composited layers** — nebula, a masked grid, 48 twinkling stars, and a
+  vignette — over scrolling content. Rebuilt as **one cached gradient layer** (nebula + faint grid +
+  static star dots + vignette in a single `background`). That removed the 80–100 ms stalls entirely:
+  menu 55 → 59, board 56 → 59.
+- **Full-screen `backdrop-filter`** on the modal, side sheet, story panel and one overlay. Removed;
+  they sit on dark backdrops where an opaque fill is visually indistinguishable.
+- **Card chrome**: the hover shine pseudo-element and the inset-glow pseudo-element were painted on
+  all 158 cards. Replaced with a single 1px inner outline (~11 fps while scrolling).
+- **Codex virtualization**: a translated absolute canvas plus a row window, so scrolling never
+  reflows the grid, and `startTransition` keeps row mounts interruptible. Only ~20 cards exist in
+  the DOM at once.
+- **Art**: `ConjectureArt` now caches its generated markup per `(viz, seed, colour, set)` and, in the
+  codex, renders as a decoded `data:` SVG image instead of inline SVG that had to be re-rasterised
+  every scroll frame. The detail panel and the board keep inline SVG.
+- **FX** animated `filter: blur`, full-screen masked conic gradients, and `width`/`height` on rings.
+  All now animate `transform`/`opacity` only.
+
+What is still not 60: the first codex pass after load can show 50–83 ms frames at row boundaries
+while new cards mount; once warm it settles at 57–58. The grid paints ~1 Mpx of card per frame, and
+that paint is the residual cost — not JavaScript. Measured in the same browser: a canvas 2D pass
+drawing the same 20 card-sized gradient surfaces runs at **59 fps**, so even a canvas renderer would
+buy about one frame per second here. The GPU is an Intel UHD via ANGLE at DPR 1, so this is a weak
+integrated GPU, not software raster. A stronger GPU would clear both scenes outright; that has not
+been measured.
+
+Card art is deterministic per `(viz, seed, colour, set)`, so `ConjectureArt` and `CardFace` are
+memoised — with a comparator that ignores the instance object identity (the reducer replaces it on
+every action) and compares only the fields that change pixels. The Codex renders a window of rows
+(visible height + one screen of buffer) on a translated canvas, which is where most of the 1 s
+open time went.
+
+`reduce` costs ~0.36 ms per action in a Node benchmark (~2,800 actions/s), so the `structuredClone`
+of state is not the bottleneck; it was left alone rather than micro-optimised.
+
+### Opponent difficulty
+Three levels, chosen in the duel sheet. They change behaviour, not just numbers:
+
+- **Gentle** — plays the cheapest affordable card instead of the best one, never encodes or decodes,
+  and only swings with three attackers or when you are nearly broken. It beats Standard 42% of the
+  time (N=120, seat-balanced).
+- **Standard** — the full heuristic: curve out, bank Proof only when a decoder can spend it, swing
+  every turn.
+- **Brutal** — Standard's brain plus an early lethal check that accounts for what blockers will
+  absorb, and a thicker starting field (+8 Coherence, so it opens at 34). Measured at 63% against
+  Standard (N=120).
+
+Behaviour alone plateaued: a lethal check and a tighter mulligan threshold moved Brutal to 46–49%
+before the Coherence handicap, so the handicap is doing the honest work of making "Brutal" brutal.
+The level is stored with the replay and shown as a tag in the match history.
+
+### Cascade Run
+
+A three-duel ladder for the "one more run" loop. You pick one deck; the other three are played
+against you in order — **Gentle, Standard, Brutal** — so the run's difficulty is fixed and legible
+from the setup sheet. Coherence resets between duels, the deck is reshuffled, and a single loss ends
+the run. The depth you reach is stored as `bestRun` (0–3) and shown on the menu's record panel.
+
+In a match the rail carries a `RUN · DUEL n / 3` pill; the result screen replaces the rematch button
+with **Next duel →** on a win and shows cleared pips. Sequencing (which deck, which difficulty,
+cleared depth) lives in `src/lib/run.ts` as pure functions — `buildRun`, `configForRun`,
+`nextRunStep`, `clearedFor` — with a node test covering all four decks: three duels, never a mirror,
+ladder order, step-3 config, next-step exhaustion and cleared-depth maths (28 assertions).
+
+The result screen's copy and primary action come from `runResultView(run, win, reason)`, also pure:
+win at step 1–2 → "Ascended" + "Next duel →", win at step 3 → "Run complete" + "Finish run", any
+loss → "Run over" + "Main menu" with `step − 1` cleared. A second node test asserts all seven cases
+(28 checks), so the win path — which is hard to reach in a browser — is covered without one.
+
+### Daily Conjecture
+
+One seeded duel per local calendar day. `src/lib/daily.ts` derives the deck, the opponent, the
+difficulty and the shuffle seed from the date with an FNV-1a hash, so everyone opening the game on
+the same day faces the identical match. The menu card states today's pairing (`Arithmetic Order vs
+Holographic Boundary · standard · same seed for everyone`) and turns into "missed today" or
+"cleared today" with a **Replay** chip once played.
+
+Only the first attempt of a day counts — `recordDaily` is inert for same-day repeats, so replaying
+cannot farm or overwrite a result. Streaks advance on consecutive days won, drop to 0 on a loss, and
+restart at 1 after a skipped day; `bestStreak` survives both. 22 node assertions cover 336 date
+plans (all legal, never a mirror match), day keys across month and year boundaries, 28-day variety
+(23 distinct configurations) and every streak edge.
+
+Verified in the browser: two independent page loads of the same day produced the identical
+six-card opening hand, and losing a daily wrote `{date: '2026-11-28', won: false, streak: 0}` to
+storage and rendered `DAILY 2026-11-28 · MISSED · STREAK 0` on the result screen.
+
+### Match history
+Every finished match is appended to a capped history of **ten** replays in `localStorage`
+(`cc.replays.v1`), newest first, with its result, decks, turns and action count. The menu's side
+column lists the four most recent as `W/L · deck vs deck · turns · actions`; tapping one watches that
+exact game, and the ✕ on hover deletes a single entry. Replays written by older builds under the single-slot `cc.replay.v1` key are migrated on
+first load.
+
+### Replays
+Every finished match writes a replay to the history list: the exact opening snapshot plus the
+ordered action list. The snapshot is packed so each card instance stores a card id instead
+of its full definition — about 14 KB for a 40-card match, plus roughly 70 actions. Because the engine
+is seeded and deterministic, replaying those actions lands on the identical final position (verified
+action-by-action against a reference game).
+
+The result screen offers **Watch replay**, and the menu keeps **Watch your last game**. Playback
+reuses the real board with input disabled: a `REPLAY` tag, play/pause, 1×/2×/4× speed, an action
+counter and Exit. Ascension still plays its cinematic; the ladder, log and detail sheet stay
+inspectable.
+
+### Accessibility
+- Every card and control is a real button. Focus is visible everywhere: a pale violet ring on
+  controls and a field-coloured ring plus halo on cards.
+- Hand: Left/Right/Home/End move focus between cards, Enter or Space plays the focused card.
+- Board cards are focusable in both phases: Enter selects for combat, or opens the detail sheet when
+  inspecting is available.
+- The detail sheet and Ascension ladder are `role="dialog" aria-modal="true"` with a name, focus the
+  Close control on open, and close on Escape. The log drawer also closes on Escape; Escape unwinds
+  innermost first.
+- A polite live region mirrors the newest log line, so turn changes, damage, encodes and Infinite
+  triggers are announced without stealing focus.
+- Known gaps: no focus trap inside dialogs, no shortcut cheat-sheet in-game, and the coach overlay is
+  not announced as a dialog.
+
+---
+
+## 5. Roadmap after v1
+
+1. **Codex virtualisation** — `content-visibility` helps, but scrolling 98 full SVG cards still runs
+   at ~21 fps; real virtualisation or a lower-detail art path for thumbnails is the next win.
+2. **Art passes** — hand-inked variants for the 5 signature cards, keeping generated art for bulk.
+3. **Draft tuning** — measure win rates of drafted decks against the four curated lists; the draft pool
+   currently guarantees castability but not archetype depth (Geometry/Relativity only has 8 cards).
+4. **Ladder economy** — the ladder is currently a pure readout; consider spending rungs for effects,
+   which would need a second balance pass.
+5. **Set 2 depth** — Encode currently has three sources and two real decoders. A second pass should
+   add a cheap encoder and a Decode that interacts with the opponent's Proof, then re-run the sim.
+6. **Human-side measurement** — every balance number here is AI vs AI. Measure how much a human
+   mulligan and the three difficulty levels are actually worth in real play, and revisit Brutal's +8
+   if it proves more frustrating than hard.
+
+---
+
+## 6. Engineering
+
+```
+src/
+  data/cards.ts       98 cards, each with rules + math metadata (single source of truth)
+  data/decks.ts       4 curated 40-card decks
+  engine/engine.ts    pure reducer: state + action -> state + events
+  engine/ai.ts        one-action-per-tick heuristic opponent
+  engine/draft.ts     draft pools, offers, AI picks, deck assembly
+  art/ConjectureArt   deterministic SVG visualizations + per-set textures
+  lib/audio.ts        Web Audio synthesis: effects, ambient pad, persisted mute
+  lib/replay.ts       packed snapshots, action log, capped match history
+  components/         Menu, Codex, Draft, Game, CardFace, FxLayer, Ascension, Coach, HowToPlay
+  styles.css          design tokens, board, cards, impact frames, keyframes
+```
+
+The engine never touches the DOM. Every state change returns presentation **events**
+(`damage`, `draw`, `death`, `infinite`, `ascend`, `win`, …) which the view turns into effects.
+That separation is what makes the impact layer possible — and makes a replay viewer a small job.
+
+Randomness is seeded: shuffles and random-target effects draw from a mulberry32 cursor stored in
+`GameState.rng`, and every `reduce` reseeds from the incoming state. Replaying an action list
+therefore reproduces the game exactly rather than statistically.

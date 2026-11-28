@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.scratch/
+
+# Source design corpus: image-only PDF exports, archived on disk (see docs/REPORTS.md)
+docs/reports/
+*.local
+.DS_Store

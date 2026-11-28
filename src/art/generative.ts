@@ -1,0 +1,261 @@
+/**
+ * Parametric card art. Every expansion card names a family plus parameters that
+ * describe its own mathematics, e.g. `gen:lattice:6:5:2`. Keys are unique per
+ * card and the renderer is a pure function of them, so no two cards can share a
+ * picture.
+ */
+
+export interface GenCtx {
+  c: string
+  lite: string
+  r: () => number
+}
+
+const n = (v: number) => Math.round(v * 10) / 10
+
+const seg = (x1: number, y1: number, x2: number, y2: number, stroke: string, w = 1, op = 0.7) =>
+  `<line x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}" stroke="${stroke}" stroke-width="${w}" opacity="${op}" stroke-linecap="round"/>`
+
+const ring = (x: number, y: number, rad: number, stroke: string, w = 1, op = 0.7, dash = '') =>
+  `<circle cx="${n(x)}" cy="${n(y)}" r="${n(rad)}" fill="none" stroke="${stroke}" stroke-width="${w}" opacity="${op}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
+
+const dot = (x: number, y: number, rad: number, fill: string, op = 0.8) =>
+  `<circle cx="${n(x)}" cy="${n(y)}" r="${n(rad)}" fill="${fill}" opacity="${op}"/>`
+
+const path = (d: string, stroke: string, w = 1, op = 0.8, fill = 'none') =>
+  `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" opacity="${op}" stroke-linejoin="round" stroke-linecap="round"/>`
+
+const txt = (x: number, y: number, s: string, fill: string, size = 8.5, op = 0.65) =>
+  `<text x="${n(x)}" y="${n(y)}" fill="${fill}" font-size="${size}" opacity="${op}" text-anchor="middle" font-family="ui-monospace, monospace" font-weight="700">${s}</text>`
+
+function grid(ctx: GenCtx, step = 24, op = 0.05) {
+  let out = ''
+  for (let x = step; x < 200; x += step) out += seg(x, 0, x, 120, ctx.lite, 0.5, op)
+  for (let y = step; y < 120; y += step) out += seg(0, y, 200, y, ctx.lite, 0.5, op)
+  return out
+}
+
+/** Crystal with a defect: folds decide the cell shape, cells the count, defect the hole. */
+function lattice(ctx: GenCtx, folds: number, cells: number, defect: number) {
+  let s = grid(ctx, 24, 0.03)
+  const cols = Math.round(cells)
+  const rows = 4
+  const w = 150 / cols
+  const h = 76 / rows
+  const pts: [number, number][][] = []
+  for (let r = 0; r < rows; r++) {
+    const row: [number, number][] = []
+    for (let c = 0; c < cols; c++) {
+      const x = 26 + c * w + (r % 2 ? w / 2 : 0)
+      const y = 24 + r * h
+      row.push([x, y])
+      s += dot(x, y, 1.6, ctx.lite, 0.55)
+    }
+    pts.push(row)
+  }
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const [x, y] = pts[r][c]
+      if (c + 1 < cols) s += seg(x, y, pts[r][c + 1][0], pts[r][c + 1][1], ctx.lite, 0.6, 0.22)
+      const below = pts[r + 1]?.[c]
+      if (below) s += seg(x, y, below[0], below[1], ctx.lite, 0.6, 0.22)
+    }
+  }
+  const hole = Math.max(0, Math.min(cols * rows - 1, Math.round(defect)))
+  const hr = Math.floor(hole / cols)
+  const hc = hole % cols
+  const hp = pts[hr]?.[hc]
+  if (hp) {
+    s += ring(hp[0], hp[1], 7, ctx.c, 1.2, 0.8)
+    s += seg(hp[0] - 4, hp[1] - 4, hp[0] + 4, hp[1] + 4, ctx.c, 1.2, 0.7)
+    s += seg(hp[0] + 4, hp[1] - 4, hp[0] - 4, hp[1] + 4, ctx.c, 1.2, 0.7)
+  }
+  for (let i = 0; i < Math.max(2, Math.round(folds)); i++) {
+    const a = (i / Math.max(2, Math.round(folds))) * Math.PI
+    s += seg(100, 60, 100 + Math.cos(a) * 74, 60 + Math.sin(a) * 42, ctx.c, 0.6, 0.12)
+  }
+  return s + txt(100, 112, `${cols}×${rows} · ${Math.round(folds)}-fold`, ctx.lite, 8)
+}
+
+/** Vector field with sources and sinks. */
+function flow(ctx: GenCtx, sinks: number, swirl: number, density: number) {
+  let s = grid(ctx, 30, 0.03)
+  const k = Math.max(1, Math.round(sinks))
+  const points: [number, number][] = Array.from({ length: k }, (_, i) => [
+    50 + (i % 2) * 100 + (i > 1 ? 20 : -20),
+    40 + Math.floor(i / 2) * 40,
+  ])
+  const lines = 14 + Math.round(density * 10)
+  for (let i = 0; i < lines; i++) {
+    const a = (i / lines) * Math.PI * 2
+    let x = 100 + Math.cos(a) * 84
+    let y = 60 + Math.sin(a) * 48
+    let d = `M ${n(x)} ${n(y)}`
+    for (let step = 0; step < 18; step++) {
+      let vx = 0
+      let vy = 0
+      for (const [px, py] of points) {
+        const dx = px - x
+        const dy = py - y
+        const r2 = dx * dx + dy * dy + 40
+        vx += dx / r2
+        vy += dy / r2
+      }
+      vx += -Math.sin(a) * swirl * 0.02
+      vy += Math.cos(a) * swirl * 0.02
+      const len = Math.hypot(vx, vy) || 1
+      x += (vx / len) * 7
+      y += (vy / len) * 7
+      d += ` L ${n(x)} ${n(y)}`
+    }
+    s += path(d, i % 4 === 0 ? ctx.c : ctx.lite, 0.7, i % 4 === 0 ? 0.5 : 0.22)
+  }
+  for (const [px, py] of points) {
+    s += dot(px, py, 3, ctx.c, 0.85)
+    s += ring(px, py, 8, ctx.c, 0.8, 0.35, '3 4')
+  }
+  return s + txt(100, 112, `∇·v = ${swirl > 0 ? '+' : ''}${n(swirl)}`, ctx.lite, 8)
+}
+
+/** Stacked branes with open strings terminating on them. */
+function brane(ctx: GenCtx, layers: number, tension: number, strings: number) {
+  let s = grid(ctx, 30, 0.02)
+  const k = Math.max(2, Math.round(layers))
+  for (let i = 0; i < k; i++) {
+    const y = 22 + (i * 74) / (k - 1)
+    const bow = 10 + tension * 6
+    s += path(`M 16 ${y} Q 100 ${y - bow} 184 ${y}`, i === 0 ? ctx.c : ctx.lite, 1.1 - i * 0.1, 0.6 - i * 0.05)
+  }
+  const count = Math.max(1, Math.round(strings))
+  for (let i = 0; i < count; i++) {
+    const x = 40 + (i * 120) / Math.max(1, count - 1)
+    const y0 = 22 + tension * 6
+    const y1 = 96 - tension * 4
+    s += path(`M ${x} ${y0} C ${x + 16} ${(y0 + y1) / 2} ${x - 16} ${(y0 + y1) / 2} ${x} ${y1}`, ctx.lite, 1, 0.5)
+    s += dot(x, y0, 2, ctx.c, 0.8)
+    s += dot(x, y1, 2, ctx.c, 0.8)
+  }
+  return s + txt(100, 114, `${k} branes`, ctx.lite, 8)
+}
+
+/** Causal graph: nodes on a ring, edges respect a partial order. */
+function graph(ctx: GenCtx, nodes: number, degree: number, clustering: number) {
+  let s = ''
+  const k = Math.max(4, Math.round(nodes))
+  const pts: [number, number][] = Array.from({ length: k }, (_, i) => {
+    const a = -Math.PI / 2 + (i / k) * Math.PI * 2
+    const rad = 40 + (i % 3) * 6
+    return [100 + Math.cos(a) * rad * 1.3, 60 + Math.sin(a) * rad]
+  })
+  const links = Math.max(1, Math.round(degree))
+  for (let i = 0; i < k; i++) {
+    for (let d = 1; d <= links; d++) {
+      const j = (i + d) % k
+      if (clustering > 0.5 && d > 1) continue
+      s += seg(pts[i][0], pts[i][1], pts[j][0], pts[j][1], ctx.lite, 0.6, 0.2 + 0.1 * (d === 1 ? 1 : 0))
+    }
+  }
+  for (const [x, y] of pts) {
+    s += ring(x, y, 3.4, ctx.lite, 1, 0.6)
+    s += dot(x, y, 1.6, ctx.c, 0.8)
+  }
+  return s + txt(100, 114, `${k} events · deg ${links}`, ctx.lite, 8)
+}
+
+/** Eigenvalue spectrum: bars at peaks under a decay envelope. */
+function spectrum(ctx: GenCtx, peaks: number, decay: number, width: number) {
+  let s = grid(ctx, 30, 0.03)
+  const k = Math.max(3, Math.round(peaks))
+  for (let i = 0; i < k; i++) {
+    const x = 24 + (i * 152) / Math.max(1, k - 1)
+    const amp = Math.exp(-decay * i) * 62 + 6
+    s += seg(x, 96, x, 96 - amp, i % 2 === 0 ? ctx.c : ctx.lite, Math.max(1.5, width * 6), i % 2 === 0 ? 0.8 : 0.5)
+  }
+  let d = ''
+  for (let i = 0; i <= 60; i++) {
+    const x = 20 + i * 2.6
+    const y = 96 - Math.exp(-decay * (i / 8)) * 56
+    d += `${i === 0 ? 'M' : 'L'} ${n(x)} ${n(y)} `
+  }
+  s += path(d, ctx.lite, 1, 0.4, `${ctx.c}14`)
+  s += seg(16, 96, 184, 96, ctx.lite, 0.8, 0.3)
+  return s + txt(100, 112, `Eₙ ∝ e^(−${n(decay)}n)`, ctx.lite, 8)
+}
+
+/** Asymptotic-safety scale tower: each rung narrows, nodes thin with the ratio. */
+function hierarchy(ctx: GenCtx, levels: number, ratio: number, spread: number) {
+  let s = grid(ctx, 30, 0.02)
+  const k = Math.max(3, Math.min(6, Math.round(levels)))
+  const shrink = Math.max(0.35, Math.min(0.95, ratio))
+  const drift = Math.max(-1, Math.min(1, spread))
+  const dy = 74 / Math.max(1, k - 1)
+  const width = 152
+  for (let i = 0; i < k; i++) {
+    const y = 96 - i * dy
+    const w = width * Math.pow(shrink, i)
+    const x = 100 + drift * i * 6
+    const count = Math.max(2, Math.round(2 + (k - i) * 1.6))
+    s += seg(x - w / 2, y, x + w / 2, y, i === k - 1 ? ctx.c : ctx.lite, 1.1 - i * 0.1, 0.55 - i * 0.06)
+    for (let j = 0; j < count; j++) {
+      const px = x - w / 2 + (j * w) / (count - 1)
+      s += ring(px, y, 2.2, ctx.lite, 0.8, 0.45)
+      if (i < k - 1) {
+        const next = Math.max(2, Math.round(2 + (k - i - 1) * 1.6))
+        const w2 = w * shrink
+        const x2 = 100 + drift * (i + 1) * 6
+        const q = Math.min(next - 1, Math.round((j / (count - 1)) * (next - 1)))
+        const px2 = x2 - w2 / 2 + (q * w2) / (next - 1)
+        s += seg(px, y, px2, y - dy, ctx.lite, 0.5, 0.18)
+      }
+    }
+  }
+  s += dot(100 + drift * (k - 1) * 6, 96 - (k - 1) * dy, 3, ctx.c, 0.9)
+  return s + txt(100, 112, `Λ: ${k} · λ ${n(shrink)}`, ctx.lite, 8)
+}
+
+/** Precessing geodesics. */
+function orbit(ctx: GenCtx, precession: number, ecc: number, trails: number) {
+  let s = ''
+  const k = Math.max(1, Math.round(trails))
+  for (let i = 0; i < k; i++) {
+    const rot = i * precession * 14
+    const ry = 20 + ecc * 26
+    s += `<ellipse cx="100" cy="60" rx="${n(62 - i * 3)}" ry="${n(ry)}" fill="none" stroke="${i === 0 ? ctx.c : ctx.lite}" stroke-width="${1.2 - i * 0.12}" opacity="${0.7 - i * 0.12}" transform="rotate(${n(rot)} 100 60)"/>`
+  }
+  s += dot(100, 60, 4, ctx.c, 0.9)
+  s += ring(100, 60, 8, ctx.c, 0.7, 0.3, '2 4')
+  return s + txt(100, 114, `Δφ = ${n(precession * Math.PI * 6)}/orbit`, ctx.lite, 8)
+}
+
+export function isGenerative(viz: string): boolean {
+  return viz.startsWith('gen:')
+}
+
+export function drawGenerative(viz: string, ctx: GenCtx): string {
+  const parts = viz.split(':')
+  const family = parts[1]
+  const p = parts.slice(2).map((v) => Number(v) || 0)
+  switch (family) {
+    case 'lattice':
+      return lattice(ctx, p[0] ?? 6, p[1] ?? 5, p[2] ?? 0)
+    case 'flow':
+      return flow(ctx, p[0] ?? 2, p[1] ?? 0.5, p[2] ?? 0.5)
+    case 'brane':
+      return brane(ctx, p[0] ?? 3, p[1] ?? 0.4, p[2] ?? 4)
+    case 'graph':
+      return graph(ctx, p[0] ?? 7, p[1] ?? 2, p[2] ?? 0.3)
+    case 'spectrum':
+      return spectrum(ctx, p[0] ?? 6, p[1] ?? 0.5, p[2] ?? 0.4)
+    case 'orbit':
+      return orbit(ctx, p[0] ?? 0.4, p[1] ?? 0.5, p[2] ?? 3)
+    case 'hierarchy':
+      return hierarchy(ctx, p[0] ?? 5, p[1] ?? 0.7, p[2] ?? 0.2)
+    default:
+      return grid(ctx, 20, 0.06) + txt(100, 62, '?', ctx.c, 18, 0.6)
+  }
+}
+
+/** Builds a canonical generated key. Parameters are rounded so keys stay stable. */
+export function genViz(family: string, ...params: number[]): `gen:${string}` {
+  return `gen:${family}:${params.map((v) => Math.round(v * 100) / 100).join(':')}`
+}

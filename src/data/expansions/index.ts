@@ -1,0 +1,33 @@
+import type { CardDef } from '../../types'
+import { SET03 } from './set03'
+import { SET04 } from './set04'
+import { SET05 } from './set05'
+import { SET06 } from './set06'
+import { SET07 } from './set07'
+import { SET08 } from './set08'
+import { buildCard, validate, type Problem } from './schema'
+
+export const EXPANSION_SETS = [
+  { name: 'Supersymmetry Break', rows: SET03 },
+  { name: 'String Landscape', rows: SET04 },
+  { name: 'Brane Worlds', rows: SET05 },
+  { name: 'Loop Quantum Gravity', rows: SET06 },
+  { name: 'Causal Sets', rows: SET07 },
+  { name: 'Asymptotic Safety', rows: SET08 },
+]
+
+export const EXPANSION_CARDS: CardDef[] = EXPANSION_SETS.flatMap((s) => s.rows.map(buildCard))
+
+export function expansionProblems(): Problem[] {
+  const seen = new Set<string>()
+  const problems = EXPANSION_SETS.flatMap((s) => validate(s.rows, seen))
+  for (const set of EXPANSION_SETS) {
+    if (set.rows.length !== 30) {
+      problems.push({ id: set.name, reason: `${set.rows.length} cards, a set is exactly 30` })
+    }
+  }
+  if (new Set(EXPANSION_SETS.map((s) => s.name)).size !== EXPANSION_SETS.length) {
+    problems.push({ id: 'sets', reason: 'duplicate set name' })
+  }
+  return problems
+}

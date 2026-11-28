@@ -1,0 +1,209 @@
+# Expansion plan — 24 sets, ~700 cards
+
+**Goal:** ship every set in the report corpus — 24 sets of 30 cards (720) on top of the shipped 68,
+for **788 playable cards**, each with its own rules text, its mathematical note, and a graphic no
+other card shares.
+
+This document is the engineering plan. It is written so the work can proceed set by set without
+re-deciding anything, and so every claim is checkable by a script.
+
+---
+
+## 1. Why it is a system, not a data entry job
+
+Three constraints make 700 cards different from 68:
+
+1. **Text volume.** One `cards.ts` file with 788 hand-written object literals is ~9,000 lines. It
+   becomes unreviewable and unrebaselineable. Sets must be authored in a compact format and compiled.
+2. **Art volume.** 700 hand-drawn SVGs is not achievable and would bloat the bundle. The art must be
+   *generated from parameters* that come from the card's mathematics, while staying visually unique.
+3. **Balance surface.** Adding 720 cards changes draft pools, codex scanning and AI decision costs.
+   Each set needs its own measurement, not one global rebalance at the end.
+
+The pipeline built for the first set (Set 3) establishes all three.
+
+---
+
+## 2. Data architecture
+
+```
+src/data/cards.ts              base set (68) — unchanged, hand-authored
+src/data/expansions/
+  schema.ts                    tuple types + builder + validator
+  set03.ts ... set24.ts        one module per set, 30 rows each
+  index.ts                     EXPANSION_CARDS = sets.flatMap(build)
+```
+
+**Authoring format** — one row per card, positional, with defaults:
+
+```ts
+// id, name, field, type, cost, p/t, text, effects, flavor, rarity, art, formula, note
+['susy_gluino', 'Gluino Pair', 'Quantum', 'Anomaly', [3], [3, 3],
+ 'When this arrives, draw 1 if you control a Planck Anomaly.',
+ { onPlay: [['draw', 1]] },
+ 'Its partner is always one field away.', 'Uncommon',
+ ['spectrum', 5, 0.62, 0.3], 'm = |p₁ − p₂|', 'Superpartners share every quantum number but spin.'],
+```
+
+Effects use a positional micro-code (`['draw', 1]`, `['damagePlayer', 2]`, `['freeze', 'strongest']`)
+expanded by the builder into the engine's `Effect` union. The builder is the only place that knows
+the engine's shape, so a change to `Effect` breaks one file, not 720 rows.
+
+**Validation** (`npm run check:cards`) — fails the build if any card has:
+
+- a duplicate id, an unknown field/type/rarity, a cost outside 0–6 with at most two colours,
+- an Anomaly without power/toughness, a non-Anomaly with them,
+- an empty text, formula or note,
+- an effect the micro-code cannot express,
+- a `viz` shared with any other card (the art contract, below).
+
+---
+
+## 3. Art: parametric families, unique per card
+
+Every card's `math.viz` is either a hand-drawn key (the shipped 68) or a **generated key**:
+
+```
+gen:<family>:<p1>:<p2>:<p3>
+```
+
+`src/art/generative.ts` implements a family as a pure function of its parameters. Parameters are
+chosen per card from the card's own mathematics — symmetry order, peak count, decay rate, layer
+count, node degree — not from its name, so the picture means something.
+
+Twelve families cover the corpus's recurring objects:
+
+| Family | Params | Draws | Used by |
+| --- | --- | --- | --- |
+| `lattice` | folds, cells, defect | crystal / spin lattice with defects | Causal Sets, Asymptotic Safety |
+| `flow` | sinks, swirl, density | vector field with sources and sinks | Entropy, Foam Fluctuations |
+| `brane` | layers, tension, strings | stacked branes with open strings | Brane Worlds |
+| `graph` | nodes, degree, clustering | causal graph with partial order | Causal Sets, Modal HoTT |
+| `spectrum` | peaks, decay, width | eigenvalue spectrum + envelope | SUSY, LQG |
+| `orbit` | precession, ecc, trails | precessing geodesics | Cartan, Twistor |
+| `fibration` | base, fibre, twist | bundle with twisted fibres | Cartan Geometry, Twistor |
+| `hierarchy` | levels, ratio, spread | asymptotic-safety scale tower | Asymptotic Safety |
+| `braid` | strands, crossings, phase | anyon braid | Modal HoTT, Spin Foam |
+| `foam` | nodes, valence, curvature | spin-foam vertex | Loop Quantum Gravity |
+| `horizon` | rings, temp, evaporation | horizon with Hawking rings | Eternal Inflation |
+| `ladder` | rungs, offset, width | operator / creation ladder | String Landscape |
+
+The contract is already enforced by `.scratch/uniqueart.ts`: it renders every card with identical
+colour, seed and set and fails if two keys or two images match. Generated cards therefore cannot
+collide — the validator additionally requires each generated key to be distinct as a *string*.
+
+**Bundle cost is bounded**: a family is ~40 lines of code; 12 families ≈ 500 lines, versus ~700
+hand-drawn drawings (several MB). The art is rasterised at the same 200×120 viewBox and cached per
+key, so the codex's virtualised scrolling is unaffected.
+
+---
+
+## 4. Set table
+
+Mechanics are the report's counters with their failure thresholds. "Status" is honest: sets 3–8
+exist and are measured; 9–24 are still plans.
+
+| # | Set | Field focus | Core mechanic | Counter → failure | Status |
+| --- | --- | --- | --- | --- | --- |
+| — | Base Set (68) | all | — | — | shipped |
+| 1 | Infinite Horizons | Quantum | Ascension via Infinite | ∞ | shipped (as cards) |
+| 2 | Holographic Boundary | Quantum | Encode → Decode Proof | Proof | shipped (as cards) |
+| 3 | Supersymmetry Break | Quantum / Planck | Partner pairs: both halves on board → bonus | Break | **30 cards shipped (data + art); mechanic next** |
+| 4 | String Landscape | Quantum | Branching: pick one of two modes; mode II banks Vacua | Vacua | **30 cards + mechanic shipped; 53.8%** |
+| 5 | Brane Worlds | Relativity | Branes absorb the first hit on your Coherence each turn, and grow | Tension | **30 cards + mechanic shipped; 54.2%** |
+| 6 | Loop Quantum Gravity | Geometry | Spin networks; nodes tap for Area | Area | **30 cards + mechanic shipped; 52.3%** |
+| 7 | Causal Sets | Relativity | Causal order: an arrival needs a past, and grows from it | Order | **30 cards + mechanic shipped; 49.2%** |
+| 8 | Asymptotic Safety | Planck | Scale tower: climb for power, fall on failure | Scale | **30 cards + mechanic shipped; 51.4%** |
+| 9 | Twistor Theory | Geometry | Incidence: card pairs form a twistor line | Incidence | planned |
+| 10 | Modal HoTT | Arithmetic | Path types: identity proofs that copy/move | Path | planned |
+| 11 | Spin Foam | Quantum | Vertex amplitudes; faces pay for effects | Amplitude | planned |
+| 12 | Foam Fluctuations | Quantum | Bubble nucleation; tokens that decay | Nucleation | planned |
+| 13 | Emergent Life | Relativity | Cellular automaton growth on your board | Entropy cost | planned |
+| 14 | Supersymmetry Restoration | Planck | Repair Break counters for a burst | Break (spent) | planned |
+| 15 | Landscape Decay | Planck | Vacuum decay waves across lanes | Vacua | planned |
+| 16 | Tensor Networks | Geometry | Contract indices to fuse anomalies | Bond | planned |
+| 17 | Error Correction | Arithmetic | Syndrome counters; correct or cascade | Syndrome | planned |
+| 18 | Renormalization | Planck | Zoom: same card changes scale | Scale | planned |
+| 19 | Cartan Geometry | Geometry | Moving frames: rotate your board's costs | Connection | planned |
+| 20 | Modal Type Theory | Arithmetic | Propositions as types; proof terms as tokens | Context | planned |
+| 21 | Causal Dynamics | Relativity | Light-cone restriction on targets | Cone breach | planned |
+| 22 | Quantum Darwinism | Quantum | Redundant copies; only one survives | Redundancy | planned |
+| 23 | Black Hole Information | Planck | Information counters; recover on death | Information | planned |
+| 24 | Cartan Completion | Geometry | All previous counters at half cost | Connection | planned |
+
+720 cards at 30 each. Base 68 ships separately and is never rewritten; expansions are additive.
+
+---
+
+## 5. Phases and exit criteria
+
+**P0 — pipeline (done).**
+Compact schema, builder, validator, generative art (12 families scaffolded, 7 implemented: lattice,
+flow, brane, graph, spectrum, orbit, hierarchy),
+Set 3's 30 cards authored and playable, unique-art guard extended to generated keys.
+*Done:* `check:cards` passes (98 cards, 98 ids, 98 graphics), `uniqueart` passes (98 unique images),
+codex shows `98 / 98`, build clean at 321 KB JS / 104 KB gzip. 30 Set 3 cards are authored, playable
+with the shipped rules and each has its own generated graphic. The Partner/Break mechanic is NOT
+implemented yet — that is P1.
+
+**P1 — Set 3 complete (done).**
+Partner resolves by field: a Set 3 Anomaly arriving next to another of its field gives both +1/+1 and
+no Break; arriving alone adds Break, and the third one collapses at upkeep for 2 Coherence. The AI
+values a pairing at +9 and refuses to volunteer the third Break.
+*Done:* 13 engine assertions pass; `supersymmetry_break` ships as a 40-card menu deck measured at
+**51.9%** over 320 AI-vs-AI games (49–54% against each of the four base decks, both seats). The base
+68 are untouched, so their balance is unaffected. `check:cards` now also fails a deck that cannot pay
+its own colour costs — the bug that had this deck at 1.6%.
+
+**P2 — Sets 4–8.**
+One set per iteration: data, art params, mechanic, tests, measurement. Each ends with the same
+checklist. New mechanics must be additive — no edits to the base 68.
+
+*Set 4 (String Landscape) is done:* branching with a pending-choice pause (`chooseMode`), Vacua at
+3, AI that resolves its own branches, 30 cards, codex `128 / 128`, unique art `128/128`, measured
+**53.8%** over 400 AI-vs-AI games.
+
+*Set 5 (Brane Worlds) is done:* damage routing through `damagePlayer` so a brane takes the first blow
+each turn (capped by its remaining toughness), +1/+1 on absorption, 30 cards, codex `158 / 158`,
+unique art `158/158`, measured **54.2%** over 480 AI-vs-AI games.
+
+*Set 6 (Loop Quantum Gravity) is done:* spin-network nodes bank **Area** on arrival, heavy cards require
+and spend it (refused with a log line when the pool cannot cover them), 30 cards, codex `188 / 188`,
+unique art `188/188`, measured **52.3%** over 560 AI-vs-AI games.
+
+*Set 7 (Causal Sets) is done:* a per-turn `plays` counter is the causal past. `order: 1` cards cannot
+arrive before it (refusal taps nothing and is logged), `chain: n` cards arrive with +1/+1 per earlier
+event, capped at `n`; Fields do not count as events and the AI filters gated cards out of its
+candidates. 30 cards, codex `218 / 218`, unique art `218/218`, measured **49.2%** over 640 AI-vs-AI
+games after the first build came in at 24.2% (see the design bible's probe table — the gate was cheap to fix and `order: 2` was unreachable in a one-Field-per-turn economy).
+
+*Set 8 (Asymptotic Safety) is done:* `climb` pushes a per-player Scale (0–4) up on arrival, `scaled`
+bodies are +1/+1 per rung recomputed in `statsOf`, rungs settle by one each turn, and a tower left at
+the top topples for 2 Coherence. Layer 30 cards, the `asymptotic_safety` deck, codex `248 / 248`,
+unique art `248/248`. It first measured 56.8%; a probe showed Scaling was worth only ~3 points and the
+bodies were over curve, so pricing them back to curve landed **51.4%** over 720 AI-vs-AI games.
+
+**P3 — Sets 9–14.**
+Two sets per iteration once the mechanic vocabulary stabilises. Introduce the remaining six art
+families here.
+
+**P4 — Sets 15–24.**
+Batch work; each set's mechanic is a variant of one already shipped. Final pass: codex search over
+788 cards, bundle size, AI decision budget, full uniqueness run.
+
+**Every phase:** `tsc`, build, `check:cards`, `uniqueart`, and the draft-balance harness for the
+touched set. Performance is re-measured only when a phase changes rendering (P3 adds families).
+
+---
+
+## 6. Known risks
+
+- **Codex scale.** 788 cards in a virtualised grid is fine; search and filter must stay O(n) string
+  scans. Art is cached per key, so memory grows with *distinct* keys — 788 raster entries at
+  ~2 KB decoded is ~1.6 MB, acceptable.
+- **AI cost.** The AI enumerates legal actions; 700 cards in draft pools could slow it. Mitigation:
+  draft pools stay field-scoped (~40 cards), and constructed decks stay explicit.
+- **Text quality.** 720 flavour lines cannot all be hand-polished in one pass; the plan treats text
+  as data with a review phase per set, and the validator rejects empty fields rather than faking it.
+- **Balance.** Each set is measured against the fixed reference draft exactly like the expansion six
+  were; a set that lands outside 45–55% gets tuned before the next set starts.

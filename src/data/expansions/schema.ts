@@ -1,0 +1,193 @@
+import type {
+  Aura, CardDef, CardType, Cost, Effect, Field, Keyword, Pick, Rarity,
+} from '../../types'
+import { genViz } from '../../art/generative'
+
+/** Micro-code for abilities, so 700 rows never spell out the engine's unions. */
+export type Op =
+  | ['draw', number]
+  | ['damagePlayer', number, ('opponent' | 'self')?]
+  | ['damageAll', number, ('opponent' | 'self' | 'both')?]
+  | ['damageAnomaly', number, Pick]
+  | ['freeze', Pick]
+  | ['bounce', Pick]
+  | ['destroy', Pick, number?]
+  | ['buffSelf', number, number]
+  | ['buffAll', number, number]
+  | ['heal', number]
+  | ['token', number, number, number, string]
+  | ['untapFields', number]
+  | ['boundary', number, number]
+  | ['ignite', Pick]
+
+function op(o: Op): Effect {
+  switch (o[0]) {
+    case 'draw':
+      return { kind: 'draw', n: o[1] }
+    case 'damagePlayer':
+      return { kind: 'damagePlayer', amount: o[1], who: o[2] ?? 'opponent' }
+    case 'damageAll':
+      return { kind: 'damageAll', amount: o[1], side: o[2] ?? 'opponent' }
+    case 'damageAnomaly':
+      return { kind: 'damageAnomaly', amount: o[1], pick: o[2] }
+    case 'freeze':
+      return { kind: 'freeze', pick: o[1] }
+    case 'bounce':
+      return { kind: 'bounce', pick: o[1] }
+    case 'destroy':
+      return { kind: 'destroy', pick: o[1], maxPower: o[2] }
+    case 'buffSelf':
+      return { kind: 'buffSelf', power: o[1], toughness: o[2] }
+    case 'buffAll':
+      return { kind: 'buff', power: o[1], toughness: o[2], pick: 'all', side: 'self' }
+    case 'heal':
+      return { kind: 'heal', amount: o[1] }
+    case 'token':
+      return { kind: 'token', n: o[1], power: o[2], toughness: o[3], name: o[4] }
+    case 'untapFields':
+      return { kind: 'untapFields', n: o[1] }
+    case 'boundary':
+      return { kind: 'boundary', amount: o[1], need: o[2] }
+    case 'ignite':
+      return { kind: 'ignite', pick: o[1] }
+  }
+}
+
+export const ops = (list: Op[] | undefined): Effect[] | undefined =>
+  list ? list.map(op) : undefined
+
+/** One authored card. Kept terse on purpose: 30 of these per set, 24 sets. */
+export interface Row {
+  id: string
+  name: string
+  field: Field
+  type: CardType
+  cost: Cost
+  pt?: [number, number]
+  text: string
+  flavor: string
+  rarity: Rarity
+  cascade: string
+  /** [family, ...params] — becomes `gen:family:p1:p2:p3` */
+  art: [string, ...number[]]
+  formula: string
+  note: string
+  play?: Op[]
+  death?: Op[]
+  upkeep?: Op[]
+  infinite?: Op[]
+  backlash?: Op[]
+  keywords?: Keyword[]
+  aura?: Aura
+  decode?: { cost: number; effect: Op[] }
+  encode?: boolean
+  /** Brane Worlds: this Anomaly absorbs damage from your Coherence. */
+  brane?: boolean
+  /** Loop Quantum Gravity: banks Area on arrival, and/or spends it to be played. */
+  area?: number
+  areaCost?: number
+  /** Set-3 anomalies pair with any other anomaly of the same field. */
+  partnerField?: boolean
+  /** Branching card: label + micro-code per mode. Mode 1 costs a Vacua. */
+  modes?: { label: string; effect: Op[] }[]
+  /** Causal Sets: needs this many earlier plays this turn before it can arrive. */
+  order?: number
+  /** Causal Sets: arrives with +1/+1 per earlier play this turn, up to this much. */
+  chain?: number
+  /** Asymptotic Safety: pushes your Scale up by this much on arrival (max 4). */
+  climb?: number
+  /** Asymptotic Safety: +1/+1 for each rung of Scale. */
+  scaled?: boolean
+}
+
+export function buildCard(r: Row): CardDef {
+  const [family, ...params] = r.art
+  return {
+    id: r.id,
+    name: r.name,
+    type: r.type,
+    field: r.field,
+    cost: r.cost,
+    power: r.pt?.[0],
+    toughness: r.pt?.[1],
+    keywords: r.keywords,
+    text: r.partnerField ? `${r.text} Partner: another ${r.field} Anomaly.` : r.text,
+    flavor: r.flavor,
+    rarity: r.rarity,
+    cascade: r.cascade,
+    math: { viz: genViz(family, ...params), formula: r.formula, note: r.note },
+    onPlay: ops(r.play),
+    onDeath: ops(r.death),
+    upkeep: ops(r.upkeep),
+    infinite: r.infinite ? { effect: ops(r.infinite)!, backlash: ops(r.backlash) } : undefined,
+    aura: r.aura,
+    decode: r.decode ? { cost: r.decode.cost, effect: ops(r.decode.effect)! } : undefined,
+    encode: r.encode,
+    brane: r.brane,
+    area: r.area,
+    areaCost: r.areaCost,
+    partnerField: r.partnerField ? r.field : undefined,
+    modes: r.modes?.map((m) => ({ label: m.label, effects: ops(m.effect)! })),
+    order: r.order,
+    chain: r.chain,
+    climb: r.climb,
+    scaled: r.scaled,
+  }
+}
+
+export interface Problem {
+  id: string
+  reason: string
+}
+
+const FIELDS: Field[] = ['Quantum', 'Planck', 'Geometry', 'Relativity', 'Arithmetic']
+const TYPES: CardType[] = ['Anomaly', 'Field', 'LabTech', 'Equation', 'Theorem']
+const RARITIES: Rarity[] = ['Common', 'Uncommon', 'Rare', 'Mythic']
+
+/** Structural checks that must hold for every authored row. */
+export function validate(rows: Row[], seenIds = new Set<string>()): Problem[] {
+  const problems: Problem[] = []
+  const viz = new Map<string, string>()
+  for (const r of rows) {
+    const bad = (reason: string) => problems.push({ id: r.id, reason })
+    if (seenIds.has(r.id)) bad('duplicate id')
+    seenIds.add(r.id)
+    if (!FIELDS.includes(r.field)) bad(`unknown field ${r.field}`)
+    if (!TYPES.includes(r.type)) bad(`unknown type ${r.type}`)
+    if (!RARITIES.includes(r.rarity)) bad(`unknown rarity ${r.rarity}`)
+    if (!r.name || !r.text || !r.flavor || !r.formula || !r.note) bad('empty required text')
+    if (!r.cost || Object.keys(r.cost).length === 0) bad('missing cost')
+    const pips = Object.values(r.cost).reduce((a, b) => a + (b ?? 0), 0)
+    if (pips < 0 || pips > 8) bad(`implausible cost ${pips}`)
+    if (Object.keys(r.cost).length > 2) bad('cost uses more than two colours')
+    if (Object.keys(r.cost).some((k) => !FIELDS.includes(k as Field) && k !== 'Any')) bad('cost uses unknown colour')
+    if (r.type === 'Anomaly' && (!r.pt || r.pt[0] === undefined)) bad('Anomaly without power/toughness')
+    if (r.type !== 'Anomaly' && r.pt) bad('non-Anomaly with power/toughness')
+    if (r.modes) {
+      if (r.modes.length !== 2) bad('a branching card needs exactly two modes')
+      if (r.modes.some((m) => !m.label || !m.effect.length)) bad('branching mode without label or effect')
+    }
+    if (r.brane && r.type !== 'Anomaly') bad('branes must be Anomalies')
+    if (r.brane && (!r.pt || r.pt[1] < 3)) bad('a brane needs toughness 3 or more to absorb anything')
+    if (r.partnerField && r.type !== 'Anomaly') bad('partner rule only applies to Anomalies')
+    if (r.partnerField && r.type === 'Anomaly' && !r.pt) bad('partnered Anomaly without P/T')
+    if (r.order !== undefined) {
+      if (!Number.isInteger(r.order) || r.order < 1 || r.order > 2) bad(`implausible order ${r.order}`)
+      if (r.type === 'Field') bad('a Field cannot wait for a causal past')
+    }
+    if (r.chain !== undefined) {
+      if (r.type !== 'Anomaly') bad('chain growth only applies to Anomalies')
+      if (!Number.isInteger(r.chain) || r.chain < 1 || r.chain > 3) bad(`implausible chain ${r.chain}`)
+    }
+    if (r.order !== undefined && r.chain !== undefined) bad('a card cannot be both late and growing')
+    if (r.climb !== undefined && (!Number.isInteger(r.climb) || r.climb < 1 || r.climb > 2)) {
+      bad(`implausible climb ${r.climb}`)
+    }
+    if (r.scaled && r.type !== 'Anomaly') bad('scaling only applies to Anomalies')
+    const key = genViz(String(r.art[0]), ...r.art.slice(1).map(Number))
+    const prev = viz.get(key)
+    if (prev) bad(`shares art key with ${prev} (${key})`)
+    else viz.set(key, r.id)
+  }
+  return problems
+}

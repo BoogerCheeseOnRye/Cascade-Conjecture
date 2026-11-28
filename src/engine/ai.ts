@@ -1,0 +1,188 @@
+import {
+  BREAK_LIMIT, SCALE_TOP, canAfford, canDecode, canEncode, orderReady, proofTotal, statsOf,
+  validAttackers,
+} from './engine'
+import type { Action, CardInstance, GameState } from '../types'
+
+function scoreCard(state: GameState, card: CardInstance, meId: 0 | 1): number {
+  const def = card.def
+  let score = 10
+
+  if (def.partnerField) {
+    // Supersymmetry Break: chase the pairing, and never volunteer the third Break.
+    const mate = state.players[meId].battlefield.some(
+      (c) => c.def.type === 'Anomaly' && c.def.partnerField === def.partnerField,
+    )
+    if (mate) score += 9
+    else if (state.players[meId].break >= BREAK_LIMIT - 1) score -= 18
+  }
+
+  if (def.brane && state.players[meId].coherence <= 18) score += 7
+  if (def.area) score += 8
+  if (def.areaCost && state.players[meId].area >= def.areaCost) score += 6
+
+  // Causal Sets: a card with a past is worth more than one without.
+  if (def.order) score += def.order * 3
+  if (def.chain) score += state.players[meId].plays * 4
+
+  // Asymptotic Safety: a scaling body is only worth its cost at altitude, and
+  // climbing into the unstable top rung is a poor trade at low Coherence.
+  const scale = state.players[meId].scale
+  if (def.climb) score += scale + def.climb >= SCALE_TOP && state.players[meId].coherence <= 12 ? 1 : 8
+  if (def.scaled) score += scale * 5 - (scale === 0 ? 3 : 0)
+
+  if (def.type === 'Anomaly') {
+    score += ((def.power ?? 0) + (def.toughness ?? 0)) * 3
+    if (def.keywords?.includes('Phase')) score += 6
+    if (def.keywords?.includes('Haste')) score += 4
+    if (def.keywords?.includes('Defender')) score -= 2
+    if (def.infinite) score += 14
+    if (def.entropy) score += 5
+  } else if (def.type === 'Equation') {
+    score += 8
+    if (def.id === 'eq_singularity') score += 10
+    if (def.id === 'eq_decohere') score += 4
+  } else if (def.type === 'Theorem') {
+    score += def.aura ? Math.abs(def.aura.power + def.aura.toughness) * 8 + 10 : 12
+  } else if (def.type === 'LabTech') {
+    score += 6
+  }
+
+  // don't clog hand with draw
+  if (def.onPlay?.some((e) => e.kind === 'draw') && state.players[meId].hand.length >= 6) {
+    score -= 12
+  }
+  // if lethal is close, favour face damage
+  const opp = state.players[(1 - meId) as 0 | 1]
+  if (opp.coherence <= 6) {
+    const burst = def.onPlay?.some(
+      (e) => e.kind === 'damagePlayer' && e.who !== 'self',
+    )
+    if (burst) score += 20
+  }
+  return score
+}
+
+export type Difficulty = 'gentle' | 'standard' | 'brutal'
+
+/** One decision per call so the UI can animate each step. */
+export function aiNextAction(state: GameState, difficulty: Difficulty = 'standard'): Action | null {
+  // Branches must be resolved first. Prefer the stronger (second) mode unless it
+  // would tip the AI into a collapse it cannot afford.
+  if (state.pendingMode) {
+    const p = state.players[state.pendingMode.player]
+    return { type: 'chooseMode', mode: p.vacua >= 1 ? 0 : 1 }
+  }
+  if (state.winner !== undefined) return null
+  if (state.active !== 1) return null
+
+  const me = state.players[1]
+  const opp = state.players[0]
+
+  if (state.phase === 'combat') {
+    const attackers = validAttackers(state)
+    return { type: 'confirmAttackers', uids: attackers.map((c) => c.uid) }
+  }
+
+  // Brutal: take the kill the moment it is truly on the table — blockers eat damage,
+  // so only go early when the swing punches through the whole defensive board.
+  if (difficulty === 'brutal' && !state.attacked) {
+    const damage = validAttackers(state).reduce((sum, c) => sum + statsOf(state, c).power, 0)
+    const blockers = opp.battlefield.filter(
+      (c) => c.def.type === 'Anomaly' && !c.tapped,
+    )
+    const absorb = blockers.reduce((sum, c) => sum + statsOf(state, c).toughness, 0)
+    if (damage > 0 && damage >= opp.coherence + absorb) return { type: 'attack' }
+  }
+
+  // 0. redraw a genuinely bad opening hand, once
+  if (
+    difficulty !== 'gentle' &&
+    state.turn === 1 &&
+    !me.mulliganed &&
+    me.battlefield.length === 0 &&
+    me.hand.length > 2
+  ) {
+    const quality =
+      me.hand.reduce((sum, c) => sum + scoreCard(state, c, 1), 0) / me.hand.length
+    if (quality < (difficulty === 'brutal' ? 14 : 16)) return { type: 'mulligan' }
+  }
+
+  // 1. a Field, if we haven't played one
+  if (me.fieldsPlayed < 1) {
+    const field = me.hand.find((c) => c.def.type === 'Field')
+    if (field) return { type: 'playCard', uid: field.uid }
+  }
+
+  // 2. untapped Lab Techs
+  const tech = me.battlefield.find(
+    (c) => c.def.type === 'LabTech' && !c.tapped && Boolean(c.def.tapAbility),
+  )
+  if (tech) return { type: 'activate', uid: tech.uid }
+
+  // 3. spend Proof that is already banked
+  if (difficulty !== 'gentle') {
+    const decoder = me.battlefield.find((c) => canDecode(me, c))
+    if (decoder) return { type: 'decode', uid: decoder.uid }
+  }
+
+  // 4. best affordable non-field card (Gentle takes the cheapest instead)
+  const playable = me.hand
+    .filter(
+      (c) =>
+        c.def.type !== 'Field' &&
+        canAfford(me, c.def.cost) &&
+        (c.def.areaCost ?? 0) <= me.area &&
+        orderReady(me, c.def),
+    )
+    .sort((a, b) =>
+      difficulty === 'gentle'
+        ? a.def.cost >= b.def.cost
+          ? 1
+          : -1
+        : scoreCard(state, b, 1) - scoreCard(state, a, 1),
+    )
+  if (playable.length > 0) {
+    return { type: 'playCard', uid: playable[0].uid }
+  }
+
+  // Proof is only worth banking if something on board can spend it.
+  const wantsProof =
+    proofTotal(me) < 6 && me.battlefield.some((c) => Boolean(c.def.decode))
+
+  // 5. with two or more attackers, tap the weakest to bank Proof and swing with the rest
+  if (difficulty !== 'gentle' && !state.attacked && wantsProof) {
+    const attackers = validAttackers(state)
+    if (attackers.length >= 2) {
+      const encoders = attackers
+        .filter((c) => canEncode(c))
+        .sort((a, b) => statsOf(state, a).power - statsOf(state, b).power)
+      if (encoders.length > 0) return { type: 'encode', uid: encoders[0].uid }
+    }
+  }
+
+  // 6. attack — Gentle only swings with a crowd or a nearly-broken opponent
+  if (!state.attacked && validAttackers(state).length > 0) {
+    const ready = difficulty !== 'gentle' || opp.coherence <= 12 || validAttackers(state).length >= 3
+    if (ready) return { type: 'attack' }
+  }
+
+  // 7. bank Proof with anything that cannot attack this turn
+  if (wantsProof && validAttackers(state).length === 0) {
+    const encoder = me.battlefield.find((c) => canEncode(c))
+    if (encoder) return { type: 'encode', uid: encoder.uid }
+  }
+
+  // 8. pass
+  return { type: 'endTurn' }
+}
+
+/** Rough board read, used for the "AI is thinking" flourish and future difficulty. */
+export function boardPower(state: GameState, id: 0 | 1): number {
+  return state.players[id].battlefield
+    .filter((c) => c.def.type === 'Anomaly')
+    .reduce((sum, c) => {
+      const s = statsOf(state, c)
+      return sum + s.power + s.toughness
+    }, 0)
+}
