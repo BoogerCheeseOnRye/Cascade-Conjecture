@@ -99,6 +99,15 @@ export function statsOf(state: GameState, inst: CardInstance): { power: number; 
     power += mine.scale
     toughness += mine.scale
   }
+  // Spin Foam: a vertex's amplitude is the number of kinds of thing meeting at it.
+  if (inst.def.vertex) {
+    const kinds = new Set(
+      mine.battlefield.filter((c) => c !== inst && c.def.type !== 'Field').map((c) => c.def.type),
+    )
+    const amp = Math.min(inst.def.vertex, kinds.size)
+    power += amp
+    toughness += amp
+  }
   // Modal HoTT: identity types — bodies of equal cost are the same term, and grow.
   if (inst.def.equal) {
     const cost = totalCost(inst.def.cost)
@@ -182,6 +191,17 @@ export const totalCost = (cost: Cost): number =>
 /** Causal Sets: has this player played enough cards this turn to place the event? */
 export function orderReady(p: PlayerState, def: CardDef): boolean {
   return (def.order ?? 0) <= p.plays
+}
+
+/** Spin Foam: untapped Lab Techs and Theorems are the faces that can pay. */
+export function untappedFaces(p: PlayerState): CardInstance[] {
+  return p.battlefield.filter(
+    (c) => (c.def.type === 'LabTech' || c.def.type === 'Theorem') && !c.tapped,
+  )
+}
+
+export function faceReady(p: PlayerState, def: CardDef): boolean {
+  return (def.faceCost ?? 0) <= untappedFaces(p).length
 }
 
 /** Asymptotic Safety: the tower tops out here, and the top is unstable. */
@@ -762,6 +782,15 @@ function reduceInner(prev: GameState, action: Action): StepResult {
           return { state, events }
         }
         me.area -= card.def.areaCost
+      }
+
+      // Spin Foam: a vertex is paid for by the faces that meet at it.
+      if (card.def.faceCost) {
+        if (!faceReady(me, card.def)) {
+          pushLog(state, `${card.def.name} needs ${card.def.faceCost} untapped face(s).`, 'system')
+          return { state, events }
+        }
+        for (const face of untappedFaces(me).slice(0, card.def.faceCost)) face.tapped = true
       }
 
       // Causal Sets: an event cannot arrive before its causal past.

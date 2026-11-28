@@ -100,8 +100,8 @@ key, so the codex's virtualised scrolling is unaffected.
 
 ## 4. Set table
 
-Mechanics are the report's counters with their failure thresholds. "Status" is honest: sets 3–10
-exist and are measured; 11–24 are still plans.
+Mechanics are the report's counters with their failure thresholds. "Status" is honest: sets 3–11
+exist and are measured; 12–24 are still plans.
 
 | # | Set | Field focus | Core mechanic | Counter → failure | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -116,7 +116,7 @@ exist and are measured; 11–24 are still plans.
 | 8 | Asymptotic Safety | Planck | Scale tower: climb for power, fall on failure | Scale | **30 cards + mechanic shipped; 51.4%** |
 | 9 | Twistor Theory | Geometry | Incidence: card pairs form a twistor line | Incidence | **30 cards + mechanic shipped; 54.6%** |
 | 10 | Modal HoTT | Arithmetic | Path types: identity proofs that copy/move | Path | **30 cards + mechanic shipped; 50.6%** |
-| 11 | Spin Foam | Quantum | Vertex amplitudes; faces pay for effects | Amplitude | planned |
+| 11 | Spin Foam | Quantum | Vertex amplitudes; faces pay for effects | Amplitude | **30 cards + mechanic shipped; 53.2%** |
 | 12 | Foam Fluctuations | Quantum | Bubble nucleation; tokens that decay | Nucleation | planned |
 | 13 | Emergent Life | Relativity | Cellular automaton growth on your board | Entropy cost | planned |
 | 14 | Supersymmetry Restoration | Planck | Repair Break counters for a burst | Break (spent) | planned |
@@ -139,7 +139,7 @@ exist and are measured; 11–24 are still plans.
 
 **P0 — pipeline (done).**
 Compact schema, builder, validator, generative art (12 families scaffolded, 7 implemented: lattice,
-flow, brane, graph, spectrum, orbit, hierarchy, fibration, braid),
+flow, brane, graph, spectrum, orbit, hierarchy, fibration, braid, foam),
 Set 3's 30 cards authored and playable, unique-art guard extended to generated keys.
 *Done:* `check:cards` passes (98 cards, 98 ids, 98 graphics), `uniqueart` passes (98 unique images),
 codex shows `98 / 98`, build clean at 321 KB JS / 104 KB gzip. 30 Set 3 cards are authored, playable
@@ -155,7 +155,7 @@ values a pairing at +9 and refuses to volunteer the third Break.
 68 are untouched, so their balance is unaffected. `check:cards` now also fails a deck that cannot pay
 its own colour costs — the bug that had this deck at 1.6%.
 
-**P2 — Sets 4–10.**
+**P2 — Sets 4–11.**
 One set per iteration: data, art params, mechanic, tests, measurement. Each ends with the same
 checklist. New mechanics must be additive — no edits to the base 68.
 
@@ -196,7 +196,13 @@ cards, the `modal_hott` deck, codex `308 / 308`, unique art `308/308`, a `braid`
 build **64.9%**, because +1/+1 per same-cost friend doubled the bonus on 2-drops; proving power only
 (+1/+0) landed **50.6%** over 880 games with no cost changes.
 
-**P3 — Sets 11–14.**
+*Set 11 (Spin Foam) is done:* `vertex: n` is +1/+1 per distinct non-Field card type you control and
+`faceCost: n` taps `n` of your untapped Lab Techs/Theorems to arrive (refused with a log line when it
+cannot be paid), which is the first mechanic that wants support cards to stay on the board. 30 cards,
+the `spin_foam` deck, codex `338 / 338`, unique art `338/338`, a `foam` art family. First build
+**58.6%**, body trims to curve landed **53.2%** over 960 games.
+
+**P3 — Sets 12–14.**
 Two sets per iteration once the mechanic vocabulary stabilises. Introduce the remaining six art
 families here.
 

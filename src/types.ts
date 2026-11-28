@@ -113,6 +113,10 @@ export interface CardDef {
   line?: Field
   /** Modal HoTT: +1/+1 per other Anomaly you control with the same total cost, capped. */
   equal?: number
+  /** Spin Foam: +1/+1 per distinct non-Field card type you control, capped. */
+  vertex?: number
+  /** Spin Foam: taps this many untapped Lab Techs/Theorems you control to arrive. */
+  faceCost?: number
 }
 
 export interface CardInstance {

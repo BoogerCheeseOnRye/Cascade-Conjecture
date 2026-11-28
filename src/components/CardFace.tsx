@@ -190,6 +190,16 @@ function CardFaceImpl({
               EQ {card.equal}
             </span>
           ) : null}
+          {card.vertex ? (
+            <span className="kw" style={{ color: meta.color }}>
+              VX {card.vertex}
+            </span>
+          ) : null}
+          {card.faceCost ? (
+            <span className="kw" style={{ color: meta.color }}>
+              FACE {card.faceCost}
+            </span>
+          ) : null}
           {card.encode ? (
             <span className="kw" style={{ color: '#67e8f9' }}>
               ENC

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
-  canAfford, canDecode, canEncode, initGame, orderReady, proofTotal, reduce, resourcesOf, statsOf,
-  validAttackers,
+  canAfford, canDecode, canEncode, faceReady, initGame, orderReady, proofTotal, reduce, resourcesOf,
+  statsOf, validAttackers,
 } from '../engine/engine'
 import { aiNextAction } from '../engine/ai'
 import { DECK_BY_ID } from '../data/decks'
@@ -555,7 +555,7 @@ export default function Game({
                 const affordable =
                   card.def.type === 'Field'
                     ? me.fieldsPlayed < 1
-                    : canAfford(me, card.def.cost) && orderReady(me, card.def)
+                    : canAfford(me, card.def.cost) && orderReady(me, card.def) && faceReady(me, card.def)
                 const playable =
                   myTurn && game.phase === 'main' && (config.hotseat ? game.active === me.id : true) && affordable
                 const mid = (me.hand.length - 1) / 2
@@ -736,7 +736,7 @@ export default function Game({
                       game.phase !== 'main' ||
                       (inspect.def.type === 'Field'
                         ? me.fieldsPlayed >= 1
-                        : !canAfford(me, inspect.def.cost) || !orderReady(me, inspect.def))
+                        : !canAfford(me, inspect.def.cost) || !orderReady(me, inspect.def) || !faceReady(me, inspect.def))
                     }
                     onClick={() => {
                       playCard(inspect.uid)

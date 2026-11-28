@@ -1,6 +1,6 @@
 import {
   BREAK_LIMIT, SCALE_TOP, canAfford, canDecode, canEncode, orderReady, proofTotal, statsOf,
-  totalCost, validAttackers,
+  faceReady, totalCost, validAttackers,
 } from './engine'
 import type { Action, CardInstance, GameState } from '../types'
 
@@ -44,6 +44,15 @@ function scoreCard(state: GameState, card: CardInstance, meId: 0 | 1): number {
     )
     score += mate ? 9 : -5
   }
+
+  // Spin Foam: a vertex wants a mixed board, a face cost wants spare support.
+  if (def.vertex) {
+    const kinds = new Set(
+      state.players[meId].battlefield.filter((c) => c.def.type !== 'Field').map((c) => c.def.type),
+    )
+    score += Math.min(def.vertex, kinds.size) * 6
+  }
+  if (def.faceCost) score += faceReady(state.players[meId], def) ? 4 : -20
 
   // Modal HoTT: a body is worth what it can prove — same-cost friends.
   if (def.equal) {
@@ -156,6 +165,7 @@ export function aiNextAction(state: GameState, difficulty: Difficulty = 'standar
         c.def.type !== 'Field' &&
         canAfford(me, c.def.cost) &&
         (c.def.areaCost ?? 0) <= me.area &&
+        faceReady(me, c.def) &&
         orderReady(me, c.def),
     )
     .sort((a, b) =>

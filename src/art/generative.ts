@@ -264,6 +264,32 @@ function braid(ctx: GenCtx, strands: number, crossings: number, phase: number) {
   return s + txt(100, 112, `${k} strands · ${c} crossings`, ctx.lite, 8)
 }
 
+/** A spin-foam vertex: spokes to a central node, faces stitched between them. */
+function foam(ctx: GenCtx, nodes: number, valence: number, curvature: number) {
+  let s = grid(ctx, 30, 0.02)
+  const k = Math.max(2, Math.round(nodes))
+  const v = Math.max(2, Math.min(8, Math.round(valence)))
+  const cur = Math.max(0, Math.min(1, curvature))
+  const pts: [number, number][] = []
+  for (let i = 0; i < v; i++) {
+    const a = (i / v) * Math.PI * 2 - Math.PI / 2
+    pts.push([100 + Math.cos(a) * (48 - cur * 9), 62 + Math.sin(a) * (36 - cur * 7)])
+  }
+  for (let i = 0; i < pts.length; i++) {
+    const j = (i + 1) % pts.length
+    s += seg(100, 62, pts[i][0], pts[i][1], i % 2 ? ctx.c : ctx.lite, 0.9, 0.38)
+    const mx = (pts[i][0] + pts[j][0]) / 2 + cur * 10
+    const my = (pts[i][1] + pts[j][1]) / 2 - cur * 8
+    s += path(`M ${n(pts[i][0])} ${n(pts[i][1])} Q ${n(mx)} ${n(my)} ${n(pts[j][0])} ${n(pts[j][1])}`, ctx.lite, 0.7, 0.22)
+  }
+  for (let i = 0; i < k; i++) {
+    const a = (i / k) * Math.PI * 2 + 0.4
+    s += dot(100 + Math.cos(a) * 68, 62 + Math.sin(a) * 44, 2, ctx.c, 0.55)
+  }
+  s += dot(100, 62, 3, ctx.c, 0.9)
+  return s + txt(100, 112, `${v}-valent · Δ ${n(cur)}`, ctx.lite, 8)
+}
+
 /** Precessing geodesics. */
 function orbit(ctx: GenCtx, precession: number, ecc: number, trails: number) {
   let s = ''
@@ -305,6 +331,8 @@ export function drawGenerative(viz: string, ctx: GenCtx): string {
       return fibration(ctx, p[0] ?? 6, p[1] ?? 4, p[2] ?? 0.3)
     case 'braid':
       return braid(ctx, p[0] ?? 3, p[1] ?? 3, p[2] ?? 0.3)
+    case 'foam':
+      return foam(ctx, p[0] ?? 3, p[1] ?? 5, p[2] ?? 0.3)
     default:
       return grid(ctx, 20, 0.06) + txt(100, 62, '?', ctx.c, 18, 0.6)
   }

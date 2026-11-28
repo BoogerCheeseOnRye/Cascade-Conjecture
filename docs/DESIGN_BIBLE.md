@@ -323,6 +323,45 @@ and a clustering flag, so 7/2/0.29 and 7/2/0.41 are the same picture), and the n
 second "Transitivity" already shipped in Set 7 — now "Path Composition", which is also the more
 accurate name for path concatenation.
 
+### Spin Foam (Set 11: Amplitude, measured)
+
+A spin foam is a 2-complex: faces carry spins, edges carry intertwiners, and a vertex
+amplitude is the product of what meets there. Set 11 reads that off the board:
+
+- `vertex: n` — +1/+1 for every distinct **non-Field card type** you control (Anomaly, Lab Tech,
+  Theorem), capped at `n`. A vertex is as big as the kinds of thing that meet it.
+- `faceCost: n` — arriving taps `n` of your untapped Lab Techs or Theorems. The faces pay for the
+  amplitude; a board with no support cannot cast the card at all, and the refusal is logged.
+
+This is the first set that wants Lab Techs and Theorems *on the board as bodies* rather than used
+once and forgotten, which changes what a board should look like: a wide Anomaly board is a weak
+vertex, and tapping a support to pay for a big spell leaves the vertex small on the next one.
+
+Balance, 960 AI-vs-AI games, both seats, 40 seeds per opponent:
+
+| Opponent | Foam wins | rate |
+| --- | --- | --- |
+| Quantum Foam | 39/80 | 49% |
+| Arithmetic Order | 43/80 | 54% |
+| Holographic Boundary | 43/80 | 54% |
+| Planck Entropy | 53/80 | 66% |
+| Supersymmetry Break | 49/80 | 61% |
+| String Landscape | 39/80 | 49% |
+| Brane Worlds | 38/80 | 48% |
+| Loop Quantum Gravity | 40/80 | 50% |
+| Causal Sets | 41/80 | 51% |
+| Asymptotic Safety | 41/80 | 51% |
+| Twistor Theory | 44/80 | 55% |
+| Modal HoTT | 41/80 | 51% |
+| **overall** | **511/960** | **53.2%** |
+
+The first build measured **58.6%**, and the cause was again visible against the curve: with two
+kinds of support out, Edge was a 4/4 for two and Vertex Amplitude a 5/5 for three, on a curve of
+4.4 and 6.3. Trimming Edge, Intertwiner, Vertex Amplitude and the Mythic body back to curve, while
+leaving the mechanic untouched, walked it down 58.6 → 55.6 → **53.2%**. The set's spread is wide
+(48–66%) because Planck Entropy and Supersymmetry both play long, grindy games where a vertex board
+has time to assemble — that is a design fact about the matchup, not a bug in the card.
+
 ### Draft balance (measured)
 
 Draft arms are not decks, so they get their own harness (`.scratch/draftbal.ts`): each field drafts

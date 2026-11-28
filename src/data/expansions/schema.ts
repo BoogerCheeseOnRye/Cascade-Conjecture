@@ -104,6 +104,10 @@ export interface Row {
   line?: Field
   /** Modal HoTT: +1/+1 per other Anomaly of the same total cost, capped. */
   equal?: number
+  /** Spin Foam: +1/+1 per distinct non-Field card type you control, capped. */
+  vertex?: number
+  /** Spin Foam: taps this many of your untapped Lab Techs/Theorems. */
+  faceCost?: number
 }
 
 export function buildCard(r: Row): CardDef {
@@ -141,6 +145,8 @@ export function buildCard(r: Row): CardDef {
     span: r.span,
     line: r.line,
     equal: r.equal,
+    vertex: r.vertex,
+    faceCost: r.faceCost,
   }
 }
 
@@ -204,6 +210,14 @@ export function validate(rows: Row[], seenIds = new Set<string>()): Problem[] {
     if (r.equal !== undefined) {
       if (r.type !== 'Anomaly') bad('equality only applies to Anomalies')
       if (!Number.isInteger(r.equal) || r.equal < 1 || r.equal > 3) bad(`implausible equal ${r.equal}`)
+    }
+    if (r.vertex !== undefined) {
+      if (r.type !== 'Anomaly') bad('a vertex only applies to Anomalies')
+      if (!Number.isInteger(r.vertex) || r.vertex < 1 || r.vertex > 3) bad(`implausible vertex ${r.vertex}`)
+    }
+    if (r.faceCost !== undefined) {
+      if (r.type === 'Field') bad('a Field cannot be paid for with faces')
+      if (!Number.isInteger(r.faceCost) || r.faceCost < 1 || r.faceCost > 3) bad(`implausible face cost ${r.faceCost}`)
     }
     const key = genViz(String(r.art[0]), ...r.art.slice(1).map(Number))
     const prev = viz.get(key)

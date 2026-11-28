@@ -283,6 +283,28 @@ export const DECKS: Deck[] = [
       hott_univalence: 1,
     },
   },
+  {
+    id: 'spin_foam',
+    name: 'Spin Foam',
+    blurb: 'Vertices grow with the kinds of thing you keep on the board, and heavy amplitudes are paid for by tapping your own support.',
+    field: 'Quantum',
+    cards: {
+      field_quantum: 12,
+      field_geometry: 4,
+      sf_vertex: 3,
+      sf_face: 3,
+      sf_edge: 3,
+      sf_intertwiner: 2,
+      sf_spin_foam: 2,
+      sf_amplitude: 2,
+      sf_quantum_tetra: 2,
+      sf_eq_area: 2,
+      sf_lt_spin_rig: 2,
+      sf_thm_triangulation: 1,
+      sf_eq_amplitude_sum: 1,
+      sf_foam_vertex: 1,
+    },
+  },
 ]
 
 export const DECK_BY_ID: Record<string, Deck> = Object.fromEntries(DECKS.map((d) => [d.id, d]))
