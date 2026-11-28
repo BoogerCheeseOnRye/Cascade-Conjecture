@@ -16,6 +16,21 @@ npm run build      # production bundle in dist/
 npm run typecheck  # tsc --noEmit
 ```
 
+## Play it online
+
+**https://boogercheeseonrye.github.io/Cascade-Conjecture/**
+
+GitHub Pages serves the built game straight out of `docs/` on `main`, so the folder holds both
+the design docs and the playable build (`docs/index.html` + `docs/assets/`). After changing the
+game, republish with:
+
+```bash
+npm run build:pages   # rewrites docs/index.html and docs/assets, keeps the docs
+```
+
+Asset paths are relative, so the same build works at `/Cascade-Conjecture/` and at a custom
+domain. Pages settings: *Deploy from a branch → `main` → `/docs`*.
+
 ## What is in here
 
 ```
