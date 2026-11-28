@@ -392,30 +392,36 @@ function frame(ctx: GenCtx, steps: number, curve: number, twist: number) {
   const k = Math.max(3, Math.min(7, Math.round(steps)))
   const bend = Math.max(0, Math.min(1, curve))
   const turn = Math.max(0, Math.min(1, twist))
+  const arm = 8 + Math.round(bend * 8)
+  const ang = (i: number) => (i / (k - 1)) * turn * Math.PI
   const pts: [number, number][] = []
   for (let i = 0; i < k; i++) {
     const t = i / (k - 1)
-    pts.push([26 + t * 148, 62 - Math.sin(t * Math.PI) * bend * 34])
+    pts.push([24 + t * 152, 66 - Math.sin(t * Math.PI) * bend * 40])
   }
+  // the path the frame is carried along
   for (let i = 0; i < pts.length - 1; i++) {
-    s += seg(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], ctx.lite, 1, 0.4)
+    s += seg(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], ctx.lite, 2, 0.55)
   }
-  const arm = 9
+  // the local basis at each step, turning as the path bends
   for (let i = 0; i < pts.length; i++) {
     const [x, y] = pts[i]
-    const a = (i / (k - 1)) * turn * Math.PI * 0.9
+    const a = ang(i)
     const bx = Math.cos(a) * arm
     const by = Math.sin(a) * arm
-    s += seg(x - bx, y - by, x + bx, y + by, ctx.c, 1.2, 0.7)
-    s += seg(x + by, y - bx, x - by, y + bx, ctx.c, 1.2, 0.7)
-    s += dot(x, y, 1.5, ctx.c, 0.8)
+    const last = i === pts.length - 1
+    s += seg(x - bx, y - by, x + bx, y + by, ctx.c, last ? 2.4 : 1.6, last ? 1 : 0.8)
+    s += seg(x + by, y - bx, x - by, y + bx, ctx.c, last ? 2.4 : 1.6, last ? 1 : 0.8)
+    s += ring(x, y, last ? 4 : 2.4, ctx.c, last ? 2 : 1.2, last ? 1 : 0.7)
   }
+  // the closing comparison: where the frame started, and the angle it came back turned
   const [x0, y0] = pts[0]
   const [x1, y1] = pts[pts.length - 1]
-  s += seg(x0, y0 - arm, x0, y0 + arm, ctx.c, 1, 0.25)
-  s += seg(x0 - arm, y0, x0 + arm, y0, ctx.c, 1, 0.25)
-  s += ring(x1, y1, arm + 3, ctx.c, 0.8, 0.3, '3 4')
-  return s + txt(100, 116, `holonomy ${Math.round(turn * 0.9 * 180)}° · ${k} frames`, ctx.lite, 8)
+  s += seg(x0, y0 - arm, x0, y0 + arm, ctx.c, 1.2, 0.3)
+  s += ring(x1, y1, arm + 4, ctx.c, 1.2, 0.35, '3 5')
+  const deg = Math.round(turn * 180)
+  s += txt(100, 118, `${deg}° after ${k - 1} steps`, ctx.lite, 9)
+  return s
 }
 
 /** A fluctuating foam: lattice sites displaced by a fixed pseudo-random jitter. */
