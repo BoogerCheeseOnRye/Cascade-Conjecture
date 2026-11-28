@@ -265,6 +265,11 @@ function CardFaceImpl({
               HOLO {card.holonomy}
             </span>
           ) : null}
+          {card.prove ? (
+            <span className="kw" style={{ color: meta.color }}>
+              PROVE {card.prove}
+            </span>
+          ) : null}
           {card.encode ? (
             <span className="kw" style={{ color: '#67e8f9' }}>
               ENC

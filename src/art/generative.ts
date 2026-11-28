@@ -424,6 +424,48 @@ function frame(ctx: GenCtx, steps: number, curve: number, twist: number) {
   return s
 }
 
+/**
+ * A proof tree: premises above, inference bars, one conclusion below. `depth` is how many
+ * rules are stacked, `width` how far the premises spread, `lean` shifts the stack sideways.
+ */
+function proof(ctx: GenCtx, depth: number, width: number, lean: number) {
+  let s = grid(ctx, 26, 0.02)
+  const rules = Math.max(2, Math.min(5, Math.round(depth)))
+  const spread = 0.3 + 0.65 * Math.max(0, Math.min(1, width))
+  const leanN = (Math.max(0, Math.min(1, lean)) - 0.5) * 30
+  const baseY = 108
+  const rows: [number, number][][] = []
+  for (let l = 0; l <= rules; l++) {
+    const count = Math.max(1, Math.min(5, l + 1))
+    const y = baseY - l * (66 / rules)
+    const half = (spread * 84 * l) / rules
+    const row: [number, number][] = []
+    for (let i = 0; i < count; i++) {
+      const t = count === 1 ? 0.5 : i / (count - 1)
+      row.push([102 + (t - 0.5) * 2 * half + (leanN * l) / rules, y])
+    }
+    rows.push(row)
+  }
+  // links: each premise feeds the nearest conclusion below it
+  for (let l = 0; l < rows.length - 1; l++) {
+    const lower = rows[l]
+    for (const [ux, uy] of rows[l + 1]) {
+      let best = lower[0]
+      for (const n of lower) if (Math.abs(n[0] - ux) < Math.abs(best[0] - ux)) best = n
+      s += seg(ux, uy, best[0], best[1], ctx.lite, 1, 0.45)
+    }
+  }
+  // the bars and the terms
+  for (let l = 0; l < rows.length; l++) {
+    for (const [x, y] of rows[l]) {
+      const halfBar = l === rows.length - 1 ? 14 : 9 + l * 1.5
+      s += seg(x - halfBar, y - 2, x + halfBar, y - 2, ctx.c, l === rows.length - 1 ? 2.4 : 1.5, l === rows.length - 1 ? 1 : 0.8)
+      s += dot(x, y + 3, 2.4, ctx.c, 0.85)
+    }
+  }
+  return s + txt(102, 118, `⊢ ${rules} rules`, ctx.lite, 8)
+}
+
 /** A fluctuating foam: lattice sites displaced by a fixed pseudo-random jitter. */
 function flicker(ctx: GenCtx, cells: number, jitter: number, seed: number) {
   let s = grid(ctx, 30, 0.02)
@@ -640,6 +682,8 @@ export function drawGenerative(viz: string, ctx: GenCtx): string {
       return repair(ctx, p[0] ?? 4, p[1] ?? 8, p[2] ?? 0.5)
     case 'basin':
       return basin(ctx, p[0] ?? 4, p[1] ?? 0.6, p[2] ?? 0.4)
+    case 'type':
+      return proof(ctx, p[0] ?? 3, p[1] ?? 0.5, p[2] ?? 0.5)
     case 'frame':
       return frame(ctx, p[0] ?? 4, p[1] ?? 0.5, p[2] ?? 0.4)
     case 'rg':

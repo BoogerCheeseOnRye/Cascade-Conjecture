@@ -1254,6 +1254,7 @@ export const SET_META: Record<string, { sigil: string; label: string; accent: st
   'Error Correction': { sigil: '⌗', label: 'SYNDROME', accent: '#fca5a5' },
   'Renormalization': { sigil: '⤳', label: 'ZOOM', accent: '#fdba74' },
   'Cartan Geometry': { sigil: '⌐', label: 'FRAME', accent: '#a5b4fc' },
+  'Modal Type Theory': { sigil: '⊢', label: 'PROVE', accent: '#fca5a5' },
 }
 
 const SET_FALLBACK = SET_META['Base Set']
@@ -1360,6 +1361,35 @@ function setTexture(cascade: string | undefined, ctx: Ctx): string {
         const a = pts[i]
         const b = pts[i + 4] ?? pts[(i + 1) % pts.length]
         s += seg(a[0], a[1], b[0], b[1], lite, 0.8, 0.14)
+      }
+      return s
+    }
+    case 'Modal Type Theory': {
+      let s = ''
+      // a stack of inference bars with their terms below
+      const rows: [number, number][][] = []
+      for (let l = 0; l <= 3; l++) {
+        const count = Math.min(4, l + 1)
+        const y = 96 - l * 18
+        const row: [number, number][] = []
+        for (let i = 0; i < count; i++) {
+          const t = count === 1 ? 0.5 : i / (count - 1)
+          row.push([100 + (t - 0.5) * (26 * l), y])
+        }
+        rows.push(row)
+      }
+      for (let l = 0; l < rows.length - 1; l++) {
+        for (const [ux, uy] of rows[l + 1]) {
+          let best = rows[l][0]
+          for (const n of rows[l]) if (Math.abs(n[0] - ux) < Math.abs(best[0] - ux)) best = n
+          s += seg(ux, uy, best[0], best[1], lite, 0.6, 0.2)
+        }
+      }
+      for (const row of rows) {
+        for (const [x, y] of row) {
+          s += seg(x - 7, y, x + 7, y, style.accent, 0.8, 0.3)
+          s += dot(x, y + 3, 1.8, style.accent, 0.3)
+        }
       }
       return s
     }

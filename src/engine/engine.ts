@@ -1068,6 +1068,29 @@ function reduceInner(prev: GameState, action: Action): StepResult {
         }
       }
 
+      // Modal Type Theory: a proposition is true when a term inhabits it, and the term is
+      // consumed by the proof. Bodies that prove themselves are paid for with your defence.
+      if (card.def.prove) {
+        const terms = me.battlefield.filter((c) => c.def.token && c.def.name === 'Term')
+        if (terms.length >= card.def.prove) {
+          const spent = terms.slice(terms.length - card.def.prove)
+          const gone = new Set(spent.map((t) => t.uid))
+          me.battlefield = me.battlefield.filter((c) => !gone.has(c.uid))
+          const g = 2 * card.def.prove
+          card.buffPower += g
+          card.buffToughness += g
+          // The derivation takes a turn: spending your blockers to grow a body you cannot
+          // then hide behind is the trade the keyword asks for.
+          card.tapped = true
+          events.push(FX('infinite', boardOf(me.id), { cardName: card.def.name, text: `PROVED +${g}/+${g}` }))
+          pushLog(
+            state,
+            `${card.def.name} is inhabited by ${card.def.prove} term${card.def.prove === 1 ? '' : 's'} — +${g}/+${g}.`,
+            me.id === 0 ? 'you' : 'them',
+          )
+        }
+      }
+
       // Cartan Geometry: a moving frame lets the same vector be written in a rotated
       // basis, so a spent Field is not spent for good.
       if (card.def.holonomy) {

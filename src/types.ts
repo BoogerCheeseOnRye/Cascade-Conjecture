@@ -143,6 +143,8 @@ export interface CardDef {
   flow?: number
   /** Cartan Geometry: this arrival rotates the frame and untaps n of your Fields. */
   holonomy?: number
+  /** Modal Type Theory: a proposition is inhabited — spend n Term tokens to arrive proved. */
+  prove?: number
 }
 
 export interface CardInstance {

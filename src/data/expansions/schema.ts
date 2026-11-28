@@ -134,6 +134,8 @@ export interface Row {
   flow?: number
   /** Cartan Geometry: untap this many of your Fields on arrival. */
   holonomy?: number
+  /** Modal Type Theory: spend this many Term tokens on arrival to arrive proved. */
+  prove?: number
 }
 
 export function buildCard(r: Row): CardDef {
@@ -186,6 +188,7 @@ export function buildCard(r: Row): CardDef {
     zoom: r.zoom,
     flow: r.flow,
     holonomy: r.holonomy,
+    prove: r.prove,
   }
 }
 
@@ -308,6 +311,11 @@ export function validate(rows: Row[], seenIds = new Set<string>()): Problem[] {
     if (r.flow !== undefined) {
       if (r.type !== 'Anomaly') bad('only an Anomaly has a body to flow')
       if (!Number.isInteger(r.flow) || r.flow < 1 || r.flow > 2) bad(`implausible flow ${r.flow}`)
+    }
+    if (r.prove !== undefined) {
+      if (r.type === 'Field') bad('a Field cannot be proved')
+      // Three terms is +6/+6, which is already a two-card swing on one body.
+      if (!Number.isInteger(r.prove) || r.prove < 1 || r.prove > 3) bad(`implausible prove ${r.prove}`)
     }
     if (r.holonomy !== undefined) {
       if (r.type === 'Field') bad('a Field cannot rotate a frame')

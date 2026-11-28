@@ -511,6 +511,31 @@ export const DECKS: Deck[] = [
       cg_thm_bianchi: 1,
     },
   },
+  {
+    id: 'modal_type_theory',
+    name: 'Modal Type Theory',
+    blurb: 'Propositions are types and proofs are terms: spend a Term token and the body that arrives is inhabited, at the price of the blocker it ate.',
+    field: 'Arithmetic',
+    cards: {
+      field_arithmetic: 14,
+      mt_bound_variable: 2,
+      mt_introduction_rule: 3,
+      mt_hypothesis: 2,
+      mt_typing_context: 1,
+      mt_proof_term: 2,
+      mt_judgement: 2,
+      mt_elimination_rule: 1,
+      mt_curry_howard: 2,
+      mt_canonical_form: 1,
+      mt_sequent: 2,
+      mt_dependent_type: 2,
+      mt_universe: 2,
+      mt_eq_cut: 1,
+      mt_eq_proof_search: 1,
+      mt_eq_substitution: 1,
+      mt_thm_soundness: 1,
+    },
+  },
 ]
 
 export const DECK_BY_ID: Record<string, Deck> = Object.fromEntries(DECKS.map((d) => [d.id, d]))

@@ -892,6 +892,90 @@ get to cast with it, and this deck casts one expensive thing a turn.
 The schema keeps `holonomy` on non-Fields and caps it at 3; the engine taps a holonomy body as it
 lands.
 
+### Modal Type Theory (Set 20: Prove, measured)
+
+Under Curry–Howard a proposition is a type and a proof is a term that inhabits it. This set makes
+the terms physical:
+
+- Cards create **0/1 Term tokens** — proofs that block but never attack.
+- `prove: n` — when this arrives, if you control n Term tokens, **spend them** and it enters with
+  **+2n/+2n**. The body then arrives tapped: the derivation took the turn.
+
+The trade is the keyword. Terms are your blockers, so a proved body is bought with your defence;
+a deck that withholds its tokens plays plain bodies instead. It is the first set in the project
+whose resource is *cardboard you already played* rather than mana or board width.
+
+**Finding the problem.** The first build measured **86.2%**. Cutting the payoff from +3n to +2n
+moved it to 84.0%, which said the payoff was not the cause. Two strip-downs found it:
+
+| Experiment | Result |
+| --- | --- |
+| full set | 86.2% (420) |
+| `prove` deleted, tokens kept | 69.8% (420) |
+| `prove` and tokens deleted | 61.7% (420) |
+
+So the *cards* were a 62% deck and the token package added eight more. A set whose baseline is
+twelve points above the band cannot be fixed by tuning its keyword — the statlines were the
+problem. The full ladder, which is also the record of how much each dial is worth:
+
+| Step | Change | Result |
+| --- | --- | --- |
+| 1 | 1/1 tokens, +3n payoff, 14 Fields | 86.2% (420) |
+| 2 | payoff +3n → +2n | 84.0% (420) |
+| 3 | Term tokens become 0/1 (they block, never attack) | 80.5% (420) |
+| 4 | one token per card; the 1-mana bodies stop making them; 13 Fields | 71.7% (420) |
+| 5 | a proved body arrives tapped | 71.2% (420) — no measurable effect |
+| 6 | −1 toughness across every body in the set | 62.6% (420) |
+| 7 | deck: cheap token cards out, expensive prove bodies in | 53.8% (420) |
+| 8 | five weak cards to reach 40 (the reshuffle had left 35) | 40.2% (1680) |
+| 9 | two of those swapped for prove bodies | 39.8% (1680) |
+| 10 | 14 Fields | **49.3%** (1680) |
+
+Step 5 is the one to remember: **tapping the proved body did nothing.** In this engine a card that
+has just arrived is already sick, and sickness already prevents attacking, so "arrives tapped" is
+a downside only against blocking, which the AI rarely does with a fresh body. A keyword's cost has
+to be charged in a currency the engine actually enforces.
+
+Steps 8 and 9 are the cost of a reshuffle done by hand: the deck fell to 35 cards and the win rate
+collapsed to 40%, which is what happens when a deck is missing five cards of filler and has to
+play its expensive half every turn.
+
+Final measurement, 1680 AI-vs-AI games (21 opponents, both seats, 40 seeds per opponent):
+
+| Opponent | Proofs wins | rate |
+| --- | --- | --- |
+| Quantum Foam | 37/80 | 46% |
+| Arithmetic Order | 35/80 | 44% |
+| Holographic Boundary | 44/80 | 55% |
+| Planck Entropy | 46/80 | 57% |
+| Supersymmetry Break | 49/80 | 61% |
+| String Landscape | 40/80 | 50% |
+| Brane Worlds | 33/80 | 41% |
+| Loop Quantum Gravity | 46/80 | 57% |
+| Causal Sets | 40/80 | 50% |
+| Asymptotic Safety | 38/80 | 48% |
+| Twistor Theory | 38/80 | 48% |
+| Modal HoTT | 35/80 | 44% |
+| Spin Foam | 30/80 | 38% |
+| Foam Fluctuations | 42/80 | 53% |
+| Emergent Life | 31/80 | 39% |
+| Supersymmetry Restoration | 48/80 | 60% |
+| Landscape Decay | 33/80 | 41% |
+| Tensor Networks | 50/80 | 63% |
+| Error Correction | 28/80 | 35% |
+| Renormalization | 46/80 | 57% |
+| Cartan Geometry | 39/80 | 49% |
+| **overall** | **828/1680** | **49.3%** |
+
+The spread is the healthiest of any set so far: nothing above 63%, nothing below 35%, and no
+matchup decided before it starts. It loses to the decks that out-tempo it (Tensor Networks 63%,
+Supersymmetry Break 61%, Supersymmetry Restoration 60% for them) and beats the ones that sit
+still and let it build a proof (Spin Foam 38%, Emergent Life 39%, Error Correction 35% for them).
+
+The schema caps `prove` at 3 (which is +6/+6) and forbids it on Fields. The engine spends terms by
+removing them from the battlefield rather than destroying them: a discharged proof is not a death,
+so nothing that watches cards die fires on it.
+
 ### Draft balance (measured)
 
 Draft arms are not decks, so they get their own harness (`.scratch/draftbal.ts`): each field drafts

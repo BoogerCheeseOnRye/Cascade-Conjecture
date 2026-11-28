@@ -126,6 +126,13 @@ function scoreCard(state: GameState, card: CardInstance, meId: 0 | 1): number {
     score += mine <= 1 ? 7 + def.flow * 4 : -8
   }
 
+  // Modal Type Theory: a proof is only as good as the terms on the board, and it costs
+  // those terms their blocking.
+  if (def.prove) {
+    const terms = state.players[meId].battlefield.filter((c) => c.def.token && c.def.name === 'Term').length
+    score += terms >= def.prove ? 6 * def.prove : -4
+  }
+
   // Cartan Geometry: an untap is only worth something if it unlocks a play, so it is
   // priced by how much tapped mana it frees.
   if (def.holonomy) {
