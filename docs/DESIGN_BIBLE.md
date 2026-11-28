@@ -1229,6 +1229,81 @@ The engine pays the Information out at the death check, after the card has left 
 the payout is capped by the counters still on the body — which only matters once something can
 remove a counter, and nothing can yet.
 
+### Cartan Completion (Set 24: the finale, no new keyword)
+
+The last set is a loop closing. Every other expansion added one keyword; this one adds none, and
+puts seven of the old ones back on the table at a price the set that introduced them would not
+have charged:
+
+> **holonomy, redundant, info, prove, cone, breach and syndrome** all appear, on 30 Geometry cards
+> that cost less than their originals.
+
+That is the design statement of the whole expansion: after twenty-three sets the interesting object
+is not another rule, it is whether the rules **compose**. A Cartan connection is the thing that lets
+you compare neighbouring frames; the set is the frame that lets you compare neighbouring sets.
+
+**The deck is a greatest-hits pile, and it measured like one.** Twenty-two of its cards carry a
+keyword from a different set, which means the deck has no single plan — it has seven half-plans.
+
+| Step | Change | Result |
+| --- | --- | --- |
+| 1 | the set as written, 13 Fields, 48-card deck | 55.0% (500) |
+| 2 | trimmed to 40 cards | 55.0% (500) → 42.7% (2000) |
+| 3 | 14 Fields | 49.8% (500) → 43.4% (2000) |
+| 4 | −1 mana on the five most expensive cards | **50.4%** (2000) |
+
+Step 2 is the same lesson the last three sets taught, in its purest form: **55.0% at 500 games and
+42.7% at 2000 for a build that differed only by deck size.** The 500-game sample was nine points
+optimistic. There is no version of this project where a small-sample number is worth acting on, and
+this is the fourth set in a row to prove it.
+
+Step 4 is the only change that moved anything, and it moved the *top* of the curve, not the bottom:
+the five cards costing five or more came down by one, and the deck gained seven points. A deck made
+of seven half-plans does not need a cheaper early game; it needs its expensive half-plans to be
+castable before the opponent's plan finishes.
+
+Final measurement, 2000 AI-vs-AI games (25 opponents, both seats, 40 seeds per opponent):
+
+| Opponent | Completion wins | rate |
+| --- | --- | --- |
+| Quantum Foam | 42/80 | 53% |
+| Arithmetic Order | 38/80 | 48% |
+| Holographic Boundary | 35/80 | 44% |
+| Planck Entropy | 50/80 | 63% |
+| Supersymmetry Break | 38/80 | 48% |
+| String Landscape | 50/80 | 63% |
+| Brane Worlds | 36/80 | 45% |
+| Loop Quantum Gravity | 40/80 | 50% |
+| Causal Sets | 47/80 | 59% |
+| Asymptotic Safety | 39/80 | 49% |
+| Twistor Theory | 44/80 | 55% |
+| Modal HoTT | 41/80 | 51% |
+| Spin Foam | 35/80 | 44% |
+| Foam Fluctuations | 46/80 | 57% |
+| Emergent Life | 37/80 | 46% |
+| Supersymmetry Restoration | 48/80 | 60% |
+| Landscape Decay | 34/80 | 43% |
+| Tensor Networks | 52/80 | 65% |
+| Error Correction | 34/80 | 43% |
+| Renormalization | 50/80 | 63% |
+| Cartan Geometry | 35/80 | 44% |
+| Modal Type Theory | 34/80 | 43% |
+| Causal Dynamics | 48/80 | 60% |
+| Quantum Darwinism | 26/80 | 33% |
+| Black Hole Information | 29/80 | 36% |
+| **overall** | **1008/2000** | **50.4%** |
+
+The two decks it loses to worst are the two that were built last, and both for the same reason:
+Quantum Darwinism (33%) and Black Hole Information (36%) each have a single, coherent plan, and a
+deck with seven half-plans loses to a deck with one whole one. That is the ending the expansion
+deserves — the finale is not the strongest set, it is the most *legible* one. Every card in it is a
+callback, and every callback is a debt: the deck works only when its pieces arrive in the right
+order, and no amount of tuning makes a pile of debts into a plan.
+
+The set has no keyword of its own, and that is the last measurement in this book: twenty-three new
+rules, each one worth somewhere between nothing and thirty-eight points, and the deck that used all
+of them at once landed at 50.4% — the exact middle of the band, by accident or otherwise.
+
 ### Draft balance (measured)
 
 Draft arms are not decks, so they get their own harness (`.scratch/draftbal.ts`): each field drafts

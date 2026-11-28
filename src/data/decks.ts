@@ -618,6 +618,32 @@ export const DECKS: Deck[] = [
       bhi_monogamy: 1,
     },
   },
+  {
+    id: 'cartan_completion',
+    name: 'Cartan Completion',
+    blurb: 'Every mechanic in the expansion, carried around one loop and brought back cheaper: Records, Information, proof terms, cones and syndromes all in one frame.',
+    field: 'Geometry',
+    cards: {
+      field_geometry: 14,
+      cc_parallel_transport: 2,
+      cc_closed_loop: 1,
+      cc_curvature_echo: 2,
+      cc_torsion_echo: 2,
+      cc_frame_field: 1,
+      cc_spin_connection: 1,
+      cc_local_triviality: 2,
+      cc_gauge_field: 2,
+      cc_cartan_structure: 1,
+      cc_einstein_cartan: 1,
+      cc_teleparallel: 2,
+      cc_metric_compatibility: 2,
+      cc_bianchi: 1,
+      cc_cartan_lemma: 2,
+      cc_loop_closure: 2,
+      cc_holonomy_group: 1,
+      cc_cartan_completion: 1,
+    },
+  },
 
 ]
 
