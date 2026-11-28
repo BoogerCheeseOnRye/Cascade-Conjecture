@@ -197,7 +197,11 @@ function scoreCard(state: GameState, card: CardInstance, meId: 0 | 1): number {
 export type Difficulty = 'gentle' | 'standard' | 'brutal'
 
 /** One decision per call so the UI can animate each step. */
-export function aiNextAction(state: GameState, difficulty: Difficulty = 'standard'): Action | null {
+export function aiNextAction(
+  state: GameState,
+  difficulty: Difficulty = 'standard',
+  seat: 0 | 1 = 1,
+): Action | null {
   // Branches must be resolved first. Prefer the stronger (second) mode unless it
   // would tip the AI into a collapse it cannot afford.
   if (state.pendingMode) {
@@ -205,10 +209,10 @@ export function aiNextAction(state: GameState, difficulty: Difficulty = 'standar
     return { type: 'chooseMode', mode: p.vacua >= 1 ? 0 : 1 }
   }
   if (state.winner !== undefined) return null
-  if (state.active !== 1) return null
+  if (state.active !== seat) return null
 
-  const me = state.players[1]
-  const opp = state.players[0]
+  const me = state.players[seat]
+  const opp = state.players[(1 - seat) as 0 | 1]
 
   if (state.phase === 'combat') {
     const attackers = validAttackers(state)
@@ -235,7 +239,7 @@ export function aiNextAction(state: GameState, difficulty: Difficulty = 'standar
     me.hand.length > 2
   ) {
     const quality =
-      me.hand.reduce((sum, c) => sum + scoreCard(state, c, 1), 0) / me.hand.length
+      me.hand.reduce((sum, c) => sum + scoreCard(state, c, seat), 0) / me.hand.length
     if (quality < (difficulty === 'brutal' ? 14 : 16)) return { type: 'mulligan' }
   }
 
@@ -272,7 +276,7 @@ export function aiNextAction(state: GameState, difficulty: Difficulty = 'standar
         ? a.def.cost >= b.def.cost
           ? 1
           : -1
-        : scoreCard(state, b, 1) - scoreCard(state, a, 1),
+        : scoreCard(state, b, seat) - scoreCard(state, a, seat),
     )
   if (playable.length > 0) {
     return { type: 'playCard', uid: playable[0].uid }

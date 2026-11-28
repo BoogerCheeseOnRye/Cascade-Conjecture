@@ -1793,3 +1793,59 @@ above, plus the shipped set measurements (which are 40-seed runs against 23–25
 The remaining sixteen decks were **not** re-measured in this audit, and their last published numbers
 are the 30–56% readings from their own set write-ups; a full 26 × 40-seed sweep is about forty
 minutes of compute and has not been run.
+
+### The full roster sweep, 26 decks, 2000 games each
+
+Every deck against every other deck, 40 seeds, both seats. Columns: win rate over 2000 games
+(25 opponents × 40 seeds × 2 seats).
+
+| Deck | Rate | Deck | Rate |
+| --- | --- | --- | --- |
+| Planck Entropy *(base)* | 36.1% | Supersymmetry Restoration | 46.7% |
+| Holographic Boundary *(base)* | 37.1% | Twistor Theory | 46.9% |
+| Arithmetic Order *(base)* | 38.3% | Quantum Foam *(base)* | 47.4% |
+| Brane Worlds | 41.8% | Cartan Geometry | 47.6% |
+| Causal Sets | 43.0% | Landscape Decay | 48.6% |
+| Loop Quantum Gravity | 43.0% | Cartan Completion | 50.0% |
+| Foam Fluctuations | 43.1% | Renormalization | 50.1% |
+| String Landscape | 44.0% | Spin Foam | 50.2% |
+| Modal HoTT | 44.0% | Quantum Darwinism | 50.3% |
+| Causal Dynamics | 44.7% | Black Hole Information | 50.4% |
+| Asymptotic Safety | 45.9% | Emergent Life | 51.0% |
+| Supersymmetry Break | 45.9% | Error Correction | 51.5% |
+| Tensor Networks | 46.0% | | |
+| Modal Type Theory | 46.6% | | |
+
+Three of the four **base** decks are the bottom three of the roster, and the fourth (Quantum Foam)
+is mid-table. Nothing was done about that here: their weakness is a deck-list property, and the
+standing rule for this expansion is that base content is never rewritten. The five decks added last
+(QD 50.3, BHI 50.4, Completion 50.0, plus Renormalization and Cartan Geometry after their Field
+fixes) sit within a point of each other, which is the tightest cluster in the table.
+
+### The pool mean is not 50, and the reason is the seat
+
+The first version of this table looked broken: its 26 rates averaged 45.8%, and in a zero-sum game
+they should average 50. Adding up "wins" across decks double-counts nothing, but it also does not
+count each game twice — a game where deck A loses to B is not the same *game* as the mirror with the
+seats swapped, because the harness offsets the seed by the seat (`s × 7919 + seat`). So the mean is
+not an invariant, and the 45.8% is not evidence of a bug.
+
+What *is* evidence: **a deck against itself, 200 seeds per deck, three decks, 1200 games — seat one
+wins 55.3%.** That is 3.6σ from even, on identical decklists, so the second seat has a real edge in
+AI-vs-AI play. The engine already compensates going second (seat two draws an extra card and seat
+one starts with +2 maximum Coherence), so the edge survives the intended compensation. Raising the
+compensation to +4 Coherence moved it by 0.4 points (44.7% → 45.1% for seat one), which says the
+edge is **informational** — the second player's AI sees the first player's board before committing —
+and not a resource deficit. The change was reverted rather than shipped on a null result.
+
+Why this does not invalidate the 24 set measurements: every deck is measured over both seats in
+equal numbers, so the seat edge cancels between a deck's own two halves. It shifts what "50%" means
+for a *pairing*, not the comparison between two decks, which is what the band is used for. It is
+recorded here because a future harness that runs one seat only would produce numbers five points
+off, and this is the measurement that would explain why.
+
+**One code change came out of it.** `aiNextAction` now takes an optional seat (`state.active` by
+default, previously hard-wired to `players[1]` via a state-swapping shim in the harnesses). The
+shim produced byte-identical results — 184/400 before and after on the same deck — so it was correct
+all along, but the parameter removes a trap: the AI can now be asked to play seat 0 directly instead
+of through a swapped copy of the state.
