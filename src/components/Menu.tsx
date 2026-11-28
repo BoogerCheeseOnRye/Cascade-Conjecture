@@ -4,6 +4,7 @@ import { loadReplays, removeReplay } from '../lib/replay'
 import type { Difficulty } from '../engine/ai'
 import { FIELD_META, FIELDS, CARDS } from '../data/cards'
 import { loadStats } from '../lib/storage'
+import { loadCollection, ownedCount } from '../lib/collection'
 import { dailyStatus, dayKey, planForDay } from '../lib/daily'
 import { initAudio, isMuted, playSfx, toggleMuted } from '../lib/audio'
 import type { GameConfig } from '../types'
@@ -13,15 +14,18 @@ export default function Menu({
   onRun,
   onCodex,
   onDraft,
+  onPacks,
   onHowTo,
 }: {
   onStart: (config: GameConfig) => void
   onRun: (deckId: string) => void
   onCodex: () => void
   onDraft: () => void
+  onPacks: () => void
   onHowTo: () => void
 }) {
   const stats = useMemo(() => loadStats(), [])
+  const coll = useMemo(() => loadCollection(), [])
   const daily = useMemo(() => planForDay(dayKey(), DECKS.map((d) => d.id)), [])
   const dailyState = dailyStatus(stats.daily, daily.date)
   const dailyStreak = stats.daily?.streak ?? 0
@@ -177,6 +181,9 @@ export default function Menu({
           <div className="menu-modes" style={{ marginTop: 14, gridTemplateColumns: '1fr 1fr' }}>
             <button className="ghost-btn" onClick={onCodex}>
               ◱ Card Codex · {CARDS.length}
+            </button>
+            <button className="ghost-btn" onClick={onPacks}>
+              ⟡ Packs · {coll.chalk} Chalk · {ownedCount(coll)} cards
             </button>
             <button className="ghost-btn" onClick={onHowTo}>
               ? How to Play

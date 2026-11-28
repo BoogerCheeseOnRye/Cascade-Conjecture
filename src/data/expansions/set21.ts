@@ -108,7 +108,7 @@ export const SET21: Row[] = [
   },
   {
     id: 'cd_superluminal', name: 'Superluminal Jet', field: 'Relativity', type: 'Anomaly',
-    cost: { Relativity: 6 }, pt: [5, 4], breach: 3, cascade: S, rarity: 'Rare',
+    cost: { Relativity: 6 }, pt: [5, 4], breach: 3, cascade: S, rarity: 'Mythic',
     text: 'Breach 3 — when this arrives, deal 3 to the furthest enemy Anomaly.',
     flavor: 'It reaches the card your opponent was hiding behind the front.',
     art: ['cone', 0.45, 3, 0.25],

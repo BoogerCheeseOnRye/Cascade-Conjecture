@@ -126,7 +126,7 @@ export const SET20: Row[] = [
   },
   {
     id: 'mt_dependent_type', name: 'Dependent Type', field: 'Arithmetic', type: 'Anomaly',
-    cost: { Arithmetic: 5 }, pt: [6, 5], prove: 2, cascade: S, rarity: 'Rare',
+    cost: { Arithmetic: 5 }, pt: [6, 5], prove: 2, cascade: S, rarity: 'Mythic',
     text: 'Prove 2 — spend two Term tokens when this arrives: +4/+4, and it arrives tapped.',
     flavor: 'A type that reads its argument before it decides what it is.',
     art: ['type', 2, 0.65, 0.65],

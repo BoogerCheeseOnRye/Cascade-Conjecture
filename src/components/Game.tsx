@@ -7,6 +7,7 @@ import { aiNextAction } from '../engine/ai'
 import { DECK_BY_ID } from '../data/decks'
 import { CARD_BY_ID, FIELD_META, FIELDS } from '../data/cards'
 import { loadStats, recordDailyResult, recordResult, type Stats } from '../lib/storage'
+import { CHALK_PER_WIN, awardChalk, loadCollection } from '../lib/collection'
 import CardFace from './CardFace'
 import Coach from './Coach'
 import Ascension from './Ascension'
@@ -192,6 +193,8 @@ export default function Game({
     setSaved(true)
     let next = recordResult(game.winner === 0, game.players[0].infinite)
     if (config.daily) next = recordDailyResult(game.winner === 0, config.daily.date)
+    // Chalk is the only thing here that spends money-like effort: a win pays.
+    if (game.winner === 0) awardChalk(loadCollection(), CHALK_PER_WIN)
     setStats(next)
   }, [game.winner, game.players, saved, replay])
 

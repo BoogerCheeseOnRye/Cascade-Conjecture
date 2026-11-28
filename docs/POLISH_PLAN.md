@@ -73,13 +73,36 @@ still feel collectible.
 
 ## 3. Collection and packs
 
+### Shipped: the loop itself
+
+`src/lib/collection.ts` + `src/components/Packs.tsx`. Chalk, 100 a pack, 25 a win, duplicates
+converted at 5 / 10 / 30 / 150. Pack: one Rare-or-better slot, one Uncommon-or-better, three any;
+rare and Mythic slots prefer cards you are missing; pity forces a Mythic on the 30th dry pack. Odds
+are printed in the UI rather than hidden.
+
+Measured over **12,000 packs (60,000 slots)**: 35.9% Common, 32.3% Uncommon, 28.6% Rare, **3.10%
+Mythic** per slot, **14.6% of packs carry a Mythic**, longest dry streak **29** against a pity of 30,
+guaranteed slots held in 3,000/3,000 packs, and set packs never leaked a card from outside their set
+(2,000 slots checked). 23 groups qualify as sellable sets and all of them now have a Mythic.
+
+Known gap: the screen reads the collection once on mount, so Chalk earned mid-session only shows
+after a reload of the menu. Cosmetic, and it disappears the moment collection state moves into the
+app shell (which is where it belongs before accounts).
+
 ### The census decides the odds
 
-Measured from `CARDS` today: **728 cards — 308 Common (42.3%), 272 Uncommon (37.4%), 133 Rare
-(18.3%), 15 Mythic (2.1%)**. And **16 of 29 sets contain no Mythic at all** — opening a pack drawn
-from those sets can never produce one. That is the first thing to fix in content, and it is free:
-each set gets one Mythic (its signature permanent), bringing Mythics to 29 and giving every set its
-own chase card.
+Measured from `CARDS`: **728 cards — 308 Common (42.3%), 272 Uncommon (37.4%), 133 Rare (18.3%),
+15 Mythic (2.1%)**.
+
+The first pass at this count was wrong in a way worth recording: grouping by `cascade` gives 29
+labels, but only **22 of them are full 30-card sets**. The rest are legacy labels carried by a
+handful of early cards (Eternal Inflation has exactly one card; Multiverse Pruning three). **13 of
+the 22 real sets had no Mythic**, so a pack drawn from them could never produce one. That is now
+fixed — each got its signature card promoted (Stop Squark, Eternal Inflation Bubble, Ekpyrotic
+Collision, Eater, Gravitino Shell, Thick Wall, Scale-Invariant Node, Concatenated Code, Lattice
+Continuum, Curvature Two-Form, Dependent Type, Superluminal Jet, Classical State) — giving **28
+Mythics and every full set a chase card**. Rarity is cosmetic in this engine (it only drives the
+finish and the big-play effect), so no balance work was needed or done.
 
 | Pack (5 cards) | Slots | Guarantee |
 | --- | --- | --- |
@@ -198,7 +221,7 @@ writes (schema lives in controlled server code), and one published site slot per
 | Pass | Work | Why now | Effort |
 | --- | --- | --- | --- |
 | A (done) | Fullscreen, landscape hint, holo LOD, rarity frames | Visible progress, no dependencies | 1 |
-| B | 16 missing Mythics; pack + Chalk economy in `localStorage`; pack reveal animation | The collection loop must be fun before it is worth an account | 2–3 |
+| B (done) | 13 missing Mythics; pack + Chalk economy in `localStorage`; pack reveal | The collection loop must be fun before it is worth an account | 2–3 |
 | C | Paper-and-plate identity pass (sections 1.1–1.3) | Changes how the whole thing is perceived; do it before more screens exist | 3 |
 | D | Art LOD resolutions, set crests, serialised variants | Cheaper after C fixes the palette | 2 |
 | E | Accounts + D1 collection sync (Sites) | Needed by every later step | 3 |

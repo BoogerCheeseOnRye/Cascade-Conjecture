@@ -75,7 +75,7 @@ export const SET14: Row[] = [
   },
   {
     id: 'sr_gravitino_shell', name: 'Gravitino Shell', field: 'Planck', type: 'Anomaly',
-    cost: { Planck: 4 }, pt: [4, 4], breakCost: 2, repair: 1, cascade: S, rarity: 'Rare',
+    cost: { Planck: 4 }, pt: [4, 4], breakCost: 2, repair: 1, cascade: S, rarity: 'Mythic',
     text: 'Break 2 — you gain 2 Break. Restore 1 — remove up to 1 Break; +2/+2 for each removed.',
     flavor: 'Each decay of the vacuum leaves a copy of it behind.',
     art: ['repair', 5, 14, 0.4],

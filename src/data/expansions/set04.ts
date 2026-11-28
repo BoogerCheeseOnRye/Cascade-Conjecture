@@ -50,7 +50,7 @@ export const SET04: Row[] = [
   },
   {
     id: 'land_eternal_bubble', name: 'Eternal Inflation Bubble', field: 'Planck', type: 'Anomaly',
-    cost: { Planck: 4 }, pt: [4, 5], cascade: S, rarity: 'Rare',
+    cost: { Planck: 4 }, pt: [4, 5], cascade: S, rarity: 'Mythic',
     text: '∞ Infinite: create a 1/1 Vacuum Bubble. Backlash: take 1.',
     infinite: [['token', 1, 1, 1, 'Vacuum Bubble']], backlash: [['damagePlayer', 1, 'self']],
     flavor: 'Somewhere it is always still inflating.',

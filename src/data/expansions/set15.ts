@@ -64,7 +64,7 @@ export const SET15: Row[] = [
   },
   {
     id: 'ld_thick_wall', name: 'Thick Wall', field: 'Planck', type: 'Anomaly',
-    cost: { Planck: 5 }, pt: [5, 5], decay: 2, cascade: S, rarity: 'Rare',
+    cost: { Planck: 5 }, pt: [5, 5], decay: 2, cascade: S, rarity: 'Mythic',
     text: 'Decay 2 — at your upkeep, hit the next enemy Anomaly in line for 2, then advance; it eats a Vacuum to deepen by 1.',
     flavor: 'Slow to start, and it does not stop.',
     art: ['basin', 2, 0.95, 0.7],

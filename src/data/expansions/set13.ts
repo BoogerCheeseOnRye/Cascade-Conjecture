@@ -126,7 +126,7 @@ export const SET13: Row[] = [
   },
   {
     id: 'el_eater', name: 'Eater', field: 'Relativity', type: 'Anomaly',
-    cost: { Relativity: 4 }, pt: [3, 4], grow: 2, cascade: S, rarity: 'Rare',
+    cost: { Relativity: 4 }, pt: [3, 4], grow: 2, cascade: S, rarity: 'Mythic',
     text: 'Grow 2 — at your upkeep, +1/+1 for each neighbouring non-Field card, up to +2/+2.',
     flavor: 'It swallows whatever arrives and stays exactly the same shape.',
     art: ['automaton', 110, 20, 12],

@@ -104,7 +104,7 @@ export const SET19: Row[] = [
   },
   {
     id: 'cg_curvature_form', name: 'Curvature Two-Form', field: 'Geometry', type: 'Anomaly',
-    cost: { Geometry: 5 }, pt: [5, 5], holonomy: 2, cascade: S, rarity: 'Rare',
+    cost: { Geometry: 5 }, pt: [5, 5], holonomy: 2, cascade: S, rarity: 'Mythic',
     text: 'Holonomy 2 — when this arrives, untap 2 of your Fields.',
     flavor: 'Carry a frame around a loop and measure how far it came back turned.',
     art: ['frame', 7, 0.35, 0.25],

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import Menu from './components/Menu'
 import Codex from './components/Codex'
+import Packs from './components/Packs'
 import Draft from './components/Draft'
 import Game from './components/Game'
 import HowToPlay from './components/HowToPlay'
@@ -14,7 +15,7 @@ import { loadReplay } from './lib/replay'
 import './styles.css'
 
 export default function App() {
-  const [screen, setScreen] = useState<'menu' | 'codex' | 'draft'>('menu')
+  const [screen, setScreen] = useState<'menu' | 'codex' | 'draft' | 'packs'>('menu')
   const [config, setConfig] = useState<GameConfig | null>(null)
   const [run, setRun] = useState<RunState | null>(null)
   const [howto, setHowto] = useState(false)
@@ -97,6 +98,8 @@ export default function App() {
         />
       ) : screen === 'codex' ? (
         <Codex onBack={() => setScreen('menu')} />
+      ) : screen === 'packs' ? (
+        <Packs onBack={() => setScreen('menu')} />
       ) : screen === 'draft' ? (
         <Draft
           onStart={(cfg) => {
@@ -111,6 +114,7 @@ export default function App() {
           onRun={startRun}
           onCodex={() => setScreen('codex')}
           onDraft={() => setScreen('draft')}
+          onPacks={() => setScreen('packs')}
           onHowTo={() => setHowto(true)}
         />
       )}

@@ -85,7 +85,7 @@ export const SET16: Row[] = [
   },
   {
     id: 'tn_scale_invariant', name: 'Scale-Invariant Node', field: 'Geometry', type: 'Anomaly',
-    cost: { Geometry: 5 }, pt: [3, 3], contract: 2, cascade: S, rarity: 'Rare',
+    cost: { Geometry: 5 }, pt: [3, 3], contract: 2, cascade: S, rarity: 'Mythic',
     text: 'Contract 2 — when this arrives, absorb the non-Field card you played before it: it leaves play, this gains twice its power and toughness plus +2/+2, then you draw a card.',
     flavor: 'The same tensor at every scale, which is why it never settles.',
     art: ['tensor', 7, 6, 4],

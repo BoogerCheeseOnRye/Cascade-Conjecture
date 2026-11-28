@@ -30,7 +30,7 @@ export const SET05: Row[] = [
   },
   {
     id: 'brane_ekpyrotic', name: 'Ekpyrotic Collision', field: 'Relativity', type: 'Anomaly',
-    cost: { Relativity: 4 }, pt: [4, 4], keywords: ['Sharp'], cascade: S, rarity: 'Rare',
+    cost: { Relativity: 4 }, pt: [4, 4], keywords: ['Sharp'], cascade: S, rarity: 'Mythic',
     text: 'Sharp — +1 damage while attacking.',
     flavor: 'The bang was two sheets touching.',
     art: ['brane', 2.31, 0.61, 9],

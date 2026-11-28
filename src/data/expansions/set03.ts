@@ -129,7 +129,7 @@ export const SET03: Row[] = [
   },
   {
     id: 'susy_stop_top', name: 'Stop Squark', field: 'Planck', type: 'Anomaly',
-    cost: { Planck: 4 }, pt: [4, 3], keywords: ['Sharp'], cascade: S, rarity: 'Rare',
+    cost: { Planck: 4 }, pt: [4, 3], keywords: ['Sharp'], cascade: S, rarity: 'Mythic',
     text: 'Sharp — +1 damage while attacking. ∞ Infinite: deal 1 to the strongest enemy Anomaly.',
     infinite: [['damageAnomaly', 1, 'strongest']],
     flavor: 'The top’s partner is heavy for the same reason the top is.',

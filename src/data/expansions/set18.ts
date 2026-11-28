@@ -118,7 +118,7 @@ export const SET18: Row[] = [
   },
   {
     id: 'rg_continuum', name: 'Lattice Continuum', field: 'Geometry', type: 'Anomaly',
-    cost: { Geometry: 5 }, pt: [5, 5], zoom: 2, cascade: S, rarity: 'Rare',
+    cost: { Geometry: 5 }, pt: [5, 5], zoom: 2, cascade: S, rarity: 'Mythic',
     text: 'Zoom 2 — if you control no other non-Field permanent it arrives with +4/+4; with one other, +2/+2.',
     flavor: 'Send the lattice spacing to zero and hope something finite survives.',
     art: ['rg', 4, 3, 0.12],

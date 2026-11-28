@@ -109,7 +109,7 @@ export const SET22: Row[] = [
   },
   {
     id: 'qd_classical_state', name: 'Classical State', field: 'Quantum', type: 'Anomaly',
-    cost: { Quantum: 6 }, pt: [5, 6], redundant: 1, cascade: S, rarity: 'Rare',
+    cost: { Quantum: 6 }, pt: [5, 6], redundant: 1, cascade: S, rarity: 'Mythic',
     text: 'Redundant 1 — arrives with a Record and −1 toughness. A lethal hit spends the Record instead.',
     flavor: 'Indistinguishable from a probability distribution, which is the point.',
     art: ['copy', 7, 0.2, 0.6],

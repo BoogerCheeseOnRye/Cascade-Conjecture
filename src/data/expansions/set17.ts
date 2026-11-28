@@ -146,7 +146,7 @@ export const SET17: Row[] = [
   },
   {
     id: 'ec_concatenated', name: 'Concatenated Code', field: 'Arithmetic', type: 'Anomaly',
-    cost: { Arithmetic: 5 }, pt: [6, 6], syndrome: 3, cascade: S, rarity: 'Rare',
+    cost: { Arithmetic: 5 }, pt: [6, 6], syndrome: 3, cascade: S, rarity: 'Mythic',
     text: 'Syndrome 3 — when this arrives, you take 3 Syndrome.',
     flavor: 'Codes inside codes, all the way down.',
     art: ['syndrome', 4, 8, 0.2],
