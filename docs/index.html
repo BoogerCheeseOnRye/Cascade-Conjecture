@@ -12,9 +12,12 @@
     <script>
       // GitHub Pages may be configured with the repository root as its folder,
       // where this dev entry cannot run (it imports /src/main.tsx). The playable
-      // build lives in /docs, so send those visitors there. Under Vite the client
-      // script is injected and this does nothing.
-      if (!document.querySelector('script[src="/@vite/client"]')) location.replace('./docs/')
+      // build lives in /docs, so send those visitors there. This file is also the
+      // build's HTML template, so it must do nothing when the page already *is*
+      // that build (it then loads ./assets/) or is being served by Vite.
+      var pages = /\.github\.io$/.test(location.hostname)
+      var inBuild = /\/docs\/?$/.test(location.pathname)
+      if (pages && !inBuild) location.replace('./docs/')
     </script>
     <link
       rel="icon"
