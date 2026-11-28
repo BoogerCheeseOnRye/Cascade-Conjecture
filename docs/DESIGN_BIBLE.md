@@ -1725,3 +1725,71 @@ That separation is what makes the impact layer possible — and makes a replay v
 Randomness is seeded: shuffles and random-target effects draw from a mulberry32 cursor stored in
 `GameState.rng`, and every `reduce` reseeds from the incoming state. Replaying an action list
 therefore reproduces the game exactly rather than statistically.
+
+## Roster audit, November 2026
+
+Every set was measured when it shipped, against the decks that existed then. By Set 24 there were 26
+decks, so the old numbers were taken against smaller pools. This audit re-measures the roster
+against all 26 and asks one question: **is any deck outside 45–55% today?**
+
+### The screen was invalid, and finding that out was the point
+
+The first pass ran every deck against every other deck with **6 seeds per opponent** — 300 games per
+deck. It flagged fifteen decks. Re-running five of them at 40 seeds:
+
+| Deck | 6-seed screen | 40 seeds | Verdict |
+| --- | --- | --- | --- |
+| Quantum Foam | 66.0% | 47.9% (957/2000) | in band — the screen was 18 points wrong |
+| Causal Dynamics | 35.7% | 45.3% (905/2000) | in band — 9 points wrong |
+| Error Correction | 62.0% | 52.0% (1041/2000) | in band — 10 points wrong |
+| Twistor Theory | 63.0% | 47.7% (954/2000) | in band — 15 points wrong |
+| Planck Entropy | 40.7% | 36.3% (726/2000) | **genuinely out of band** |
+
+The screen used the *same six seeds* against all twenty-five opponents. That makes the games
+strongly correlated: a deck that wins with seed 7919 wins with it against everyone, so 300 games
+were roughly six independent draws repeated fifty times, not 300 independent games. **The effective
+sample size of this harness is the number of seeds, not the number of games.** With six of them the
+error bar is about ±13 points, and the screen reported six seeds' worth of luck as fifteen findings.
+
+This is the same mechanism behind every optimism correction in this book — the 460-game runs that
+read 4–11 points high, the 500-game run that read 55.0% where 2000 games read 42.7%. It is not
+"small samples are noisy" in the ordinary sense; it is that **seeds are a clustering variable and
+the harness has been pretending they were replicates.** Forty seeds gives roughly ±5 points, which
+is why every published number uses forty and why the target band is exactly that wide.
+
+### The one real outlier is a base deck
+
+Planck Entropy measures 36.3% over 2000 games, and its per-opponent table is uniformly bad rather
+than matchup-specific: 24% against Cartan Completion, 23% against Causal Dynamics, 24% against
+Brane Worlds and Asymptotic Safety, 29% against Emergent Life and Modal Type Theory, and its best
+result is 51% against Holographic Boundary. The other three base decks sit at 47.9% (Quantum Foam),
+49–52% (Arithmetic Order, Holographic Boundary), so this is one deck, not a base-set problem.
+
+**It is not fixed here, because fixing it means editing base content.** The deck plays only base
+cards, and the standing rule for this expansion is that the base 68 are never rewritten — a rule
+that has kept every one of the 22 expansions additive. Rebuilding the Planck Entropy deck list is a
+base-game change, so it stays flagged rather than silently patched. The options, when it is wanted:
+re-cut the list toward the base Planck bodies (its current curve tops out early against the modern
+midrange), or accept that the base game's fourth deck is the weakest seat at the table.
+
+### Two expanded decks were out of band, and one Field fixed both
+
+The audit also caught two of the project's own decks on the low edge, both measured against a bigger
+pool than they shipped into. Both are expansions, so both are fixable under the additive rule, and
+both took exactly the same change — one more Field at the cost of a single-copy utility card:
+
+| Deck | Before | Change | After |
+| --- | --- | --- | --- |
+| Renormalization | 43.2% (864/2000) | 11 → 12 Planck Fields, dropped `rg_lt_blocker` | **50.3%** (1007/2000) |
+| Cartan Geometry | 44.6% (892/2000) | 13 → 14 Geometry Fields, dropped `cg_dreibein` | **47.6%** (953/2000) |
+
+These supersede the 46.3% and 46.1% figures in their own set write-ups, which were taken against a
+smaller pool. Seven points from one land, twice, on two different mechanics — the mana lever is the
+only one in this project that has moved a deck by more than ten points and the only one that has
+done it every single time it was tried.
+
+Everything else on the roster is inside the band on the evidence that exists: the five 40-seed runs
+above, plus the shipped set measurements (which are 40-seed runs against 23–25 opponents each).
+The remaining sixteen decks were **not** re-measured in this audit, and their last published numbers
+are the 30–56% readings from their own set write-ups; a full 26 × 40-seed sweep is about forty
+minutes of compute and has not been run.

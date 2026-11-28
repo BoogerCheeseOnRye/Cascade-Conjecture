@@ -464,7 +464,7 @@ export const DECKS: Deck[] = [
     blurb: 'Stay narrow: every card zooms out while you have fewer permanents than the opponent, and the engine stops the moment you match them.',
     field: 'Planck',
     cards: {
-      field_planck: 11,
+      field_planck: 12,
       field_geometry: 5,
       rg_block_spin: 3,
       rg_kadanoff: 1,
@@ -481,7 +481,6 @@ export const DECKS: Deck[] = [
       rg_eq_callan: 1,
       rg_eq_decoupling: 1,
       rg_thm_erg: 1,
-      rg_lt_blocker: 1,
     },
   },
   {
@@ -490,7 +489,7 @@ export const DECKS: Deck[] = [
     blurb: 'Carry a frame around a loop and the Field untaps: expensive Geometry bodies land early because the deck gets its mana back.',
     field: 'Geometry',
     cards: {
-      field_geometry: 13,
+      field_geometry: 14,
       cg_vielbein: 3,
       cg_tetrad: 2,
       cg_moving_frame: 2,
@@ -501,7 +500,6 @@ export const DECKS: Deck[] = [
       cg_torsion: 1,
       cg_curvature_form: 2,
       cg_spin_connection: 2,
-      cg_dreibein: 1,
       cg_connection_form: 1,
       cg_geodesic: 1,
       cg_eq_structure: 1,
