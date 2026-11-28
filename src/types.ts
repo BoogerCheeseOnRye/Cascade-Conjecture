@@ -127,6 +127,10 @@ export interface CardDef {
   breakCost?: number
   /** Supersymmetry Restoration: removes up to this much Break; an Anomaly gains +1/+1 per Break removed. */
   repair?: number
+  /** Landscape Decay: a front that walks the enemy line, dealing this much each upkeep. */
+  decay?: number
+  /** Landscape Decay: this arrival opens branches, adding Vacua. */
+  vacuaGain?: number
 }
 
 export interface CardInstance {
@@ -141,6 +145,10 @@ export interface CardInstance {
   counters: number
   /** Foam Fluctuations: remaining borrowed energy; the card fades at zero. */
   fluct: number
+  /** Landscape Decay: how far down the enemy line this card's front has walked. */
+  wave: number
+  /** Landscape Decay: Vacua this front has eaten, each worth +1 damage for good. */
+  amp: number
   /** Encode/Decode currency, separate from Entropy counters. */
   proof: number
   frozen: boolean

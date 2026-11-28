@@ -36,6 +36,8 @@ export function makeCard(def: CardDef, owner: 0 | 1): CardInstance {
     buffToughness: 0,
     counters: 0,
     fluct: 0,
+    wave: 0,
+    amp: 0,
     proof: 0,
     frozen: false,
   }
@@ -687,6 +689,37 @@ function startTurn(state: GameState, events: FxEvent[]) {
     }
   }
 
+  // Landscape Decay: each front hits the enemy card at its position, then walks one
+  // further down their line. A Vacuum in the bank is eaten, which makes the front
+  // deeper for good — the only way to spend a branch that was going to collapse.
+  {
+    const foe = state.players[(1 - p.id) as 0 | 1]
+    for (const c of [...p.battlefield]) {
+      if (!c.def.decay || c.frozen) continue
+      const line = foe.battlefield.filter((x) => x.def.type !== 'Field')
+      const dmg = c.def.decay + c.amp
+      if (line.length > 0) {
+        const target = line[Math.min(c.wave, line.length - 1)]
+        damageAnomaly(state, target, dmg, events)
+        pushLog(state, `${c.def.name} decays space at ${target.def.name} for ${dmg}.`, p.id === 0 ? 'you' : 'them')
+      } else {
+        damagePlayer(state, foe.id, dmg, events)
+        pushLog(state, `${c.def.name} decays the vacuum itself for ${dmg}.`, p.id === 0 ? 'you' : 'them')
+      }
+      c.wave = line.length > 0 ? (c.wave + 1) % line.length : 0
+      if (p.vacua > 0 && c.amp < 4) {
+        p.vacua -= 1
+        c.amp += 1
+        events.push(FX('buff', boardOf(c.owner), { cardName: c.def.name, text: `DEPTH ${c.def.decay + c.amp}` }))
+        pushLog(
+          state,
+          `${c.def.name} eats a Vacuum — the front deepens to ${c.def.decay + c.amp} (${p.vacua}/${VACUA_LIMIT} Vacua left).`,
+          'system',
+        )
+      }
+    }
+  }
+
   // upkeep effects
   for (const c of [...p.battlefield]) {
     if (c.def.upkeep) applyEffects(state, c.def.upkeep, c.owner, c, events)
@@ -962,6 +995,14 @@ function reduceInner(prev: GameState, action: Action): StepResult {
 
       // Supersymmetry Restoration: a heavy arrival stresses the vacuum first, so the
       // debt exists before anything can repair it.
+      // Landscape Decay: a branch opened on arrival is fuel for a front, and a step
+      // closer to the landscape collapsing.
+      if (card.def.vacuaGain) {
+        me.vacua += card.def.vacuaGain
+        events.push(FX('infinite', boardOf(me.id), { cardName: card.def.name, text: `VACUA +${card.def.vacuaGain}` }))
+        pushLog(state, `Vacua ${me.vacua}/${VACUA_LIMIT}: ${card.def.name} opens a branch.`, 'system')
+      }
+
       if (card.def.breakCost) {
         me.break += card.def.breakCost
         events.push(FX('infinite', boardOf(me.id), { cardName: card.def.name, text: `BREAK +${card.def.breakCost}` }))

@@ -90,6 +90,7 @@ Twelve families cover the corpus's recurring objects:
 | `horizon` | rings, temp, evaporation | horizon with Hawking rings | Eternal Inflation |
 | `ladder` | rungs, offset, width | operator / creation ladder | String Landscape |
 | `repair` | pairs, split, restored | split level pairs converging back to degeneracy | Supersymmetry Restoration |
+| `basin` | wells, barrier, radius | potential landscape with an expanding true-vacuum bubble | Landscape Decay |
 
 The contract is already enforced by `.scratch/uniqueart.ts`: it renders every card with identical
 colour, seed and set and fails if two keys or two images match. Generated cards therefore cannot
@@ -123,7 +124,7 @@ exist and are measured; 14–24 are still plans.
 | 12 | Foam Fluctuations | Quantum | Bubble nucleation; tokens that decay | Nucleus | **30 cards + mechanic shipped; 48.5%** |
 | 13 | Emergent Life | Relativity | Cellular automaton growth on your board | Growth | **30 cards + mechanic shipped; 50.8%** |
 | 14 | Supersymmetry Restoration | Planck | Repair Break counters for a burst | Break (spent) | **30 cards + mechanic shipped; 49.3%** |
-| 15 | Landscape Decay | Planck | Vacuum decay waves across lanes | Vacua | planned |
+| 15 | Landscape Decay | Planck | Vacuum decay waves across lanes | Vacua | **30 cards + mechanic shipped; 49.4%** |
 | 16 | Tensor Networks | Geometry | Contract indices to fuse anomalies | Bond | planned |
 | 17 | Error Correction | Arithmetic | Syndrome counters; correct or cascade | Syndrome | planned |
 | 18 | Renormalization | Planck | Zoom: same card changes scale | Scale | planned |
@@ -225,6 +226,15 @@ the collapse rule a price rather than a punishment. 30 cards, the `susy_restorat
 premium was priced into bodies that almost never got funded (the probe showed peak Break 1 and 39% of
 repairs funded); unfunded repairs to curve and +2/+2 per counter landed **46.5%**, a reverted removal
 swap, then a mana-base fix and +1 toughness on two bodies reached **49.3%** over 1200 games.
+
+*Set 15 (Landscape Decay) is done:* `decay: n` puts a front on the board that hits the enemy card at
+its position each upkeep and walks one card down their line; `vacuaGain: n` opens branches, and a
+front **eats** a Vacuum at each upkeep to gain +1 damage permanently, so Set 4's liability becomes
+fuel. 30 cards, the `landscape_decay` deck, codex `458 / 458`, unique art `458/458`, a `basin` art
+family. First build **38.0%**: the probe showed 13 damage per game and a losing deck, because
+walking chip damage cannot race a body that grows. Bodies to curve reached 40.1% on the full sample
+(46.4% on the smaller one — the small sample was optimistic by six points), more fuel changed nothing
+at 39.5%, and raising printed decay reached **49.4%** over 1280 games.
 
 **P3 — Sets 12–14.**
 Two sets per iteration once the mechanic vocabulary stabilises. Introduce the remaining six art

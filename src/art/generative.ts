@@ -392,6 +392,48 @@ function repair(ctx: GenCtx, pairs: number, split: number, restored: number) {
   return s + txt(100, 114, `${k} pairs · Δ ${gap} → 0`, ctx.lite, 8)
 }
 
+/**
+ * A potential landscape and the bubble eating it. The curve is a periodic potential
+ * with `wells` minima; `barrier` sets how deep the wells are; `radius` is how far the
+ * true-vacuum bubble has already grown out of the false one.
+ */
+function basin(ctx: GenCtx, wells: number, barrier: number, radius: number) {
+  let s = grid(ctx, 30, 0.02)
+  const k = Math.max(2, Math.min(6, Math.round(wells)))
+  const amp = Math.max(0.15, Math.min(1, barrier))
+  const r = Math.max(0.1, Math.min(1, radius))
+  const x0 = 18
+  const x1 = 182
+  const base = 100
+  const depth = 14 + amp * 34
+  const yAt = (t: number) => base - depth * (0.5 - 0.5 * Math.cos(t * Math.PI * 2 * k))
+  let d = ''
+  for (let i = 0; i <= 140; i++) {
+    const t = i / 140
+    const x = x0 + t * (x1 - x0)
+    d += `${i === 0 ? 'M' : 'L'} ${n(x)} ${n(yAt(t))} `
+  }
+  s += path(d.trim(), ctx.lite, 1.4, 0.8)
+  s += seg(x0, base + 6, x1, base + 6, ctx.lite, 0.6, 0.22)
+  // the false vacuum the bubble sits in
+  const ft = 1 / (2 * k)
+  const fx = x0 + ft * (x1 - x0)
+  const fy = yAt(ft)
+  const rad = 5 + r * 26
+  s += `<circle cx="${n(fx)}" cy="${n(fy - rad * 0.35)}" r="${n(rad)}" fill="${ctx.c}" opacity="0.1"/>`
+  s += ring(fx, fy - rad * 0.35, rad, ctx.c, 1.2, 0.75, '3 3')
+  s += dot(fx, fy, 2.4, ctx.c, 0.95)
+  // the true vacuum: the deepest well the bubble is heading for
+  const tt = 3 / (2 * k)
+  const tx = x0 + tt * (x1 - x0)
+  const ty = yAt(tt)
+  s += dot(tx, ty, 2.4, ctx.lite, 0.85)
+  s += seg(fx, fy, tx, ty, ctx.c, 0.9, 0.4)
+  s += txt(tx, ty + 13, 'V_min', ctx.lite, 7)
+  s += txt(fx, fy - rad * 0.35 - 4, 'V_false', ctx.c, 7)
+  return s + txt(100, 114, `${k} vacua · barrier ${n(amp)}`, ctx.lite, 8)
+}
+
 export function isGenerative(viz: string): boolean {
   return viz.startsWith('gen:')
 }
@@ -427,6 +469,8 @@ export function drawGenerative(viz: string, ctx: GenCtx): string {
       return automaton(ctx, p[0] ?? 110, p[1] ?? 18, p[2] ?? 9)
     case 'repair':
       return repair(ctx, p[0] ?? 4, p[1] ?? 8, p[2] ?? 0.5)
+    case 'basin':
+      return basin(ctx, p[0] ?? 4, p[1] ?? 0.6, p[2] ?? 0.4)
     default:
       return grid(ctx, 20, 0.06) + txt(100, 62, '?', ctx.c, 18, 0.6)
   }

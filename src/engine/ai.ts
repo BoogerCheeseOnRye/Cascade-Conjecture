@@ -1,5 +1,5 @@
 import {
-  BREAK_LIMIT, SCALE_TOP, canAfford, canDecode, canEncode, orderReady, proofTotal, statsOf,
+  BREAK_LIMIT, SCALE_TOP, VACUA_LIMIT, canAfford, canDecode, canEncode, orderReady, proofTotal, statsOf,
   faceReady, totalCost, validAttackers,
 } from './engine'
 import type { Action, CardInstance, GameState } from '../types'
@@ -74,6 +74,21 @@ function scoreCard(state: GameState, card: CardInstance, meId: 0 | 1): number {
   if (def.repair) {
     const banked = Math.min(def.repair, state.players[meId].break)
     score += banked * (def.type === 'Anomaly' ? 12 : 8) + (banked === 0 ? -4 : 0)
+  }
+
+  // Landscape Decay: a front is repeatable damage, and a Vacuum both deepens it and
+  // walks the landscape toward its collapse.
+  if (def.decay) {
+    const foes = state.players[(1 - meId) as 0 | 1].battlefield.filter((c) => c.def.type !== 'Field').length
+    score += 6 + Math.min(foes, 3) * 3 + state.players[meId].vacua * 2
+  }
+  if (def.vacuaGain) {
+    // Vacua are only debt if nothing is drinking them: with a front on the board a
+    // branch is fuel that deepens the wave and leaves the landscape standing.
+    const fed = state.players[meId].battlefield.some((c) => Boolean(c.def.decay))
+    const risky = state.players[meId].vacua + def.vacuaGain >= VACUA_LIMIT
+    score -= risky ? (fed ? 2 : 12) : 2
+    if (fed) score += def.vacuaGain * 6
   }
 
   // Modal HoTT: a body is worth what it can prove — same-cost friends.

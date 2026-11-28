@@ -526,6 +526,72 @@ and to Asymptotic Safety's over-curve scaling bodies (43%); it beats the slow de
 The schema treats the counter as a real resource: `breakCost` above 2 and `repair` above 3 are
 rejected (`BREAK_LIMIT` is 3, so repairing more can never be paid for), and a Field may do neither.
 
+### Landscape Decay (Set 15: Decay, measured)
+
+Set 4's Vacua counter was pure liability: three branches and the landscape collapses for 2 Coherence.
+Set 15 turns it into a weapon that is still a debt:
+
+- `decay: n` — at your upkeep this card's **front** hits the enemy Anomaly at its position for `n`,
+  then walks one card further down their line and wraps. With no enemy Anomaly in line it hits
+  Coherence instead.
+- `vacuaGain: n` — the arrival opens `n` branches, adding Vacua.
+- **The front eats Vacua.** While a front is on the board and you have Vacua, it eats one at each
+  upkeep: the Vacua are gone (no collapse) and the front's damage rises by 1 **for good** (capped at
+  +4). The same counters that were going to cost you 2 Coherence become permanent damage.
+
+The first build measured **38.0%** over 640 games, and the probe (`.scratch/decayprobe.ts`) said the
+mechanic was working: 6.95 front hits and **13.35 decay damage per game**. The damage was real and
+the deck still lost, which is the lesson of this set: one point of damage per turn that walks between
+targets is worth far less than the same total applied at once. It chips, it does not kill, and a
+deck of under-curve bodies around it has no way to convert the chip damage into a won board.
+
+Measured path (1280 games per step after the first):
+
+| Step | Change | Result |
+| --- | --- | --- |
+| 1 | first build, every body under curve | 38.0% (640 games) |
+| 2 | bodies to curve, decay as the upside | 40.1% (46.4% on the smaller sample) |
+| 3 | more Vacua fuel in the deck + AI values fuel while a front is up | 39.5% |
+| 4 | decay +1 on the five most-played fronts | **45.1%** |
+| 5 | decay +1 on four more cards | **49.4%** |
+
+Step 2 is the important correction to the record: the body pass measured **46.4%** on 640 games and
+**40.1%** on 1280. The smaller sample was optimistic by six points, and only the larger run showed
+that the mechanic, not the pricing, was the binding constraint. The final probe on the shipped cards
+shows 7.13 hits and **23.23 damage per game**, with 1.10 Vacua eaten and a peak depth of 4.
+
+Final measurement, 1280 AI-vs-AI games, both seats, 40 seeds per opponent:
+
+| Opponent | Decay wins | rate |
+| --- | --- | --- |
+| Quantum Foam | 50/80 | 63% |
+| Arithmetic Order | 24/80 | 30% |
+| Holographic Boundary | 36/80 | 45% |
+| Planck Entropy | 38/80 | 48% |
+| Supersymmetry Break | 57/80 | 71% |
+| String Landscape | 48/80 | 60% |
+| Brane Worlds | 46/80 | 57% |
+| Loop Quantum Gravity | 41/80 | 51% |
+| Causal Sets | 28/80 | 35% |
+| Asymptotic Safety | 31/80 | 39% |
+| Twistor Theory | 46/80 | 57% |
+| Modal HoTT | 48/80 | 60% |
+| Spin Foam | 28/80 | 35% |
+| Foam Fluctuations | 39/80 | 49% |
+| Emergent Life | 32/80 | 40% |
+| Supersymmetry Restoration | 40/80 | 50% |
+| **overall** | **632/1280** | **49.4%** |
+
+The spread is the widest of any set: it beats every deck that plays a fair curve (Quantum Foam 63%,
+Supersymmetry Break 71%, String Landscape 60%) and loses to every deck that grows a body a turn
+(Arithmetic Order 30%, Causal Sets 35%, Spin Foam 35%, Asymptotic Safety 39%, Emergent Life 40%).
+That is the mechanic's honest shape — a front that deals 2 a turn cannot race a body that gains
++1/+1 a turn, and no amount of pricing fixes a race the mechanic was always going to lose.
+
+The schema caps printed `decay` at 3 and `vacuaGain` at 2 (a Branch that opens three at once is just a
+collapse), and the running depth is capped at +4 so a long game cannot turn one front into a
+one-card win.
+
 ### Draft balance (measured)
 
 Draft arms are not decks, so they get their own harness (`.scratch/draftbal.ts`): each field drafts

@@ -118,6 +118,10 @@ export interface Row {
   breakCost?: number
   /** Supersymmetry Restoration: removes up to this much Break, and bursts for each one. */
   repair?: number
+  /** Landscape Decay: a front that walks the enemy line at this damage per upkeep. */
+  decay?: number
+  /** Landscape Decay: the arrival opens this many branches. */
+  vacuaGain?: number
 }
 
 export function buildCard(r: Row): CardDef {
@@ -162,6 +166,8 @@ export function buildCard(r: Row): CardDef {
     grow: r.grow,
     breakCost: r.breakCost,
     repair: r.repair,
+    decay: r.decay,
+    vacuaGain: r.vacuaGain,
   }
 }
 
@@ -254,6 +260,14 @@ export function validate(rows: Row[], seenIds = new Set<string>()): Problem[] {
       // more than 3 is a lie for the same reason a grow cap above 2 is.
       if (!Number.isInteger(r.repair) || r.repair < 1 || r.repair > 3) bad(`implausible repair ${r.repair}`)
       if (r.type === 'Field') bad('a Field cannot repair Break')
+    }
+    if (r.decay !== undefined) {
+      if (r.type === 'Field') bad('a Field cannot carry a decay front')
+      if (!Number.isInteger(r.decay) || r.decay < 1 || r.decay > 3) bad(`implausible decay ${r.decay}`)
+    }
+    if (r.vacuaGain !== undefined) {
+      if (r.type === 'Field') bad('a Field cannot open a branch')
+      if (!Number.isInteger(r.vacuaGain) || r.vacuaGain < 1 || r.vacuaGain > 2) bad(`implausible vacua gain ${r.vacuaGain}`)
     }
     if (r.faceCost !== undefined) {
       if (r.type === 'Field') bad('a Field cannot be paid for with faces')

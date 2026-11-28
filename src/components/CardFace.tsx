@@ -225,6 +225,16 @@ function CardFaceImpl({
               REPAIR {card.repair}
             </span>
           ) : null}
+          {card.decay ? (
+            <span className="kw" style={{ color: meta.color }}>
+              DECAY {card.decay}
+            </span>
+          ) : null}
+          {card.vacuaGain ? (
+            <span className="kw" style={{ color: '#f0abfc' }}>
+              VACUA {card.vacuaGain}
+            </span>
+          ) : null}
           {card.encode ? (
             <span className="kw" style={{ color: '#67e8f9' }}>
               ENC
@@ -245,6 +255,12 @@ function CardFaceImpl({
         {instance && instance.fluct > 0 ? (
           <span className="flux-pip" title="Fluctuation counters left">
             ~{instance.fluct}
+          </span>
+        ) : null}
+
+        {instance && card.decay ? (
+          <span className="flux-pip" title="Decay front depth">
+            ⇣{card.decay + instance.amp}
           </span>
         ) : null}
 
@@ -301,7 +317,8 @@ function sameFace(a: CardFaceProps, b: CardFaceProps): boolean {
     x.buffToughness === y.buffToughness &&
     x.proof === y.proof &&
     x.counters === y.counters &&
-    x.fluct === y.fluct
+    x.fluct === y.fluct &&
+    x.amp === y.amp
   )
 }
 
