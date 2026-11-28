@@ -947,6 +947,9 @@ function reduceInner(prev: GameState, action: Action): StepResult {
 
       if (card.def.type === 'Anomaly') {
         card.sick = !card.def.keywords?.includes('Haste')
+        // Cartan Geometry: a frame that has just been rotated has to settle. The Field
+        // comes back, but the body spends its first turn upright already spent.
+        if (card.def.holonomy) card.tapped = true
         me.battlefield.push(card)
       } else if (card.def.type === 'LabTech' || card.def.type === 'Theorem') {
         card.sick = false
@@ -1062,6 +1065,18 @@ function reduceInner(prev: GameState, action: Action): StepResult {
             `${card.def.name} arrives ${others === 0 ? 'alone — a coarse cell' : 'at one neighbour'} — +${gain}/+${gain}.`,
             me.id === 0 ? 'you' : 'them',
           )
+        }
+      }
+
+      // Cartan Geometry: a moving frame lets the same vector be written in a rotated
+      // basis, so a spent Field is not spent for good.
+      if (card.def.holonomy) {
+        const tapped = me.battlefield.filter((f) => f.def.type === 'Field' && f.tapped)
+        const freed = tapped.slice(0, card.def.holonomy)
+        for (const f of freed) f.tapped = false
+        if (freed.length > 0) {
+          events.push(FX('infinite', boardOf(me.id), { cardName: card.def.name, text: `HOLONOMY ${freed.length}` }))
+          pushLog(state, `${card.def.name} closes a loop — ${freed.length} Field${freed.length === 1 ? '' : 's'} untaps.`, me.id === 0 ? 'you' : 'them')
         }
       }
 

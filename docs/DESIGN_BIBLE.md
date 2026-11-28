@@ -816,6 +816,82 @@ from the payoff (what one coarse cell is worth) rather than from costs.
 
 The schema keeps both keywords on Anomalies, caps `zoom` at 3 and `flow` at 2.
 
+### Cartan Geometry (Set 19: Holonomy, measured)
+
+Cartan's move is to do geometry with a *frame* — a local basis carried from point to point —
+instead of with coordinates fixed in advance. The same vector written in a rotated frame is a
+different list of numbers, and a Field you have spent is still there, just expressed in the old
+basis. That is the whole mechanic:
+
+- `holonomy: n` — when this arrives, **n of your tapped Fields untap**. The card pays for itself
+  in part, inside the turn it was played.
+- The card **arrives tapped**. A frame that has just been rotated has to settle, so the body is
+  there but cannot attack or block until your next turn.
+
+This is the first deck in the project whose resource is mana rather than bodies, and the tapping
+downside is what keeps it honest: you are buying a Field with a turn of a body.
+
+**The keyword that was cut.** The plan called for an upkeep version as well — `spin: n`, "at your
+upkeep, untap n of your Fields". It was written, wired through the schema and the engine, and it
+did nothing at all: `startTurn` already untaps every permanent at the start of a turn, so an
+upkeep untap has nothing left to untap, and the code measured as a no-op before any game was
+played. The frame has to turn *inside* the turn to be worth anything. Set 19 ships one keyword,
+the way Set 13 did.
+
+The deck is also the strongest thing this project has built on the first try, and the ladder is
+worth reading in full:
+
+| Step | Change | Result |
+| --- | --- | --- |
+| 1 | 16 Fields, 12 holonomy cards, no downside | 79.0% (400) |
+| 2 | 14 Fields; the three cheapest bodies lose holonomy | 78.0% (400) |
+| 3 | a holonomy card arrives tapped | 67.0% (400) |
+| 4 | −1/−1 across every holonomy body | 59.3% (400) |
+| 5 | fewer holonomy copies in the deck (2 cut, 2 plain added) | 62.3% (400) — reverted |
+| 6 | 13 Fields, one more Equation | 54.5% (800) → **46.1%** (1600) |
+
+Steps 1 and 2 are the important ones for later sets: **removing holonomy from the three cheapest
+bodies moved the win rate by one point.** The mechanic is not a bonus on small cards, it is a
+mana discount on the curve as a whole, and the deck's cost structure — 13 Fields, not 16 — is
+what pays for it. Step 5 is noise: 400 games does not resolve a three-point difference, which is
+why this table ends at 1600.
+
+Final measurement, 1600 AI-vs-AI games (20 opponents, both seats, 40 seeds per opponent; the
+extra 80 games over the usual 1520 are Set 18's deck counted from this side):
+
+| Opponent | Frames wins | rate |
+| --- | --- | --- |
+| Quantum Foam | 43/80 | 54% |
+| Arithmetic Order | 38/80 | 48% |
+| Holographic Boundary | 41/80 | 51% |
+| Planck Entropy | 39/80 | 49% |
+| Supersymmetry Break | 45/80 | 56% |
+| String Landscape | 42/80 | 53% |
+| Brane Worlds | 23/80 | 29% |
+| Loop Quantum Gravity | 34/80 | 43% |
+| Causal Sets | 40/80 | 50% |
+| Asymptotic Safety | 34/80 | 43% |
+| Twistor Theory | 37/80 | 46% |
+| Modal HoTT | 35/80 | 44% |
+| Spin Foam | 31/80 | 39% |
+| Foam Fluctuations | 32/80 | 40% |
+| Emergent Life | 37/80 | 46% |
+| Supersymmetry Restoration | 44/80 | 55% |
+| Landscape Decay | 34/80 | 43% |
+| Tensor Networks | 44/80 | 55% |
+| Error Correction | 25/80 | 31% |
+| Renormalization | 40/80 | 50% |
+| **overall** | **738/1600** | **46.1%** |
+
+The spread is the same story every wide deck tells: it beats slow, expensive decks that let it
+untap in peace (Tensor Networks 55%, Supersymmetry Restoration 55%, Quantum Foam 54%) and loses
+badly to anything that goes wide faster than one Field a turn can pay for (Brane Worlds 29%,
+Error Correction 31%, Spin Foam 39%). A discount is only worth as much as the number of cards you
+get to cast with it, and this deck casts one expensive thing a turn.
+
+The schema keeps `holonomy` on non-Fields and caps it at 3; the engine taps a holonomy body as it
+lands.
+
 ### Draft balance (measured)
 
 Draft arms are not decks, so they get their own harness (`.scratch/draftbal.ts`): each field drafts

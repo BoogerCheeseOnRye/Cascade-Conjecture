@@ -260,6 +260,11 @@ function CardFaceImpl({
               FLOW {card.flow}
             </span>
           ) : null}
+          {card.holonomy ? (
+            <span className="kw" style={{ color: meta.color }}>
+              HOLO {card.holonomy}
+            </span>
+          ) : null}
           {card.encode ? (
             <span className="kw" style={{ color: '#67e8f9' }}>
               ENC

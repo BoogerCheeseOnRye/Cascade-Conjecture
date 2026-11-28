@@ -141,6 +141,8 @@ export interface CardDef {
   zoom?: number
   /** Renormalization: +n/+n at your upkeep while you are behind on non-Field permanents. */
   flow?: number
+  /** Cartan Geometry: this arrival rotates the frame and untaps n of your Fields. */
+  holonomy?: number
 }
 
 export interface CardInstance {

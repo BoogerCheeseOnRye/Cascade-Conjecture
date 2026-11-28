@@ -1253,6 +1253,7 @@ export const SET_META: Record<string, { sigil: string; label: string; accent: st
   'Tensor Networks': { sigil: '⊗', label: 'BOND', accent: '#5eead4' },
   'Error Correction': { sigil: '⌗', label: 'SYNDROME', accent: '#fca5a5' },
   'Renormalization': { sigil: '⤳', label: 'ZOOM', accent: '#fdba74' },
+  'Cartan Geometry': { sigil: '⌐', label: 'FRAME', accent: '#a5b4fc' },
 }
 
 const SET_FALLBACK = SET_META['Base Set']
@@ -1359,6 +1360,26 @@ function setTexture(cascade: string | undefined, ctx: Ctx): string {
         const a = pts[i]
         const b = pts[i + 4] ?? pts[(i + 1) % pts.length]
         s += seg(a[0], a[1], b[0], b[1], lite, 0.8, 0.14)
+      }
+      return s
+    }
+    case 'Cartan Geometry': {
+      let s = ''
+      const pts: [number, number][] = []
+      for (let i = 0; i < 7; i++) {
+        const t = i / 6
+        pts.push([20 + t * 160, 74 - Math.sin(t * Math.PI) * 34])
+      }
+      for (let i = 0; i < pts.length - 1; i++) {
+        s += seg(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], lite, 0.7, 0.18)
+      }
+      for (let i = 0; i < pts.length; i++) {
+        const [x, y] = pts[i]
+        const a = (i / 6) * 0.9
+        const bx = Math.cos(a) * 7
+        const by = Math.sin(a) * 7
+        s += seg(x - bx, y - by, x + bx, y + by, style.accent, 0.8, 0.22)
+        s += seg(x + by, y - bx, x - by, y + bx, style.accent, 0.8, 0.22)
       }
       return s
     }

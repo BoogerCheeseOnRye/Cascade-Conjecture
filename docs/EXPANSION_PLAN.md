@@ -131,7 +131,7 @@ exist and are measured; 14–24 are still plans.
 | 16 | Tensor Networks | Geometry | Contract indices to fuse anomalies | Bond | **30 cards + mechanic shipped; 49.4%** |
 | 17 | Error Correction | Arithmetic | Syndrome counters; correct or cascade | Syndrome | **30 cards + mechanic shipped; 54.7%** |
 | 18 | Renormalization | Planck | Zoom: same card changes scale | Scale | **30 cards + mechanic shipped; 46.3%** |
-| 19 | Cartan Geometry | Geometry | Moving frames: rotate your board's costs | Connection | planned |
+| 19 | Cartan Geometry | Geometry | Moving frames: rotate your board's costs | Connection | **30 cards + mechanic shipped; 46.1%** |
 | 20 | Modal Type Theory | Arithmetic | Propositions as types; proof terms as tokens | Context | planned |
 | 21 | Causal Dynamics | Relativity | Light-cone restriction on targets | Cone breach | planned |
 | 22 | Quantum Darwinism | Quantum | Redundant copies; only one survives | Redundancy | planned |

@@ -484,6 +484,33 @@ export const DECKS: Deck[] = [
       rg_lt_blocker: 1,
     },
   },
+  {
+    id: 'cartan_geometry',
+    name: 'Cartan Geometry',
+    blurb: 'Carry a frame around a loop and the Field untaps: expensive Geometry bodies land early because the deck gets its mana back.',
+    field: 'Geometry',
+    cards: {
+      field_geometry: 13,
+      cg_vielbein: 3,
+      cg_tetrad: 2,
+      cg_moving_frame: 2,
+      cg_orthonormal: 2,
+      cg_covariant: 2,
+      cg_parallel_transport: 2,
+      cg_metric: 1,
+      cg_torsion: 1,
+      cg_curvature_form: 2,
+      cg_spin_connection: 2,
+      cg_dreibein: 1,
+      cg_connection_form: 1,
+      cg_geodesic: 1,
+      cg_eq_structure: 1,
+      cg_eq_gauge: 1,
+      cg_eq_holonomy_loop: 1,
+      cg_eq_einbein: 1,
+      cg_thm_bianchi: 1,
+    },
+  },
 ]
 
 export const DECK_BY_ID: Record<string, Deck> = Object.fromEntries(DECKS.map((d) => [d.id, d]))

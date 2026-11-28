@@ -126,6 +126,13 @@ function scoreCard(state: GameState, card: CardInstance, meId: 0 | 1): number {
     score += mine <= 1 ? 7 + def.flow * 4 : -8
   }
 
+  // Cartan Geometry: an untap is only worth something if it unlocks a play, so it is
+  // priced by how much tapped mana it frees.
+  if (def.holonomy) {
+    const tapped = state.players[meId].battlefield.filter((c) => c.def.type === 'Field' && c.tapped).length
+    score += Math.min(tapped, def.holonomy) * 5
+  }
+
   // Modal HoTT: a body is worth what it can prove — same-cost friends.
   if (def.equal) {
     const cost = totalCost(def.cost)

@@ -132,6 +132,8 @@ export interface Row {
   zoom?: number
   /** Renormalization: +n/+n each upkeep while you are behind on non-Field permanents. */
   flow?: number
+  /** Cartan Geometry: untap this many of your Fields on arrival. */
+  holonomy?: number
 }
 
 export function buildCard(r: Row): CardDef {
@@ -183,6 +185,7 @@ export function buildCard(r: Row): CardDef {
     stabilize: r.stabilize,
     zoom: r.zoom,
     flow: r.flow,
+    holonomy: r.holonomy,
   }
 }
 
@@ -305,6 +308,10 @@ export function validate(rows: Row[], seenIds = new Set<string>()): Problem[] {
     if (r.flow !== undefined) {
       if (r.type !== 'Anomaly') bad('only an Anomaly has a body to flow')
       if (!Number.isInteger(r.flow) || r.flow < 1 || r.flow > 2) bad(`implausible flow ${r.flow}`)
+    }
+    if (r.holonomy !== undefined) {
+      if (r.type === 'Field') bad('a Field cannot rotate a frame')
+      if (!Number.isInteger(r.holonomy) || r.holonomy < 1 || r.holonomy > 3) bad(`implausible holonomy ${r.holonomy}`)
     }
     if (r.faceCost !== undefined) {
       if (r.type === 'Field') bad('a Field cannot be paid for with faces')

@@ -382,6 +382,42 @@ function rg(ctx: GenCtx, levels: number, merge: number, phase: number) {
   return s + txt(100, 114, `${n0}² → ${k}² · b = ${m}`, ctx.lite, 8)
 }
 
+/**
+ * A moving frame: a local basis carried along a curved path, drawn at every step, with the
+ * frame it started from left dotted. `steps` is how many frames are drawn, `curve` bends the
+ * path, `twist` sets how far the basis rotates along it.
+ */
+function frame(ctx: GenCtx, steps: number, curve: number, twist: number) {
+  let s = grid(ctx, 26, 0.02)
+  const k = Math.max(3, Math.min(7, Math.round(steps)))
+  const bend = Math.max(0, Math.min(1, curve))
+  const turn = Math.max(0, Math.min(1, twist))
+  const pts: [number, number][] = []
+  for (let i = 0; i < k; i++) {
+    const t = i / (k - 1)
+    pts.push([26 + t * 148, 62 - Math.sin(t * Math.PI) * bend * 34])
+  }
+  for (let i = 0; i < pts.length - 1; i++) {
+    s += seg(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], ctx.lite, 1, 0.4)
+  }
+  const arm = 9
+  for (let i = 0; i < pts.length; i++) {
+    const [x, y] = pts[i]
+    const a = (i / (k - 1)) * turn * Math.PI * 0.9
+    const bx = Math.cos(a) * arm
+    const by = Math.sin(a) * arm
+    s += seg(x - bx, y - by, x + bx, y + by, ctx.c, 1.2, 0.7)
+    s += seg(x + by, y - bx, x - by, y + bx, ctx.c, 1.2, 0.7)
+    s += dot(x, y, 1.5, ctx.c, 0.8)
+  }
+  const [x0, y0] = pts[0]
+  const [x1, y1] = pts[pts.length - 1]
+  s += seg(x0, y0 - arm, x0, y0 + arm, ctx.c, 1, 0.25)
+  s += seg(x0 - arm, y0, x0 + arm, y0, ctx.c, 1, 0.25)
+  s += ring(x1, y1, arm + 3, ctx.c, 0.8, 0.3, '3 4')
+  return s + txt(100, 116, `holonomy ${Math.round(turn * 0.9 * 180)}° · ${k} frames`, ctx.lite, 8)
+}
+
 /** A fluctuating foam: lattice sites displaced by a fixed pseudo-random jitter. */
 function flicker(ctx: GenCtx, cells: number, jitter: number, seed: number) {
   let s = grid(ctx, 30, 0.02)
@@ -598,6 +634,8 @@ export function drawGenerative(viz: string, ctx: GenCtx): string {
       return repair(ctx, p[0] ?? 4, p[1] ?? 8, p[2] ?? 0.5)
     case 'basin':
       return basin(ctx, p[0] ?? 4, p[1] ?? 0.6, p[2] ?? 0.4)
+    case 'frame':
+      return frame(ctx, p[0] ?? 4, p[1] ?? 0.5, p[2] ?? 0.4)
     case 'rg':
       return rg(ctx, p[0] ?? 4, p[1] ?? 2, p[2] ?? 0.3)
     case 'syndrome':
