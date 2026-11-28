@@ -960,6 +960,14 @@ function reduceInner(prev: GameState, action: Action): StepResult {
 
       if (card.def.onPlay) applyEffects(state, card.def.onPlay, me.id, card, events)
 
+      // Supersymmetry Restoration: a heavy arrival stresses the vacuum first, so the
+      // debt exists before anything can repair it.
+      if (card.def.breakCost) {
+        me.break += card.def.breakCost
+        events.push(FX('infinite', boardOf(me.id), { cardName: card.def.name, text: `BREAK +${card.def.breakCost}` }))
+        pushLog(state, `Break ${me.break}/${BREAK_LIMIT}: ${card.def.name} stresses the vacuum.`, 'system')
+      }
+
       // Supersymmetry Break: a partner arriving next to its other half strengthens both.
       if (card.def.partnerField && card.def.type === 'Anomaly') {
         const mate = me.battlefield.find(
@@ -976,6 +984,25 @@ function reduceInner(prev: GameState, action: Action): StepResult {
           me.break += 1
           pushLog(state, `Break ${me.break}/${BREAK_LIMIT}: ${card.def.name} arrives unpartnered.`, 'system')
         }
+      }
+
+      // Supersymmetry Restoration: repair spends whatever Break is standing and pays
+      // the Anomaly a point of body for each counter it actually removed.
+      if (card.def.repair) {
+        const removed = Math.min(me.break, card.def.repair)
+        me.break -= removed
+        if (card.def.type === 'Anomaly' && removed > 0) {
+          card.buffPower += removed * 2
+          card.buffToughness += removed * 2
+        }
+        events.push(FX('heal', boardOf(me.id), { cardName: card.def.name, text: `RESTORE ${removed}` }))
+        pushLog(
+          state,
+          removed > 0
+            ? `${card.def.name} repairs ${removed} Break${card.def.type === 'Anomaly' ? ` — +${removed * 2}/+${removed * 2}` : ''} (${me.break}/${BREAK_LIMIT} left).`
+            : `${card.def.name} finds no Break to repair.`,
+          me.id === 0 ? 'you' : 'them',
+        )
       }
 
       if (card.def.infinite && card.def.type === 'Anomaly') triggerInfinite(state, card, events)

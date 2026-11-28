@@ -1248,6 +1248,7 @@ export const SET_META: Record<string, { sigil: string; label: string; accent: st
   'Spin Foam': { sigil: '✦', label: 'AMPLITUDE', accent: '#818cf8' },
   'Foam Fluctuations': { sigil: '~', label: 'FLUX', accent: '#22d3ee' },
   'Emergent Life': { sigil: '▦', label: 'GROWTH', accent: '#f472b6' },
+  'Supersymmetry Restoration': { sigil: '⇌', label: 'RESTORE', accent: '#c7d2fe' },
 }
 
 const SET_FALLBACK = SET_META['Base Set']
@@ -1335,6 +1336,17 @@ function setTexture(cascade: string | undefined, ctx: Ctx): string {
         const down = pts.find(([px, py]) => py > y && Math.abs(px - x) < 13)
         if (down) s += seg(x, y, down[0], down[1], lite, 0.5, 0.1)
       }
+      return s
+    }
+    case 'Supersymmetry Restoration': {
+      let s = ''
+      for (let i = 0; i < 6; i++) {
+        const y = 18 + i * 15
+        s += seg(8, y - 3, 62, y, lite, 0.6, 0.14)
+        s += seg(8, y + 3, 62, y, lite, 0.6, 0.14)
+        s += seg(62, y, 192, y, style.accent, 0.7, 0.16)
+      }
+      s += ring(62, 56, 28, lite, 0.6, 0.09, '2 6')
       return s
     }
     case 'Emergent Life': {

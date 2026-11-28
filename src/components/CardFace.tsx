@@ -215,6 +215,16 @@ function CardFaceImpl({
               GROW {card.grow}
             </span>
           ) : null}
+          {card.breakCost ? (
+            <span className="kw" style={{ color: '#f87171' }}>
+              BREAK {card.breakCost}
+            </span>
+          ) : null}
+          {card.repair ? (
+            <span className="kw" style={{ color: meta.color }}>
+              REPAIR {card.repair}
+            </span>
+          ) : null}
           {card.encode ? (
             <span className="kw" style={{ color: '#67e8f9' }}>
               ENC

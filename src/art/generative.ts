@@ -359,6 +359,39 @@ function orbit(ctx: GenCtx, precession: number, ecc: number, trails: number) {
   return s + txt(100, 114, `Δφ = ${n(precession * Math.PI * 6)}/orbit`, ctx.lite, 8)
 }
 
+/**
+ * Split then restored: two level towers. Each level shows its boson and fermion lines
+ * at the left, separated by `split`, and they converge onto one degenerate line at the
+ * right. The merge point is `restored`: 0 is an untouched splitting, 1 is exact
+ * degeneracy for the whole spectrum.
+ */
+function repair(ctx: GenCtx, pairs: number, split: number, restored: number) {
+  let s = grid(ctx, 30, 0.02)
+  const k = Math.max(2, Math.min(7, Math.round(pairs)))
+  const gap = Math.max(1, Math.min(18, Math.round(split)))
+  const heal = Math.max(0, Math.min(1, restored))
+  const x0 = 30
+  const x1 = 170
+  const xc = x0 + (x1 - x0) * heal
+  const top = 20
+  const bottom = 88
+  const step = (bottom - top) / Math.max(1, k - 1)
+  for (let i = 0; i < k; i++) {
+    const y = top + i * step
+    s += seg(x0, y - gap / 2, xc, y, ctx.lite, 0.9, 0.5)
+    s += seg(x0, y + gap / 2, xc, y, ctx.lite, 0.9, 0.5)
+    s += seg(xc, y, x1, y, ctx.c, 1.5, 0.85)
+    s += dot(x0, y - gap / 2, 1.5, ctx.lite, 0.65)
+    s += dot(x0, y + gap / 2, 1.5, ctx.lite, 0.65)
+    s += ring(x1, y, 2.2, ctx.c, 0.8, 0.6)
+  }
+  s += seg(x0, top - 8, x0, bottom + 8, ctx.lite, 0.7, 0.22)
+  s += seg(x1, top - 8, x1, bottom + 8, ctx.c, 0.7, 0.28)
+  s += txt(x0 + 12, bottom + 16, 'split', ctx.lite, 7)
+  s += txt(x1 - 20, bottom + 16, 'restored', ctx.c, 7)
+  return s + txt(100, 114, `${k} pairs · Δ ${gap} → 0`, ctx.lite, 8)
+}
+
 export function isGenerative(viz: string): boolean {
   return viz.startsWith('gen:')
 }
@@ -392,6 +425,8 @@ export function drawGenerative(viz: string, ctx: GenCtx): string {
       return flicker(ctx, p[0] ?? 3, p[1] ?? 0.4, p[2] ?? 0.3)
     case 'automaton':
       return automaton(ctx, p[0] ?? 110, p[1] ?? 18, p[2] ?? 9)
+    case 'repair':
+      return repair(ctx, p[0] ?? 4, p[1] ?? 8, p[2] ?? 0.5)
     default:
       return grid(ctx, 20, 0.06) + txt(100, 62, '?', ctx.c, 18, 0.6)
   }

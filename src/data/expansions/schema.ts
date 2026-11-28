@@ -114,6 +114,10 @@ export interface Row {
   steady?: boolean
   /** Emergent Life: +1/+1 per adjacent non-Field permanent at your upkeep, capped. */
   grow?: number
+  /** Supersymmetry Restoration: the arrival stresses the vacuum by this much Break. */
+  breakCost?: number
+  /** Supersymmetry Restoration: removes up to this much Break, and bursts for each one. */
+  repair?: number
 }
 
 export function buildCard(r: Row): CardDef {
@@ -156,6 +160,8 @@ export function buildCard(r: Row): CardDef {
     fluct: r.fluct,
     steady: r.steady,
     grow: r.grow,
+    breakCost: r.breakCost,
+    repair: r.repair,
   }
 }
 
@@ -236,6 +242,18 @@ export function validate(rows: Row[], seenIds = new Set<string>()): Problem[] {
     if (r.steady !== undefined && r.steady) {
       if (r.type !== 'Theorem' && r.type !== 'LabTech') bad('only support can be steady')
       if (r.fluct !== undefined) bad('a steady card cannot also fluctuate')
+    }
+    if (r.breakCost !== undefined) {
+      if (r.type === 'Field') bad('a Field cannot add Break')
+      if (!Number.isInteger(r.breakCost) || r.breakCost < 1 || r.breakCost > 2) {
+        bad(`implausible break cost ${r.breakCost}`)
+      }
+    }
+    if (r.repair !== undefined) {
+      // Break maxes at BREAK_LIMIT (3), and the collapse clears it, so repairing
+      // more than 3 is a lie for the same reason a grow cap above 2 is.
+      if (!Number.isInteger(r.repair) || r.repair < 1 || r.repair > 3) bad(`implausible repair ${r.repair}`)
+      if (r.type === 'Field') bad('a Field cannot repair Break')
     }
     if (r.faceCost !== undefined) {
       if (r.type === 'Field') bad('a Field cannot be paid for with faces')

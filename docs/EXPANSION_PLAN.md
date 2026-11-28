@@ -89,6 +89,7 @@ Twelve families cover the corpus's recurring objects:
 | `foam` | nodes, valence, curvature | spin-foam vertex | Loop Quantum Gravity |
 | `horizon` | rings, temp, evaporation | horizon with Hawking rings | Eternal Inflation |
 | `ladder` | rungs, offset, width | operator / creation ladder | String Landscape |
+| `repair` | pairs, split, restored | split level pairs converging back to degeneracy | Supersymmetry Restoration |
 
 The contract is already enforced by `.scratch/uniqueart.ts`: it renders every card with identical
 colour, seed and set and fails if two keys or two images match. Generated cards therefore cannot
@@ -121,7 +122,7 @@ exist and are measured; 14–24 are still plans.
 | 11 | Spin Foam | Quantum | Vertex amplitudes; faces pay for effects | Amplitude | **30 cards + mechanic shipped; 53.2%** |
 | 12 | Foam Fluctuations | Quantum | Bubble nucleation; tokens that decay | Nucleus | **30 cards + mechanic shipped; 48.5%** |
 | 13 | Emergent Life | Relativity | Cellular automaton growth on your board | Growth | **30 cards + mechanic shipped; 50.8%** |
-| 14 | Supersymmetry Restoration | Planck | Repair Break counters for a burst | Break (spent) | planned |
+| 14 | Supersymmetry Restoration | Planck | Repair Break counters for a burst | Break (spent) | **30 cards + mechanic shipped; 49.3%** |
 | 15 | Landscape Decay | Planck | Vacuum decay waves across lanes | Vacua | planned |
 | 16 | Tensor Networks | Geometry | Contract indices to fuse anomalies | Bond | planned |
 | 17 | Error Correction | Arithmetic | Syndrome counters; correct or cascade | Syndrome | planned |
@@ -216,6 +217,14 @@ permanent and capped at 2, and Fields do not break the chain (strict row adjacen
 because a Field is played every turn). 30 cards, the `emergent_life` deck, codex `398 / 398`, unique
 art `398/398`, an `automaton` art family. Path to balance: 20.8% → 34.7% (rule fix, no card edited)
 → 57.2% (bodies +1/+1) → **50.8%** (trimming the compounding cards) over 1120 games.
+
+*Set 14 (Supersymmetry Restoration) is done:* `breakCost: n` spends Set 3's Break counter as a
+resource and `repair: n` buys it back as body (+2/+2 per counter removed on an Anomaly), which makes
+the collapse rule a price rather than a punishment. 30 cards, the `susy_restoration` deck, codex
+`428 / 428`, unique art `428/428`, a `repair` art family. First build **22.0%** because the burst
+premium was priced into bodies that almost never got funded (the probe showed peak Break 1 and 39% of
+repairs funded); unfunded repairs to curve and +2/+2 per counter landed **46.5%**, a reverted removal
+swap, then a mana-base fix and +1 toughness on two bodies reached **49.3%** over 1200 games.
 
 **P3 — Sets 12–14.**
 Two sets per iteration once the mechanic vocabulary stabilises. Introduce the remaining six art

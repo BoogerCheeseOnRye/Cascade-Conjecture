@@ -354,6 +354,32 @@ export const DECKS: Deck[] = [
       el_eq_overpopulation: 1,
     },
   },
+  {
+    id: 'susy_restoration',
+    name: 'Supersymmetry Restoration',
+    blurb: 'A break economy: heavy arrivals deposit Break, restore cards spend it as body. Keep the bank ahead of the burst.',
+    field: 'Planck',
+    cards: {
+      field_planck: 10,
+      field_quantum: 6,
+      sr_restored_graviton: 2,
+      sr_smuon_revival: 2,
+      sr_higgs_twin: 2,
+      sr_goldstino_seed: 2,
+      sr_sneutrino_drift: 2,
+      sr_stop_squark: 2,
+      sr_axino: 1,
+      sr_chargino_pair: 1,
+      sr_neutralino_return: 1,
+      sr_gravitino_shell: 1,
+      sr_eq_repair_operator: 2,
+      sr_eq_degeneracy: 2,
+      sr_eq_pair_production: 1,
+      sr_thm_r_symmetry: 1,
+      sr_thm_hidden_sector: 1,
+      sr_lt_restoration_ring: 1,
+    },
+  },
 ]
 
 export const DECK_BY_ID: Record<string, Deck> = Object.fromEntries(DECKS.map((d) => [d.id, d]))

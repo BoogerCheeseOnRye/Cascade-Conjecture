@@ -66,6 +66,16 @@ function scoreCard(state: GameState, card: CardInstance, meId: 0 | 1): number {
     score += 6 + (last && last.def.type !== 'Field' ? 8 : -4)
   }
 
+  // Supersymmetry Restoration: a repair is a burst only if the bank is not empty,
+  // and a break cost is debt that may tip the player into a collapse.
+  if (def.breakCost) {
+    score -= state.players[meId].break + def.breakCost >= BREAK_LIMIT ? 14 * def.breakCost : 4 * def.breakCost
+  }
+  if (def.repair) {
+    const banked = Math.min(def.repair, state.players[meId].break)
+    score += banked * (def.type === 'Anomaly' ? 12 : 8) + (banked === 0 ? -4 : 0)
+  }
+
   // Modal HoTT: a body is worth what it can prove — same-cost friends.
   if (def.equal) {
     const cost = totalCost(def.cost)

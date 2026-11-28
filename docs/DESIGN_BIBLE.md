@@ -458,6 +458,74 @@ bodies — Loop Quantum Gravity (38%), Spin Foam (40%), Foam Fluctuations (41%) 
 want a long game (Planck Entropy 68%). The set's fastest matchups finish in ~8 turns, the fastest of
 any expansion.
 
+### Supersymmetry Restoration (Set 14: Break, measured)
+
+Set 3 established that an unpartnered arrival cracks the vacuum, and that three of them cost 2
+Coherence at upkeep. Set 14 is the other half of that bargain, and the first mechanic paid for in
+**Break** rather than in mana:
+
+- `breakCost: n` — the arrival **adds** `n` Break to its controller. Its body is priced above curve,
+  because the debt is real: the collapse rule from Set 3 still fires.
+- `repair: n` — the arrival **removes up to `n` Break**. If it is an Anomaly it gains **+2/+2 for
+  each Break it actually removed**; support cards only clear the counters.
+
+The first build priced a repairing Anomaly as though the burst were guaranteed, so an unfunded
+repair was far below curve. The probe (`.scratch/restoreprobe.ts`) showed why that was fatal:
+in real AI games the bank peaked at **1**, only **39%** of repair arrivals were funded, and the whole
+deck removed **1.7 Break per game**. A set that pays a premium it never collects measures as a bad
+curve deck, and it did: **22.0%** over 600 games.
+
+The fix was to make the two halves pay at different times. An unfunded repair now sits **on** curve
+and funding is pure upside; a break-cost body sits **above** curve and the debt is the price. Then the
+payoff per repaired counter went to +2/+2, because +1/+1 bought about 1.5 points of body per game and
+that is not a mechanic. Measured path, 600 games each step:
+
+| Step | Change | Result |
+| --- | --- | --- |
+| 1 | first build, burst premium baked into bodies | 22.0% |
+| 2 | bodies to curve, break-cost bodies above it | **34.8%** |
+| 3 | burst +2/+2 per repaired counter | **46.5%** |
+| 4 | removal spells instead of tokens in the deck | 40.8% (reverted) |
+| 5 | 16th body, 10 Planck / 6 Quantum fields, 4-pip Quantum card cut | **43.9% → 46.0%** |
+| 6 | the two 3-mana repairing bodies +1 toughness | **49.3%** |
+
+Step 4 is worth recording as a negative result: two damage spells replaced a token spell and a draw
+spell and lost **5.7 points**, because this deck wins by having bodies, not by clearing them. Step 5
+is the colour lesson from Set 9 again — the deck ran two 3-pip and one 4-pip Quantum card on five
+Quantum Fields, so the expensive half of the deck was unplayable and the mana base, not the bodies,
+was the constraint.
+
+Final measurement, 1200 AI-vs-AI games, both seats, 40 seeds per opponent:
+
+| Opponent | Restoration wins | rate |
+| --- | --- | --- |
+| Quantum Foam | 32/80 | 40% |
+| Arithmetic Order | 39/80 | 49% |
+| Holographic Boundary | 39/80 | 49% |
+| Planck Entropy | 51/80 | 64% |
+| Supersymmetry Break | 44/80 | 55% |
+| String Landscape | 39/80 | 49% |
+| Brane Worlds | 39/80 | 49% |
+| Loop Quantum Gravity | 43/80 | 54% |
+| Causal Sets | 40/80 | 50% |
+| Asymptotic Safety | 34/80 | 43% |
+| Twistor Theory | 41/80 | 51% |
+| Modal HoTT | 45/80 | 56% |
+| Spin Foam | 31/80 | 39% |
+| Foam Fluctuations | 41/80 | 51% |
+| Emergent Life | 33/80 | 41% |
+| **overall** | **591/1200** | **49.3%** |
+
+After tuning the bank looks like a bank: **44%** of repair arrivals are funded, peak Break is 2 and
+**2.05 Break per game** are turned into body, with no collapses in 1200 games — the AI pays debt and
+clears it in the same turn, which is exactly the behaviour the set is designed to reward. Its losses
+are to the decks that kill 2-toughness bodies (Spin Foam 39%, Quantum Foam 40%, Emergent Life 41%)
+and to Asymptotic Safety's over-curve scaling bodies (43%); it beats the slow decks (Planck Entropy
+64%, Supersymmetry Break 55%).
+
+The schema treats the counter as a real resource: `breakCost` above 2 and `repair` above 3 are
+rejected (`BREAK_LIMIT` is 3, so repairing more can never be paid for), and a Field may do neither.
+
 ### Draft balance (measured)
 
 Draft arms are not decks, so they get their own harness (`.scratch/draftbal.ts`): each field drafts

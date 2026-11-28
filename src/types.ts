@@ -123,6 +123,10 @@ export interface CardDef {
   steady?: boolean
   /** Emergent Life: +1/+1 per adjacent non-Field permanent at your upkeep, capped. */
   grow?: number
+  /** Supersymmetry Restoration: this arrival adds Break counters instead of removing them. */
+  breakCost?: number
+  /** Supersymmetry Restoration: removes up to this much Break; an Anomaly gains +1/+1 per Break removed. */
+  repair?: number
 }
 
 export interface CardInstance {
