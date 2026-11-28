@@ -1243,6 +1243,7 @@ export const SET_META: Record<string, { sigil: string; label: string; accent: st
   'Loop Quantum Gravity': { sigil: '◈', label: 'AREA', accent: '#38bdf8' },
   'Causal Sets': { sigil: '≺', label: 'ORDER', accent: '#f472b6' },
   'Asymptotic Safety': { sigil: '↗', label: 'SCALE', accent: '#fb923c' },
+  'Twistor Theory': { sigil: '✧', label: 'INCIDENCE', accent: '#22d3ee' },
 }
 
 const SET_FALLBACK = SET_META['Base Set']
@@ -1330,6 +1331,18 @@ function setTexture(cascade: string | undefined, ctx: Ctx): string {
         const down = pts.find(([px, py]) => py > y && Math.abs(px - x) < 13)
         if (down) s += seg(x, y, down[0], down[1], lite, 0.5, 0.1)
       }
+      return s
+    }
+    case 'Twistor Theory': {
+      let s = ring(100, 74, 34, lite, 0.7, 0.18)
+      for (let i = 0; i < 10; i++) {
+        const a = (i / 10) * Math.PI * 2
+        const x = 100 + Math.cos(a) * 34
+        const y = 74 + Math.sin(a) * 34
+        s += seg(x, y, x + 16, y - 48, i % 3 === 0 ? style.accent : lite, 0.6, i % 3 === 0 ? 0.28 : 0.1)
+        s += dot(x, y, 1.2, style.accent, 0.4)
+      }
+      s += seg(100, 90, 100, 12, lite, 0.5, 0.08)
       return s
     }
     case 'Asymptotic Safety': {

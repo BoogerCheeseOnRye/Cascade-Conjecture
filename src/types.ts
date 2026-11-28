@@ -107,6 +107,10 @@ export interface CardDef {
   climb?: number
   /** Asymptotic Safety: +1/+1 for every rung of your Scale. */
   scaled?: boolean
+  /** Twistor Theory: +1/+1 per distinct non-Field colour you control, up to this much. */
+  span?: number
+  /** Twistor Theory: draws a line to a card of this field on arrival; both grow. */
+  line?: Field
 }
 
 export interface CardInstance {

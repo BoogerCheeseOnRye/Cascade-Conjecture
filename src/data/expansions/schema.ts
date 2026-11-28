@@ -98,6 +98,10 @@ export interface Row {
   climb?: number
   /** Asymptotic Safety: +1/+1 for each rung of Scale. */
   scaled?: boolean
+  /** Twistor Theory: +1/+1 per distinct colour you control, capped at this. */
+  span?: number
+  /** Twistor Theory: incident on this field — pairs with one of its cards. */
+  line?: Field
 }
 
 export function buildCard(r: Row): CardDef {
@@ -132,6 +136,8 @@ export function buildCard(r: Row): CardDef {
     chain: r.chain,
     climb: r.climb,
     scaled: r.scaled,
+    span: r.span,
+    line: r.line,
   }
 }
 
@@ -184,6 +190,14 @@ export function validate(rows: Row[], seenIds = new Set<string>()): Problem[] {
       bad(`implausible climb ${r.climb}`)
     }
     if (r.scaled && r.type !== 'Anomaly') bad('scaling only applies to Anomalies')
+    if (r.span !== undefined) {
+      if (r.type !== 'Anomaly') bad('span only applies to Anomalies')
+      if (!Number.isInteger(r.span) || r.span < 1 || r.span > 3) bad(`implausible span ${r.span}`)
+    }
+    if (r.line !== undefined) {
+      if (r.type === 'Field') bad('a Field cannot be incident on a colour')
+      if (!FIELDS.includes(r.line)) bad(`unknown line colour ${r.line}`)
+    }
     const key = genViz(String(r.art[0]), ...r.art.slice(1).map(Number))
     const prev = viz.get(key)
     if (prev) bad(`shares art key with ${prev} (${key})`)

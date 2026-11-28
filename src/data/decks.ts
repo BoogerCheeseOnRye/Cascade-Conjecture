@@ -239,6 +239,28 @@ export const DECKS: Deck[] = [
       asym_uv_attractor: 1,
     },
   },
+  {
+    id: 'twistor_theory',
+    name: 'Twistor Theory',
+    blurb: 'Incidence: Geometry bodies widen with every colour you hold, and every Relativity arrival draws a line both sides profit from.',
+    field: 'Geometry',
+    cards: {
+      field_geometry: 11,
+      field_relativity: 5,
+      tw_twistor_point: 3,
+      tw_projective_line: 3,
+      tw_incidence_pair: 3,
+      tw_conformal_weight: 2,
+      tw_helicity_state: 2,
+      tw_null_ray: 3,
+      tw_self_dual: 2,
+      tw_eq_incidence: 2,
+      tw_eq_penrose: 1,
+      tw_lt_helicity_rig: 1,
+      tw_penrose_transform: 1,
+      tw_ambitwistor: 1,
+    },
+  },
 ]
 
 export const DECK_BY_ID: Record<string, Deck> = Object.fromEntries(DECKS.map((d) => [d.id, d]))

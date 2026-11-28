@@ -99,6 +99,15 @@ export function statsOf(state: GameState, inst: CardInstance): { power: number; 
     power += mine.scale
     toughness += mine.scale
   }
+  // Twistor Theory: a span widens with every colour the board carries.
+  if (inst.def.span) {
+    const colours = new Set(
+      mine.battlefield.filter((c) => c !== inst && c.def.type !== 'Field').map((c) => c.def.field),
+    )
+    const spread = Math.min(inst.def.span, colours.size)
+    power += spread
+    toughness += spread
+  }
   for (const c of mine.battlefield) {
     const aura = c.def.aura
     if (!aura) continue
@@ -800,6 +809,27 @@ function reduceInner(prev: GameState, action: Action): StepResult {
         me.area += card.def.area
         events.push(FX('infinite', boardOf(me.id), { cardName: card.def.name, text: `AREA +${card.def.area}` }))
         pushLog(state, `${card.def.name} banks ${card.def.area} Area (${me.area} total).`, me.id === 0 ? 'you' : 'them')
+      }
+
+      // Twistor Theory: an incident twistor draws a line to one card of its colour.
+      if (card.def.line) {
+        const mate = me.battlefield.find(
+          (c) => c !== card && c.def.type !== 'Field' && c.def.field === card.def.line,
+        )
+        if (mate) {
+          card.buffPower += 1
+          card.buffToughness += 1
+          mate.buffPower += 1
+          mate.buffToughness += 1
+          events.push(FX('infinite', boardOf(me.id), { cardName: card.def.name, text: 'LINE' }))
+          pushLog(
+            state,
+            `${card.def.name} is incident on ${mate.def.name} — both +1/+1.`,
+            me.id === 0 ? 'you' : 'them',
+          )
+        } else {
+          pushLog(state, `${card.def.name} arrives off-line — no ${card.def.line} card to meet.`, 'system')
+        }
       }
 
       if (card.def.modes?.length) {

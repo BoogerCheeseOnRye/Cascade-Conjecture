@@ -31,6 +31,20 @@ function scoreCard(state: GameState, card: CardInstance, meId: 0 | 1): number {
   if (def.climb) score += scale + def.climb >= SCALE_TOP && state.players[meId].coherence <= 12 ? 1 : 8
   if (def.scaled) score += scale * 5 - (scale === 0 ? 3 : 0)
 
+  // Twistor Theory: a span wants a wide board, a line wants one specific colour.
+  if (def.span) {
+    const colours = new Set(
+      state.players[meId].battlefield.filter((c) => c.def.type !== 'Field').map((c) => c.def.field),
+    )
+    score += Math.min(def.span, colours.size) * 6
+  }
+  if (def.line) {
+    const mate = state.players[meId].battlefield.some(
+      (c) => c.def.type !== 'Field' && c.def.field === def.line,
+    )
+    score += mate ? 9 : -5
+  }
+
   if (def.type === 'Anomaly') {
     score += ((def.power ?? 0) + (def.toughness ?? 0)) * 3
     if (def.keywords?.includes('Phase')) score += 6

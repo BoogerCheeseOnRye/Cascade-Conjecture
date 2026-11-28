@@ -175,6 +175,16 @@ function CardFaceImpl({
               SCALING
             </span>
           ) : null}
+          {card.span ? (
+            <span className="kw" style={{ color: meta.color }}>
+              SPAN {card.span}
+            </span>
+          ) : null}
+          {card.line ? (
+            <span className="kw" style={{ color: meta.color }}>
+              LINE
+            </span>
+          ) : null}
           {card.encode ? (
             <span className="kw" style={{ color: '#67e8f9' }}>
               ENC

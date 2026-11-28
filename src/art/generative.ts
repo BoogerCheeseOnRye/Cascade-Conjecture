@@ -213,6 +213,33 @@ function hierarchy(ctx: GenCtx, levels: number, ratio: number, spread: number) {
   return s + txt(100, 112, `Λ: ${k} · λ ${n(shrink)}`, ctx.lite, 8)
 }
 
+/** A fibration: fibres hung over a base circle, twisted by the connection. */
+function fibration(ctx: GenCtx, base: number, fibre: number, twist: number) {
+  let s = grid(ctx, 30, 0.02)
+  const k = Math.max(3, Math.round(base))
+  const f = Math.max(2, Math.round(fibre))
+  const tw = Math.max(-1, Math.min(1, twist))
+  const rad = 32
+  s += ring(100, 70, rad, ctx.lite, 0.9, 0.4)
+  for (let i = 0; i < k; i++) {
+    const a = (i / k) * Math.PI * 2
+    const x = 100 + Math.cos(a) * rad
+    const y = 70 + Math.sin(a) * rad
+    s += dot(x, y, 1.9, ctx.c, 0.75)
+    for (let j = 1; j <= f; j++) {
+      const t = j / f
+      const drift = tw * 26 * t
+      s += path(
+        `M ${n(x)} ${n(y)} Q ${n(x + drift * 0.5)} ${n(y - 20 * t)} ${n(x + drift)} ${n(y - 38 * t)}`,
+        j === f ? ctx.c : ctx.lite,
+        0.7,
+        0.16 + 0.22 * t,
+      )
+    }
+  }
+  return s + txt(100, 112, `S¹ ↪ ${k} · ${f} fibres`, ctx.lite, 8)
+}
+
 /** Precessing geodesics. */
 function orbit(ctx: GenCtx, precession: number, ecc: number, trails: number) {
   let s = ''
@@ -250,6 +277,8 @@ export function drawGenerative(viz: string, ctx: GenCtx): string {
       return orbit(ctx, p[0] ?? 0.4, p[1] ?? 0.5, p[2] ?? 3)
     case 'hierarchy':
       return hierarchy(ctx, p[0] ?? 5, p[1] ?? 0.7, p[2] ?? 0.2)
+    case 'fibration':
+      return fibration(ctx, p[0] ?? 6, p[1] ?? 4, p[2] ?? 0.3)
     default:
       return grid(ctx, 20, 0.06) + txt(100, 62, '?', ctx.c, 18, 0.6)
   }

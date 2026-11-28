@@ -237,6 +237,51 @@ the same lesson as Set 7, in the opposite direction: price the bodies first, tou
 The per-opponent spread is 44–59%. The worst point in the expansion pool is still Causal Sets against
 Brane Worlds (31%); that matchup, not Set 8, is the next balance job.
 
+### Twistor Theory (Set 9: Incidence, measured)
+
+A twistor does not live in spacetime; it lives in a space whose *lines* are spacetime points. Set 9
+turns that duality into two hooks that read the same board:
+
+- `span: n` — +1/+1 for every **other colour** among your non-Field cards, capped at `n`.
+- `line: F` — arriving next to a card of colour `F` draws a line: both get +1/+1. Arriving with
+  nothing to meet is logged as off-line and wastes the pairing.
+
+Unlike every other Geometry set, which wants one colour and a lot of it, Set 9 wants a second colour
+on the board. That turned out to be the whole design problem.
+
+Balance, 800 AI-vs-AI games, both seats, 40 seeds per opponent:
+
+| Opponent | Twistor wins | rate |
+| --- | --- | --- |
+| Quantum Foam | 40/80 | 50% |
+| Arithmetic Order | 43/80 | 54% |
+| Holographic Boundary | 49/80 | 61% |
+| Planck Entropy | 52/80 | 65% |
+| Supersymmetry Break | 47/80 | 59% |
+| String Landscape | 47/80 | 59% |
+| Brane Worlds | 38/80 | 48% |
+| Loop Quantum Gravity | 42/80 | 53% |
+| Causal Sets | 44/80 | 55% |
+| Asymptotic Safety | 35/80 | 44% |
+| **overall** | **437/800** | **54.6%** |
+
+The first build was 40.6%: two colours, but three of its sixteen Fields were Quantum with no Quantum
+card to spend them on. The obvious next step was to make the deck genuinely three-colour, with an
+Ambitwistor and a Twistor String to use those lands. It scored **27.4%**. That is the most useful
+negative result in the expansion so far:
+
+> **Three-colour decks do not work in this economy.** A player places one Field per turn, and Fields
+> are the only mana. A 16-land manabase split 8/5/3 cannot reliably hold two specific colours *and*
+> the primary at the same time, so the primary — which is most of the deck — starves. Every shipped
+deck is two colours for this reason, and no mechanic has yet paid enough to justify a third.
+
+The fix was to accept the constraint rather than fight it: two colours with a 11/5 split, every `line`
+using Relativity (the natural splash partner for Geometry), and `span` capped at 2 because a third
+colour was never going to be on the board. Span 3 was retired the same way `order: 2` was in Set 7 —
+a keyword that cannot fire is worse than a keyword with a smaller number on it. That build scored
+57.4%; trimming the two efficient line bodies (Null Ray 3/3 → 3/2, Self-Dual 4/3 → 3/3) landed
+**54.6%**.
+
 ### Draft balance (measured)
 
 Draft arms are not decks, so they get their own harness (`.scratch/draftbal.ts`): each field drafts
