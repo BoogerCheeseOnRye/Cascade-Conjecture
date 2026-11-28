@@ -411,6 +411,53 @@ With those two rules fixed the deck measured **48.5%** with bodies untouched; th
 The spread is the widest of any set (29–66%): a tempo deck that loses its clock loses hard, and
 Arithmetic Order and Quantum Foam both punish small bodies efficiently.
 
+### Emergent Life (Set 13: Growth, measured)
+
+The battlefield is a line, and a line is a one-dimensional cellular automaton. Set 13 makes
+position matter for the first time:
+
+- `grow: n` — at the start of your turn this Anomaly gains **+1/+1 for each neighbouring non-Field
+  permanent**, up to `n`. Growth is permanent, so a chain that survives becomes the game.
+- **Fields are not cells.** A Field in the row does not break the chain; adjacency means "the nearest
+  non-Field card on each side in play order". This is a measured decision, not a convenience: with
+  strict row adjacency the deck scored **20.8%**, because a Field is played every turn and two
+  non-Field cards were therefore never adjacent. Measuring the rule showed it fired almost never.
+
+Growth caps at 2 because a line offers at most two neighbours; the schema rejects `grow: 3` outright
+as a promise the board cannot keep (the same class of bug as Set 7's `order: 2`).
+
+Balance, 1120 AI-vs-AI games, both seats, 40 seeds per opponent:
+
+| Opponent | Growth wins | rate |
+| --- | --- | --- |
+| Quantum Foam | 47/80 | 59% |
+| Arithmetic Order | 48/80 | 60% |
+| Holographic Boundary | 46/80 | 57% |
+| Planck Entropy | 54/80 | 68% |
+| Supersymmetry Break | 46/80 | 57% |
+| String Landscape | 43/80 | 54% |
+| Brane Worlds | 35/80 | 44% |
+| Loop Quantum Gravity | 30/80 | 38% |
+| Causal Sets | 45/80 | 56% |
+| Asymptotic Safety | 37/80 | 46% |
+| Twistor Theory | 40/80 | 50% |
+| Modal HoTT | 33/80 | 41% |
+| Spin Foam | 32/80 | 40% |
+| Foam Fluctuations | 33/80 | 41% |
+| **overall** | **569/1120** | **50.8%** |
+
+The measured path was 20.8% (strict adjacency, mechanic essentially dead) → **34.7%** (nearest
+non-Field adjacency, bodies untouched) → **57.2%** (bodies +1/+1 across the set) → **50.8%** (bodies
+back down on the compounding cards: Glider, Pulsar, Oscillator, Spaceship, Swarm, Gun, Eater). The
+middle step is the important one: the rule change was worth **+14 points** with no card edited, and
+the body pass was worth **+22**, which is how a mechanic that effectively does not fire hides behind
+a pricing problem.
+
+Growth punishes early removal and rewards a wide board, so it loses to the decks that kill small
+bodies — Loop Quantum Gravity (38%), Spin Foam (40%), Foam Fluctuations (41%) — and beats decks that
+want a long game (Planck Entropy 68%). The set's fastest matchups finish in ~8 turns, the fastest of
+any expansion.
+
 ### Draft balance (measured)
 
 Draft arms are not decks, so they get their own harness (`.scratch/draftbal.ts`): each field drafts

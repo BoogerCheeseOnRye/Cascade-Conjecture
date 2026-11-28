@@ -85,6 +85,7 @@ Twelve families cover the corpus's recurring objects:
 | `hierarchy` | levels, ratio, spread | asymptotic-safety scale tower | Asymptotic Safety |
 | `braid` | strands, crossings, phase | anyon braid | Modal HoTT, Spin Foam |
 | `flicker` | cells, jitter, seed | lattice sites displaced by a fixed pseudo-random jitter | Foam Fluctuations |
+| `automaton` | rule, width, generations | 1-D cellular automaton, older generations fading | Emergent Life |
 | `foam` | nodes, valence, curvature | spin-foam vertex | Loop Quantum Gravity |
 | `horizon` | rings, temp, evaporation | horizon with Hawking rings | Eternal Inflation |
 | `ladder` | rungs, offset, width | operator / creation ladder | String Landscape |
@@ -101,8 +102,8 @@ key, so the codex's virtualised scrolling is unaffected.
 
 ## 4. Set table
 
-Mechanics are the report's counters with their failure thresholds. "Status" is honest: sets 3–12
-exist and are measured; 13–24 are still plans.
+Mechanics are the report's counters with their failure thresholds. "Status" is honest: sets 3–13
+exist and are measured; 14–24 are still plans.
 
 | # | Set | Field focus | Core mechanic | Counter → failure | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -119,7 +120,7 @@ exist and are measured; 13–24 are still plans.
 | 10 | Modal HoTT | Arithmetic | Path types: identity proofs that copy/move | Path | **30 cards + mechanic shipped; 50.6%** |
 | 11 | Spin Foam | Quantum | Vertex amplitudes; faces pay for effects | Amplitude | **30 cards + mechanic shipped; 53.2%** |
 | 12 | Foam Fluctuations | Quantum | Bubble nucleation; tokens that decay | Nucleus | **30 cards + mechanic shipped; 48.5%** |
-| 13 | Emergent Life | Relativity | Cellular automaton growth on your board | Entropy cost | planned |
+| 13 | Emergent Life | Relativity | Cellular automaton growth on your board | Growth | **30 cards + mechanic shipped; 50.8%** |
 | 14 | Supersymmetry Restoration | Planck | Repair Break counters for a burst | Break (spent) | planned |
 | 15 | Landscape Decay | Planck | Vacuum decay waves across lanes | Vacua | planned |
 | 16 | Tensor Networks | Geometry | Contract indices to fuse anomalies | Bond | planned |
@@ -156,7 +157,7 @@ values a pairing at +9 and refuses to volunteer the third Break.
 68 are untouched, so their balance is unaffected. `check:cards` now also fails a deck that cannot pay
 its own colour costs — the bug that had this deck at 1.6%.
 
-**P2 — Sets 4–12.**
+**P2 — Sets 4–13.**
 One set per iteration: data, art params, mechanic, tests, measurement. Each ends with the same
 checklist. New mechanics must be additive — no edits to the base 68.
 
@@ -209,6 +210,12 @@ turn and fades at zero (firing its `death` effect), and `steady` stops the decay
 Two engine rules had to change first: decaying bodies now shed damage instead of dying to their own
 shrink, and a `death` effect with no legal target is read as reach. First build **33.8%**; after those
 rules and a peak-above-curve re-price it landed **48.5%** over 1040 games.
+
+*Set 13 (Emergent Life) is done:* `grow: n` is +1/+1 per neighbouring non-Field card at your upkeep,
+permanent and capped at 2, and Fields do not break the chain (strict row adjacency measured **20.8%**
+because a Field is played every turn). 30 cards, the `emergent_life` deck, codex `398 / 398`, unique
+art `398/398`, an `automaton` art family. Path to balance: 20.8% → 34.7% (rule fix, no card edited)
+→ 57.2% (bodies +1/+1) → **50.8%** (trimming the compounding cards) over 1120 games.
 
 **P3 — Sets 12–14.**
 Two sets per iteration once the mechanic vocabulary stabilises. Introduce the remaining six art

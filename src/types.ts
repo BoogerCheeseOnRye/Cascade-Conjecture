@@ -121,6 +121,8 @@ export interface CardDef {
   fluct?: number
   /** Foam Fluctuations: while you control this, your cards keep their fluctuation counters. */
   steady?: boolean
+  /** Emergent Life: +1/+1 per adjacent non-Field permanent at your upkeep, capped. */
+  grow?: number
 }
 
 export interface CardInstance {

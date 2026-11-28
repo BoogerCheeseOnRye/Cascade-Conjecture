@@ -618,6 +618,44 @@ function startTurn(state: GameState, events: FxEvent[]) {
   pushLog(state, `— Turn ${state.turn} · ${p.name} —`, p.id === 0 ? 'you' : 'them')
   drawCards(state, p.id, 1, events)
 
+  // Emergent Life: the board is a one-dimensional cellular automaton. A card grows
+  // by its live neighbours, up to its printed cap. Fields are not cells: they sit
+  // between cards without interrupting the chain, so adjacency means "the nearest
+  // non-Field card on each side in play order". (Measuring strict row adjacency made
+  // the mechanic fire almost never, because a Field is played every turn.)
+  {
+    const row = p.battlefield
+    const liveNeighbours = (i: number) => {
+      let live = 0
+      for (let j = i - 1; j >= 0; j--) {
+        if (row[j].def.type === 'Field') continue
+        live += 1
+        break
+      }
+      for (let j = i + 1; j < row.length; j++) {
+        if (row[j].def.type === 'Field') continue
+        live += 1
+        break
+      }
+      return live
+    }
+    for (let i = 0; i < row.length; i++) {
+      const c = row[i]
+      if (!c.def.grow) continue
+      const live = liveNeighbours(i)
+      const gain = Math.min(c.def.grow, live)
+      if (gain <= 0) continue
+      c.buffPower += gain
+      c.buffToughness += gain
+      events.push(FX('buff', boardOf(c.owner), { cardName: c.def.name, text: `+${gain}/+${gain}` }))
+      pushLog(
+        state,
+        `${c.def.name} grows +${gain}/+${gain} from ${live} live neighbour${live > 1 ? 's' : ''}.`,
+        c.owner === 0 ? 'you' : 'them',
+      )
+    }
+  }
+
   // Foam Fluctuations: borrowed energy leaks one counter per turn, and at zero the
   // card falls back into the vacuum. A steady card holds the loan open.
   const steady = p.battlefield.some((c) => c.def.steady)

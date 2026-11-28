@@ -58,6 +58,13 @@ function scoreCard(state: GameState, card: CardInstance, meId: 0 | 1): number {
   if (def.steady) {
     score += state.players[meId].battlefield.some((c) => c.def.fluct) ? 9 : 1
   }
+  // Emergent Life: growth is worthless without a neighbour, so the empty board is
+  // the whole trick — a grow card wants a non-Field card played just before it.
+  if (def.grow) {
+    const mine = state.players[meId].battlefield
+    const last = mine[mine.length - 1]
+    score += 6 + (last && last.def.type !== 'Field' ? 8 : -4)
+  }
 
   // Modal HoTT: a body is worth what it can prove — same-cost friends.
   if (def.equal) {

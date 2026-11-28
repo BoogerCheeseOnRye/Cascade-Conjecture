@@ -9,6 +9,7 @@ import { SET09 } from './set09'
 import { SET10 } from './set10'
 import { SET11 } from './set11'
 import { SET12 } from './set12'
+import { SET13 } from './set13'
 import { buildCard, validate, type Problem } from './schema'
 
 export const EXPANSION_SETS = [
@@ -22,6 +23,7 @@ export const EXPANSION_SETS = [
   { name: 'Modal HoTT', rows: SET10 },
   { name: 'Spin Foam', rows: SET11 },
   { name: 'Foam Fluctuations', rows: SET12 },
+  { name: 'Emergent Life', rows: SET13 },
 ]
 
 export const EXPANSION_CARDS: CardDef[] = EXPANSION_SETS.flatMap((s) => s.rows.map(buildCard))

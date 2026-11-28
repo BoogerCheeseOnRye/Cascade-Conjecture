@@ -1247,6 +1247,7 @@ export const SET_META: Record<string, { sigil: string; label: string; accent: st
   'Modal HoTT': { sigil: '≡', label: 'PATH', accent: '#a3e635' },
   'Spin Foam': { sigil: '✦', label: 'AMPLITUDE', accent: '#818cf8' },
   'Foam Fluctuations': { sigil: '~', label: 'FLUX', accent: '#22d3ee' },
+  'Emergent Life': { sigil: '▦', label: 'GROWTH', accent: '#f472b6' },
 }
 
 const SET_FALLBACK = SET_META['Base Set']
@@ -1333,6 +1334,25 @@ function setTexture(cascade: string | undefined, ctx: Ctx): string {
       for (const [x, y] of pts) {
         const down = pts.find(([px, py]) => py > y && Math.abs(px - x) < 13)
         if (down) s += seg(x, y, down[0], down[1], lite, 0.5, 0.1)
+      }
+      return s
+    }
+    case 'Emergent Life': {
+      let s = ''
+      let row = [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      for (let y = 0; y < 9; y++) {
+        for (let x = 0; x < row.length; x++) {
+          if (!row[x]) continue
+          const age = y / 9
+          s += dot(16 + x * 11, 14 + y * 11, 1.6 - age * 0.6, age < 0.4 ? style.accent : lite, 0.8 - age * 0.5)
+        }
+        const next: number[] = []
+        for (let x = 0; x < row.length; x++) {
+          const sum =
+            row[(x - 1 + row.length) % row.length] + row[x] + row[(x + 1) % row.length]
+          next.push(row[x] ? (sum === 2 || sum === 3 ? 1 : 0) : sum === 3 ? 1 : 0)
+        }
+        row = next
       }
       return s
     }

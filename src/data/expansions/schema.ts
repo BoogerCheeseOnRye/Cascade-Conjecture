@@ -112,6 +112,8 @@ export interface Row {
   fluct?: number
   /** Foam Fluctuations: while you control this, counters do not decay. */
   steady?: boolean
+  /** Emergent Life: +1/+1 per adjacent non-Field permanent at your upkeep, capped. */
+  grow?: number
 }
 
 export function buildCard(r: Row): CardDef {
@@ -153,6 +155,7 @@ export function buildCard(r: Row): CardDef {
     faceCost: r.faceCost,
     fluct: r.fluct,
     steady: r.steady,
+    grow: r.grow,
   }
 }
 
@@ -220,6 +223,11 @@ export function validate(rows: Row[], seenIds = new Set<string>()): Problem[] {
     if (r.vertex !== undefined) {
       if (r.type !== 'Anomaly') bad('a vertex only applies to Anomalies')
       if (!Number.isInteger(r.vertex) || r.vertex < 1 || r.vertex > 3) bad(`implausible vertex ${r.vertex}`)
+    }
+    if (r.grow !== undefined) {
+      if (r.type !== 'Anomaly') bad('growth only applies to Anomalies')
+      // Two live neighbours is the most a line can offer, so a cap above 2 is a lie.
+      if (!Number.isInteger(r.grow) || r.grow < 1 || r.grow > 2) bad(`implausible grow ${r.grow}`)
     }
     if (r.fluct !== undefined) {
       if (r.type !== 'Anomaly') bad('fluctuations only apply to Anomalies')

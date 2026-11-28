@@ -330,6 +330,30 @@ export const DECKS: Deck[] = [
       ff_eq_damping: 1,
     },
   },
+  {
+    id: 'emergent_life',
+    name: 'Emergent Life',
+    blurb: 'Small bodies that only grow where they touch. Play in pairs, keep the chain alive, and let the rule do the arithmetic.',
+    field: 'Relativity',
+    cards: {
+      field_relativity: 12,
+      field_geometry: 4,
+      el_cell: 3,
+      el_glider: 3,
+      el_blinker: 1,
+      el_still_life: 2,
+      el_pulsar: 2,
+      el_r_pentomino: 2,
+      el_swarm: 2,
+      el_eq_rule110: 2,
+      el_eq_evolve: 1,
+      el_lt_incubator: 2,
+      el_thm_rule_table: 1,
+      el_glider_gun: 1,
+      el_eq_birth: 1,
+      el_eq_overpopulation: 1,
+    },
+  },
 ]
 
 export const DECK_BY_ID: Record<string, Deck> = Object.fromEntries(DECKS.map((d) => [d.id, d]))

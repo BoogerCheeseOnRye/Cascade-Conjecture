@@ -210,6 +210,11 @@ function CardFaceImpl({
               STEADY
             </span>
           ) : null}
+          {card.grow ? (
+            <span className="kw" style={{ color: meta.color }}>
+              GROW {card.grow}
+            </span>
+          ) : null}
           {card.encode ? (
             <span className="kw" style={{ color: '#67e8f9' }}>
               ENC

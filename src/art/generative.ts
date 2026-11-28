@@ -264,6 +264,36 @@ function braid(ctx: GenCtx, strands: number, crossings: number, phase: number) {
   return s + txt(100, 112, `${k} strands · ${c} crossings`, ctx.lite, 8)
 }
 
+/** One-dimensional cellular automaton run forward: older generations fade upward. */
+function automaton(ctx: GenCtx, rule: number, width: number, generations: number) {
+  let s = grid(ctx, 30, 0.02)
+  const w = Math.max(8, Math.min(23, Math.round(width)))
+  const g = Math.max(4, Math.min(12, Math.round(generations)))
+  const bits = Math.round(rule) % 256
+  const cellW = 176 / w
+  const cellH = 92 / g
+  let row: number[] = Array(w).fill(0)
+  row[Math.floor(w / 2)] = 1
+  for (let y = 0; y < g; y++) {
+    for (let x = 0; x < w; x++) {
+      if (!row[x]) continue
+      const cx = 12 + x * cellW + cellW / 2
+      const cy = 12 + y * cellH + cellH / 2
+      const age = y / g
+      s += dot(cx, cy, 1 + (1 - age) * 1.6, ctx.c, 0.85 - age * 0.55)
+    }
+    const next: number[] = []
+    for (let x = 0; x < w; x++) {
+      const l = row[(x - 1 + w) % w]
+      const c = row[x]
+      const r = row[(x + 1) % w]
+      next.push((bits >> ((l << 2) | (c << 1) | r)) & 1)
+    }
+    row = next
+  }
+  return s + txt(100, 118, `rule ${bits}`, ctx.lite, 8)
+}
+
 /** A fluctuating foam: lattice sites displaced by a fixed pseudo-random jitter. */
 function flicker(ctx: GenCtx, cells: number, jitter: number, seed: number) {
   let s = grid(ctx, 30, 0.02)
@@ -360,6 +390,8 @@ export function drawGenerative(viz: string, ctx: GenCtx): string {
       return foam(ctx, p[0] ?? 3, p[1] ?? 5, p[2] ?? 0.3)
     case 'flicker':
       return flicker(ctx, p[0] ?? 3, p[1] ?? 0.4, p[2] ?? 0.3)
+    case 'automaton':
+      return automaton(ctx, p[0] ?? 110, p[1] ?? 18, p[2] ?? 9)
     default:
       return grid(ctx, 20, 0.06) + txt(100, 62, '?', ctx.c, 18, 0.6)
   }
