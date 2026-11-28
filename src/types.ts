@@ -133,6 +133,10 @@ export interface CardDef {
   vacuaGain?: number
   /** Tensor Networks: absorbs the card played before it for its body plus this much. */
   contract?: number
+  /** Error Correction: this arrival adds this many Syndrome counters to you. */
+  syndrome?: number
+  /** Error Correction: this arrival removes up to this much Syndrome, and cantrips if it did. */
+  stabilize?: number
 }
 
 export interface CardInstance {
@@ -172,6 +176,8 @@ export interface PlayerState {
   break: number
   /** Branches taken. At VACUA_LIMIT the landscape collapses at upkeep. */
   vacua: number
+  /** Error Correction: measured errors. At 3 the code corrects; at 5 it cascades. */
+  syndromes: number
   /** Brane Worlds: the brane has already taken this turn's blow. */
   braneSpent?: boolean
   /** Loop Quantum Gravity: banked Area, spent by heavy cards. */

@@ -434,6 +434,30 @@ export const DECKS: Deck[] = [
       tn_lt_splitter: 1,
     },
   },
+  {
+    id: 'error_correction',
+    name: 'Error Correction',
+    blurb: 'Measure cheap errors onto yourself, then let the code correct them: 3 Syndrome pays 3 Coherence and a card, 5 cascades.',
+    field: 'Arithmetic',
+    cards: {
+      field_arithmetic: 12,
+      field_quantum: 4,
+      ec_bit_flip: 4,
+      ec_ancilla: 3,
+      ec_repeat_block: 2,
+      ec_syndrome_extractor: 2,
+      ec_code_distance: 2,
+      ec_logical_qubit: 2,
+      ec_decoder: 2,
+      ec_stabilizer: 1,
+      ec_surface_code: 1,
+      ec_concatenated: 1,
+      ec_eq_syndrome_measure: 1,
+      ec_eq_benchmark: 1,
+      ec_thm_distance_bound: 1,
+      ec_lt_buffer: 1,
+    },
+  },
 ]
 
 export const DECK_BY_ID: Record<string, Deck> = Object.fromEntries(DECKS.map((d) => [d.id, d]))

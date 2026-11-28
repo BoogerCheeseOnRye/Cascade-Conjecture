@@ -895,6 +895,15 @@ function PlayerStrip({
         </span>
       )}
 
+      {(player.syndromes ?? 0) > 0 && (
+        <span
+          className={`break-badge syndrome ${(player.syndromes ?? 0) >= 4 ? 'critical' : ''}`}
+          title="Measured errors. At 3 the code corrects for 3 Coherence and a card; at 5 it cascades."
+        >
+          ⌗ {player.syndromes}/5
+        </span>
+      )}
+
       {resources && res && (
         <div className="res">
           {FIELDS.map((f) => (

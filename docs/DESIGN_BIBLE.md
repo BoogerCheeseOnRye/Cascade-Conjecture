@@ -667,6 +667,86 @@ over the top (Asymptotic Safety 39%, Quantum Foam 39%) and removal-heavy foam (S
 The schema requires `contract` to be on an **Anomaly** (a support card has nowhere to put the absorbed
 body) and caps it at 3.
 
+### Error Correction (Set 17: Syndrome, measured)
+
+A code does not stop an error, it measures one and corrects it. This set makes that loop the
+resource, and it is the first counter in the game that you *want* to be carrying:
+
+- `syndrome: n` — when this arrives you take `n` Syndrome counters. The card is paid for in
+  counters instead of stats.
+- `stabilize: n` — when this arrives, remove up to `n` Syndrome, and draw a card if it did.
+- **The engine runs the loop.** At your upkeep, 3 or more Syndrome **corrects**: 3 counters come
+  off for 4 Coherence and a card. 5 or more means the errors outran the decoder and the code
+  **cascades**: you take Coherence damage equal to the counters and the counter resets to zero.
+
+So the counter is a band you want to live inside — enough to buy corrections, never enough to
+fail — and the deck's job is to keep landing in it.
+
+The lesson of this set is that a *band* mechanic needs its numbers paid into the cards, because the
+engine's payoff is small. The first build measured **48.9%** on 720 games and **42.1%** on 1440:
+the bodies were on-curve while also handing over counters, so the set was strictly worse than a fair
+deck with a trickle of value attached. The probe explains why the trickle is small: the shipped
+cards produce **0.97-1.15 corrections per game**, about four Coherence and a card, which is worth
+roughly one point of win rate, not ten. Everything else had to come from the bodies.
+
+Measured path:
+
+| Step | Change | Result |
+| --- | --- | --- |
+| 1 | first build: on-curve syndrome bodies, correct 3 for 3 Coherence + a card | 48.9% (720) → **42.1%** (1440) |
+| 2 | full stat pass: every syndrome body above the curve | 65.4% (720) |
+| 3 | half pass: survivors keep +1 toughness, the rest revert | 51.8% (720) → **44.9%** (1440) |
+| 4 | the correction pays 4 Coherence, one more cheap error in the deck | 52.8% (720) |
+| 5 | power pass on the 2-syndrome bodies only | 59.6% (720) → **54.7%** (1440) |
+
+Step 1 and step 3 are both entries in the small-sample ledger: 48.9% and 51.8% on 720 games became
+42.1% and 44.9% on 1440. The 720-game read for this deck is optimistic by six to seven points, three
+times in a row, which is now a pattern worth stating plainly: **for this deck, 720 games is not a
+measurement, it is a rumour.**
+
+The cascade is the other half of the mechanic and it barely fires in AI-vs-AI: **0.03 cascades per
+game**, against 1.15 corrections. That is not a bug — the AI scores an arrival that would take it to
+5 at −26 and simply declines to overreach, so the threshold's effect on play is that it removes
+options, not that it punishes. The rule itself is covered by a unit assertion (`syndrome.ts`, "at
+five the errors outrun the decoder": counters clear, Coherence drops by the counter, no card is
+drawn), so this is a mechanic whose threat is real for a player and invisible in a machine mirror.
+Recorded rather than papered over: a threshold that changes decisions without firing is still doing
+work, but it is not measurable in a win rate and should not be claimed as such.
+
+Final measurement, 1440 AI-vs-AI games, both seats, 40 seeds per opponent:
+
+| Opponent | Syndrome wins | rate |
+| --- | --- | --- |
+| Quantum Foam | 44/80 | 55% |
+| Arithmetic Order | 41/80 | 51% |
+| Holographic Boundary | 39/80 | 49% |
+| Planck Entropy | 61/80 | 76% |
+| Supersymmetry Break | 42/80 | 53% |
+| String Landscape | 48/80 | 60% |
+| Brane Worlds | 44/80 | 55% |
+| Loop Quantum Gravity | 54/80 | 68% |
+| Causal Sets | 48/80 | 60% |
+| Asymptotic Safety | 32/80 | 40% |
+| Twistor Theory | 45/80 | 56% |
+| Modal HoTT | 49/80 | 61% |
+| Spin Foam | 34/80 | 43% |
+| Foam Fluctuations | 39/80 | 49% |
+| Emergent Life | 38/80 | 48% |
+| Supersymmetry Restoration | 48/80 | 60% |
+| Landscape Decay | 35/80 | 44% |
+| Tensor Networks | 47/80 | 59% |
+| **overall** | **788/1440** | **54.7%** |
+
+The shape is a fair-deck deck with a small engine: it beats the slow decks that let it correct
+(Planck Entropy 76%, Loop Quantum Gravity 68%) and loses to the decks that kill bodies faster than it
+can stabilise (Asymptotic Safety 40%, Spin Foam 43%, Landscape Decay 44%). At 54.7% it sits at the
+top of the band rather than in its middle, and the honest reading is that the set is priced slightly
+generously rather than that the mechanic is strong — the probe's one correction per game says the
+bodies are doing the work.
+
+The schema caps `syndrome` and `stabilize` at 3 (the cascade clears the counter at 5, so clearing
+more than 3 at once is a lie) and forbids a card doing both.
+
 ### Draft balance (measured)
 
 Draft arms are not decks, so they get their own harness (`.scratch/draftbal.ts`): each field drafts

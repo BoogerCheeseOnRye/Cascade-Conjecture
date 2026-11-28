@@ -82,6 +82,7 @@ function emptyPlayer(id: 0 | 1, name: string): PlayerState {
     infiniteLog: [],
     break: 0,
     vacua: 0,
+    syndromes: 0,
     area: 0,
     plays: 0,
     scale: 0,
@@ -754,6 +755,22 @@ function startTurn(state: GameState, events: FxEvent[]) {
     applyEffects(state, [{ kind: 'damagePlayer', amount: 2, who: 'self' }], p.id, null, events)
   }
 
+  // Error Correction: the code measures its own errors every turn. At the floor it
+  // corrects one round of them for Coherence and a card; past the threshold the errors
+  // outrun the decoder and the whole code cascades, taking the syndrome count as damage.
+  if (p.syndromes >= SYNDROME_CASCADE) {
+    const lost = p.syndromes
+    p.syndromes = 0
+    pushLog(state, `${p.name}'s code cascades — ${lost} errors outrun the decoder (${lost} Coherence lost).`, 'big')
+    events.push(FX('infinite', boardOf(p.id), { cardName: 'Syndrome', text: `−${lost}` }))
+    applyEffects(state, [{ kind: 'damagePlayer', amount: lost, who: 'self' }], p.id, null, events)
+  } else if (p.syndromes >= SYNDROME_FLOOR) {
+    p.syndromes -= SYNDROME_FLOOR
+    pushLog(state, `${p.name} corrects ${SYNDROME_FLOOR} errors — 4 Coherence and a card (${p.syndromes} left).`, 'system')
+    events.push(FX('heal', boardOf(p.id), { cardName: 'Correct', text: '+4' }))
+    applyEffects(state, [{ kind: 'heal', amount: 4 }, { kind: 'draw', n: 1 }], p.id, null, events)
+  }
+
   checkDeaths(state, events)
   checkWin(state, events)
 }
@@ -763,6 +780,12 @@ export const BREAK_LIMIT = 3
 
 /** Branches Set 4 allows before the landscape collapses. */
 export const VACUA_LIMIT = 3
+
+/** Error Correction: at this many Syndrome the code corrects a round at your upkeep. */
+export const SYNDROME_FLOOR = 3
+
+/** Error Correction: at this many Syndrome the errors outrun the decoder and cascade. */
+export const SYNDROME_CASCADE = 5
 
 export function initGame(opts: {
   playerDeck: string
@@ -1008,6 +1031,28 @@ function reduceInner(prev: GameState, action: Action): StepResult {
         me.break += card.def.breakCost
         events.push(FX('infinite', boardOf(me.id), { cardName: card.def.name, text: `BREAK +${card.def.breakCost}` }))
         pushLog(state, `Break ${me.break}/${BREAK_LIMIT}: ${card.def.name} stresses the vacuum.`, 'system')
+      }
+
+      // Error Correction: a card that measures errors puts counters on you, and a
+      // corrector takes them off. The counters are the set's currency, not the card's.
+      if (card.def.syndrome) {
+        me.syndromes += card.def.syndrome
+        events.push(FX('infinite', boardOf(me.id), { cardName: card.def.name, text: `SYN +${card.def.syndrome}` }))
+        pushLog(state, `Syndrome ${me.syndromes}/${SYNDROME_CASCADE}: ${card.def.name} measures errors.`, 'system')
+      }
+
+      if (card.def.stabilize) {
+        const cleared = Math.min(me.syndromes, card.def.stabilize)
+        me.syndromes -= cleared
+        if (cleared > 0) drawCards(state, me.id, 1, events)
+        events.push(FX('heal', boardOf(me.id), { cardName: card.def.name, text: `CLEAR ${cleared}` }))
+        pushLog(
+          state,
+          cleared > 0
+            ? `${card.def.name} stabilizes ${cleared} error${cleared === 1 ? '' : 's'} and draws a card (${me.syndromes}/${SYNDROME_CASCADE} left).`
+            : `${card.def.name} finds the code already clean.`,
+          me.id === 0 ? 'you' : 'them',
+        )
       }
 
       // Supersymmetry Break: a partner arriving next to its other half strengthens both.

@@ -1251,6 +1251,7 @@ export const SET_META: Record<string, { sigil: string; label: string; accent: st
   'Supersymmetry Restoration': { sigil: '⇌', label: 'RESTORE', accent: '#c7d2fe' },
   'Landscape Decay': { sigil: '∇', label: 'DECAY', accent: '#d9f99d' },
   'Tensor Networks': { sigil: '⊗', label: 'BOND', accent: '#5eead4' },
+  'Error Correction': { sigil: '⌗', label: 'SYNDROME', accent: '#fca5a5' },
 }
 
 const SET_FALLBACK = SET_META['Base Set']
@@ -1358,6 +1359,19 @@ function setTexture(cascade: string | undefined, ctx: Ctx): string {
         const b = pts[i + 4] ?? pts[(i + 1) % pts.length]
         s += seg(a[0], a[1], b[0], b[1], lite, 0.8, 0.14)
       }
+      return s
+    }
+    case 'Error Correction': {
+      let s = ''
+      for (let row = 0; row < 4; row++) {
+        for (let col = 0; col < 7; col++) {
+          const x = 24 + col * 26
+          const y = 20 + row * 26
+          s += `<rect x="${n(x - 6)}" y="${n(y - 6)}" width="12" height="12" rx="2" fill="none" stroke="${lite}" stroke-width="0.7" opacity="0.22"/>`
+          if (row === 1 && col % 3 === 1) s += seg(x - 3, y - 3, x + 3, y + 3, style.accent, 1, 0.35)
+        }
+      }
+      for (let col = 0; col < 7; col++) s += seg(24 + col * 26, 20, 24 + col * 26, 98, lite, 0.5, 0.07)
       return s
     }
     case 'Landscape Decay': {

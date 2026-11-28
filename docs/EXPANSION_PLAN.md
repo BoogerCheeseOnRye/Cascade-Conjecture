@@ -92,6 +92,7 @@ Twelve families cover the corpus's recurring objects:
 | `repair` | pairs, split, restored | split level pairs converging back to degeneracy | Supersymmetry Restoration |
 | `basin` | wells, barrier, radius | potential landscape with an expanding true-vacuum bubble | Landscape Decay |
 | `tensor` | tensors, legs, bond | tensor network: nodes joined by shared indices and summed over the bond | Tensor Networks |
+| `syndrome` | lattice, errors, phase | stabilizer code: qubits with error crosses and one checked plaquette | Error Correction |
 
 The contract is already enforced by `.scratch/uniqueart.ts`: it renders every card with identical
 colour, seed and set and fails if two keys or two images match. Generated cards therefore cannot
@@ -127,7 +128,7 @@ exist and are measured; 14–24 are still plans.
 | 14 | Supersymmetry Restoration | Planck | Repair Break counters for a burst | Break (spent) | **30 cards + mechanic shipped; 49.3%** |
 | 15 | Landscape Decay | Planck | Vacuum decay waves across lanes | Vacua | **30 cards + mechanic shipped; 49.4%** |
 | 16 | Tensor Networks | Geometry | Contract indices to fuse anomalies | Bond | **30 cards + mechanic shipped; 49.4%** |
-| 17 | Error Correction | Arithmetic | Syndrome counters; correct or cascade | Syndrome | planned |
+| 17 | Error Correction | Arithmetic | Syndrome counters; correct or cascade | Syndrome | **30 cards + mechanic shipped; 54.7%** |
 | 18 | Renormalization | Planck | Zoom: same card changes scale | Scale | planned |
 | 19 | Cartan Geometry | Geometry | Moving frames: rotate your board's costs | Connection | planned |
 | 20 | Modal Type Theory | Arithmetic | Propositions as types; proof terms as tokens | Context | planned |
@@ -245,6 +246,16 @@ build measured 24.6%, a draw made it 37.6%, doubling read current stats and prod
 (the probe caught a 155-stat board, a snowball), printed doubling landed 28.4%, and cheap fuses made
 it worse at 22.9%. The fix was deck shape, not pricing: four plain cheap tensors as fodder turned it
 into 57.5%, trimmed by one mana on the contract-2 cards to **49.4%** over 1360 games.
+
+*Set 17 (Error Correction) is done:* `syndrome: n` puts `n` counters on you on arrival and
+`stabilize: n` takes up to `n` off and cantrips; at your upkeep 3 Syndrome **corrects** for 4
+Coherence and a card while 5 **cascades** for one damage per counter. 30 cards, the
+`error_correction` deck, codex `518 / 518`, unique art `518/518`, a `syndrome` art family. The first
+build measured 48.9% on 720 games and **42.1%** on 1440, because counters were handed out on bodies
+that were still on curve; the full stat pass overshot to 65.4%, the half pass landed 44.9%, and a
+power pass on the 2-syndrome bodies reached **54.7%** over 1440 games. The probe shows 0.97-1.15
+corrections per game and only 0.03 cascades, so the counter's threat changes AI decisions without
+firing — the set's win rate is its bodies, not its engine.
 
 **P3 — Sets 12–14.**
 Two sets per iteration once the mechanic vocabulary stabilises. Introduce the remaining six art

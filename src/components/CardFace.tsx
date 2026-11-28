@@ -240,6 +240,16 @@ function CardFaceImpl({
               CONT {card.contract}
             </span>
           ) : null}
+          {card.syndrome ? (
+            <span className="kw" style={{ color: '#fca5a5' }}>
+              SYN {card.syndrome}
+            </span>
+          ) : null}
+          {card.stabilize ? (
+            <span className="kw" style={{ color: meta.color }}>
+              STAB {card.stabilize}
+            </span>
+          ) : null}
           {card.encode ? (
             <span className="kw" style={{ color: '#67e8f9' }}>
               ENC

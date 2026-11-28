@@ -1,5 +1,6 @@
 import {
-  BREAK_LIMIT, SCALE_TOP, VACUA_LIMIT, canAfford, canDecode, canEncode, orderReady, proofTotal, statsOf,
+  BREAK_LIMIT, SCALE_TOP, SYNDROME_CASCADE, SYNDROME_FLOOR, VACUA_LIMIT, canAfford, canDecode, canEncode,
+  orderReady, proofTotal, statsOf,
   faceReady, totalCost, validAttackers,
 } from './engine'
 import type { Action, CardInstance, GameState } from '../types'
@@ -98,6 +99,20 @@ function scoreCard(state: GameState, card: CardInstance, meId: 0 | 1): number {
     const last = row[row.length - 1]
     if (last) score += 4 + def.contract * 3 + Math.min(3, row.length) * 2
     else score -= 14
+  }
+
+  // Error Correction: measured errors are tempo now and a correction later, but the
+  // cascade is a hard line — the AI must not walk into it voluntarily.
+  if (def.syndrome) {
+    const after = state.players[meId].syndromes + def.syndrome
+    if (after >= SYNDROME_CASCADE) score -= 26 * def.syndrome
+    else if (after >= SYNDROME_FLOOR) score += 7 + def.syndrome * 2
+    else score += 3
+  }
+  if (def.stabilize) {
+    const banked = Math.min(def.stabilize, state.players[meId].syndromes)
+    score += banked * 6 + (banked > 0 ? 5 : -5)
+    if (state.players[meId].syndromes >= SYNDROME_CASCADE - 1) score += 12
   }
 
   // Modal HoTT: a body is worth what it can prove — same-cost friends.

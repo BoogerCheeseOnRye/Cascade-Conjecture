@@ -124,6 +124,10 @@ export interface Row {
   vacuaGain?: number
   /** Tensor Networks: absorb the previous non-Field permanent, gaining its body plus this. */
   contract?: number
+  /** Error Correction: this arrival measures this many errors onto you. */
+  syndrome?: number
+  /** Error Correction: this arrival clears up to this much Syndrome, and cantrips if it did. */
+  stabilize?: number
 }
 
 export function buildCard(r: Row): CardDef {
@@ -171,6 +175,8 @@ export function buildCard(r: Row): CardDef {
     decay: r.decay,
     vacuaGain: r.vacuaGain,
     contract: r.contract,
+    syndrome: r.syndrome,
+    stabilize: r.stabilize,
   }
 }
 
@@ -275,6 +281,16 @@ export function validate(rows: Row[], seenIds = new Set<string>()): Problem[] {
     if (r.contract !== undefined) {
       if (r.type !== 'Anomaly') bad('only an Anomaly can contract: the absorbed body has to land on something')
       if (!Number.isInteger(r.contract) || r.contract < 1 || r.contract > 3) bad(`implausible contract ${r.contract}`)
+    }
+    if (r.syndrome !== undefined) {
+      if (r.type === 'Field') bad('a Field cannot measure errors')
+      if (!Number.isInteger(r.syndrome) || r.syndrome < 1 || r.syndrome > 3) bad(`implausible syndrome ${r.syndrome}`)
+    }
+    if (r.stabilize !== undefined) {
+      if (r.type === 'Field') bad('a Field cannot stabilize a code')
+      // The cascade clears the counter at 5, so clearing more than 3 at once is a lie.
+      if (!Number.isInteger(r.stabilize) || r.stabilize < 1 || r.stabilize > 3) bad(`implausible stabilize ${r.stabilize}`)
+      if (r.syndrome !== undefined) bad('a card cannot both measure and stabilize')
     }
     if (r.faceCost !== undefined) {
       if (r.type === 'Field') bad('a Field cannot be paid for with faces')

@@ -294,6 +294,53 @@ function automaton(ctx: GenCtx, rule: number, width: number, generations: number
   return s + txt(100, 118, `rule ${bits}`, ctx.lite, 8)
 }
 
+/**
+ * A stabilizer code: qubits on a square lattice, error crosses on the sites that flipped,
+ * and the check plaquette that measures them. `cells` is the lattice width, `errors` the
+ * number of flipped qubits, `phase` slides the pattern across the code.
+ */
+function syndrome(ctx: GenCtx, cells: number, errors: number, phase: number) {
+  let s = grid(ctx, 26, 0.02)
+  const k = Math.max(3, Math.min(6, Math.round(cells)))
+  const want = Math.max(1, Math.min(k * k - 2, Math.round(errors)))
+  const ph = Math.max(0, Math.min(1, phase))
+  const x0 = 30
+  const y0 = 18
+  const stepX = 140 / (k - 1)
+  const stepY = 80 / (k - 1)
+  const px = (i: number) => x0 + i * stepX
+  const py = (j: number) => y0 + j * stepY
+  for (let j = 0; j < k; j++) {
+    for (let i = 0; i < k; i++) {
+      if (i + 1 < k) s += seg(px(i), py(j), px(i + 1), py(j), ctx.lite, 0.7, 0.2)
+      if (j + 1 < k) s += seg(px(i), py(j), px(i), py(j + 1), ctx.lite, 0.7, 0.2)
+    }
+  }
+  const errs: [number, number][] = []
+  for (let m = 0; m < want * 4 && errs.length < want; m++) {
+    // Mixed steps so the flips spread over the whole lattice instead of walking one row.
+    const i = (m * 7 + 1 + Math.round(ph * 6)) % k
+    const j = (m * 5 + Math.floor((m * 3) / k) + Math.round(ph * 3)) % k
+    if (!errs.some(([a, b]) => a === i && b === j)) errs.push([i, j])
+  }
+  for (const [i, j] of errs) {
+    const cx = px(i)
+    const cy = py(j)
+    s += seg(cx - 3.6, cy - 3.6, cx + 3.6, cy + 3.6, ctx.c, 1.3, 0.85)
+    s += seg(cx - 3.6, cy + 3.6, cx + 3.6, cy - 3.6, ctx.c, 1.3, 0.85)
+  }
+  // The check operator: the plaquette whose parity the decoder reads off.
+  const qi = Math.min(k - 2, Math.max(0, errs[0][0]))
+  const qj = Math.min(k - 2, Math.max(0, errs[0][1]))
+  const w = stepX * 0.7
+  const h = stepY * 0.7
+  s += `<rect x="${n(px(qi) - w / 2)}" y="${n(py(qj) - h / 2)}" width="${n(w)}" height="${n(h)}" rx="3" fill="none" stroke="${ctx.c}" stroke-width="1.1" opacity="0.5" stroke-dasharray="4 3"/>`
+  for (let j = 0; j < k; j++) {
+    for (let i = 0; i < k; i++) s += dot(px(i), py(j), 1.5, ctx.c, 0.5)
+  }
+  return s + txt(100, 118, `${k * k} qubits · ${errs.length} flipped`, ctx.lite, 8)
+}
+
 /** A fluctuating foam: lattice sites displaced by a fixed pseudo-random jitter. */
 function flicker(ctx: GenCtx, cells: number, jitter: number, seed: number) {
   let s = grid(ctx, 30, 0.02)
@@ -510,6 +557,8 @@ export function drawGenerative(viz: string, ctx: GenCtx): string {
       return repair(ctx, p[0] ?? 4, p[1] ?? 8, p[2] ?? 0.5)
     case 'basin':
       return basin(ctx, p[0] ?? 4, p[1] ?? 0.6, p[2] ?? 0.4)
+    case 'syndrome':
+      return syndrome(ctx, p[0], p[1], p[2])
     case 'tensor':
       return tensor(ctx, p[0] ?? 5, p[1] ?? 4, p[2] ?? 2)
     default:
