@@ -151,6 +151,8 @@ export interface CardDef {
   breach?: number
   /** Quantum Darwinism: arrives with this many Record counters; each one absorbs a lethal hit. */
   redundant?: number
+  /** Black Hole Information: Information counters, paid out as Coherence on death. */
+  info?: number
 }
 
 export interface CardInstance {

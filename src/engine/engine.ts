@@ -406,6 +406,17 @@ function checkDeaths(state: GameState, events: FxEvent[], depth = 0) {
         events.push(FX('death', boardOf(dead.owner), { cardName: dead.def.name, big: true }))
         pushLog(state, `${dead.def.name} collapses.`, 'kill')
         if (dead.def.onDeath) applyEffects(state, dead.def.onDeath, dead.owner, dead, events)
+        // Black Hole Information: what the body was carrying comes back out as Coherence.
+        if (dead.def.info) {
+          const n = Math.min(dead.counters, dead.def.info)
+          if (n > 0) {
+            healPlayer(state, dead.owner, n, events)
+            // The radiation is a record, not just a refund: the information comes out of the
+            // hole as something you can read, which is a card.
+            drawCards(state, dead.owner, n, events)
+            pushLog(state, `${dead.def.name} returns ${n} Information — ${n} Coherence and ${n} cards.`, 'system')
+          }
+        }
         // The body decohered, but the record of it was spread through the environment.
         if (dead.def.redundant) drawCards(state, dead.owner, 1, events)
         died = true
@@ -1081,6 +1092,13 @@ function reduceInner(prev: GameState, action: Action): StepResult {
             me.id === 0 ? 'you' : 'them',
           )
         }
+      }
+
+      // Black Hole Information: the body arrives carrying Information, which only comes back
+      // out when the body collapses.
+      if (card.def.info) {
+        card.counters += card.def.info
+        events.push(FX('buff', boardOf(me.id), { cardName: card.def.name, text: `INFO ${card.def.info}` }))
       }
 
       // Quantum Darwinism: a state that has been copied into the environment arrives with

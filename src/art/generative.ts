@@ -543,6 +543,33 @@ function copies(ctx: GenCtx, count: number, fade: number, tilt: number) {
   return s + txt(100, 122, `${k} copies · 1 read`, ctx.lite, 9)
 }
 
+/** A horizon with Hawking pairs straddling it: one quantum in, one out, same information. */
+function information(ctx: GenCtx, horizon: number, pairs: number, lean: number) {
+  let s = grid(ctx, 26, 0.02)
+  const hx = 30 + Math.max(0, Math.min(1, horizon)) * 60
+  const k = Math.max(2, Math.min(7, Math.round(pairs)))
+  const tilt = (Math.max(0, Math.min(1, lean)) - 0.5) * 26
+  // The horizon: a vertical line, drawn heavy, because everything here is decided at it.
+  s += seg(hx, 8, hx, 112, ctx.c, 2.2, 0.85)
+  s += seg(hx - 6, 8, hx + 6, 8, ctx.c, 1.2, 0.5)
+  s += seg(hx - 6, 112, hx + 6, 112, ctx.c, 1.2, 0.5)
+  for (let i = 0; i < k; i++) {
+    const y = 20 + (i * 88) / Math.max(1, k - 1)
+    const r = 7 + (k - i) * 0.5
+    const inbox = hx - 16 - (i % 3) * 4
+    const out = hx + 16 + (i % 2) * 8
+    // outgoing quantum, brighter: it is the one that carries the information away
+    s += ring(out, y + tilt * (i % 2 ? 1 : -1), r * 0.7, ctx.c, 1.8, 0.9)
+    s += dot(out, y + tilt * (i % 2 ? 1 : -1), 2.2, ctx.c, 0.85)
+    // infalling partner, dimmer and crossed out: nobody outside ever sees it again
+    s += ring(inbox, y, r, ctx.lite, 1.3, 0.45)
+    s += seg(inbox - r * 0.7, y - r * 0.7, inbox + r * 0.7, y + r * 0.7, ctx.lite, 0.9, 0.4)
+    // the entanglement between them, drawn across the horizon itself
+    s += seg(inbox + r, y, out - r * 0.7, y + tilt * (i % 2 ? 1 : -1), ctx.c, 0.8, 0.35)
+  }
+  return s + txt(100, 120, `${k} pairs · 1 horizon`, ctx.lite, 8.5)
+}
+
 /** A fluctuating foam: lattice sites displaced by a fixed pseudo-random jitter. */
 function flicker(ctx: GenCtx, cells: number, jitter: number, seed: number) {
   let s = grid(ctx, 30, 0.02)
@@ -759,6 +786,8 @@ export function drawGenerative(viz: string, ctx: GenCtx): string {
       return repair(ctx, p[0] ?? 4, p[1] ?? 8, p[2] ?? 0.5)
     case 'basin':
       return basin(ctx, p[0] ?? 4, p[1] ?? 0.6, p[2] ?? 0.4)
+    case 'info':
+      return information(ctx, p[0] ?? 0.3, p[1] ?? 3, p[2] ?? 0.3)
     case 'copy':
       return copies(ctx, p[0] ?? 4, p[1] ?? 0.5, p[2] ?? 0.5)
     case 'cone':

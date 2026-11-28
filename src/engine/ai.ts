@@ -128,6 +128,8 @@ function scoreCard(state: GameState, card: CardInstance, meId: 0 | 1): number {
 
   // Quantum Darwinism: a Record is a hit the opponent has to spend twice.
   if (def.redundant) score += 4 * def.redundant
+  // Information pays out on death, so it is worth less than a record: the body has to go.
+  if (def.info) score += 2.5 * def.info
 
   // Causal Dynamics: cone damage is worth more when it clears the front and less when the
   // opponent has nothing in reach (then it is a face hit).

@@ -280,6 +280,11 @@ function CardFaceImpl({
               BREACH {card.breach}
             </span>
           ) : null}
+          {card.info ? (
+            <span className="kw" style={{ color: meta.color }}>
+              INFO {card.info}
+            </span>
+          ) : null}
           {card.redundant ? (
             <span className="kw" style={{ color: meta.color }}>
               REDUN {card.redundant}
@@ -301,6 +306,12 @@ function CardFaceImpl({
             </span>
           ) : null}
         </span>
+
+        {instance && card.info ? (
+          <span className="flux-pip" title="Information counters left">
+            ⓘ{instance.counters}
+          </span>
+        ) : null}
 
         {instance && card.redundant ? (
           <span className="flux-pip" title="Redundant copies left">

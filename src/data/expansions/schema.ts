@@ -142,6 +142,8 @@ export interface Row {
   breach?: number
   /** Quantum Darwinism: Record counters that each absorb one lethal hit. */
   redundant?: number
+  /** Black Hole Information: Information counters, paid out as Coherence when it collapses. */
+  info?: number
 }
 
 export function buildCard(r: Row): CardDef {
@@ -198,6 +200,7 @@ export function buildCard(r: Row): CardDef {
     cone: r.cone,
     breach: r.breach,
     redundant: r.redundant,
+    info: r.info,
   }
 }
 
@@ -320,6 +323,12 @@ export function validate(rows: Row[], seenIds = new Set<string>()): Problem[] {
     if (r.flow !== undefined) {
       if (r.type !== 'Anomaly') bad('only an Anomaly has a body to flow')
       if (!Number.isInteger(r.flow) || r.flow < 1 || r.flow > 2) bad(`implausible flow ${r.flow}`)
+    }
+    if (r.info !== undefined) {
+      if (r.type !== 'Anomaly') bad('only an Anomaly carries information')
+      // Four Information is a body worth four Coherence when it dies: a whole card's worth.
+      if (!Number.isInteger(r.info) || r.info < 1 || r.info > 4 || r.info > (r.pt?.[1] ?? 0))
+        bad(`implausible info ${r.info}`)
     }
     if (r.redundant !== undefined) {
       if (r.type !== 'Anomaly') bad('only an Anomaly can be copied into the environment')

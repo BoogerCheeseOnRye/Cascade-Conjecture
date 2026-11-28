@@ -1143,6 +1143,92 @@ is spent rather than healing it, and draws the card at decoherence rather than a
 that costs nothing but bookkeeping is worse than no rule at all — the same treatment Set 19's
 upkeep untap got.
 
+### Black Hole Information (Set 23: Information, measured)
+
+A black hole is supposed to destroy what falls in, and quantum mechanics is supposed not to allow
+that. This set makes the argument into a resource:
+
+- `info: n` — the card arrives with n **Information** counters. When it collapses, every
+  Information still on it comes back out as 1 Coherence **and 1 card**.
+
+So a body is a bank, and the only way to open it is to let the body die. The set's best turns are
+its worst trades.
+
+**The planned mechanic measured as a non-mechanic.** The plan said "information counters, recovered
+on death" and the first build did exactly that — heal n on death, nothing else:
+
+| Experiment | Result |
+| --- | --- |
+| heal n Coherence when an Information body dies | 27.1% (480) |
+| the same, plus one card per trade | 46.9% (480) → 35.6% (1920) |
+| the same, but **n** cards per trade | 45.4% (480) — no change |
+| every cost −1 | 75.8% (480) |
+| +1 mana back on every Anomaly only, utility stays cheap | 48.1% (480) → 38.2% (1920) |
+| Fields 13 → 14 | 52.1% (480) |
+| the four cheapest commons' Information 1 → 2 | 55.2% (480) → **51.7%** (1920) |
+| thin shell 3/1 → 2/2 (see below) | **51.5%** (1920) |
+
+**A death trigger is the weakest kind of value.** Twenty-seven percent is not a tuning problem, it
+is a design problem: you only collect the payout when you are already losing the board, so the
+mechanic pays out exactly when it cannot help. Turning the payout into a card fixed the direction
+(27% → 35.6%) and gave the deck something to do with its losses. Turning *one* card into *n* cards
+changed nothing (46.9% → 45.4% at 480; inside noise), because **cards were never the constraint —
+mana was**. The deck could not spend the cards it was drawing.
+
+**Mana was, again, worth more than everything else combined.** Halving the curve took the same deck
+from 45% to 75.8% — a thirty-point swing from one number, the fourth set in a row where the mana
+lever is the only lever that moves the number by double digits. The final shape keeps the Anomalies
+at full price and lets the Equations, Theorems and LabTechs stay cheap, which is what a deck that
+wants to trade bodies actually needs: the bodies are the expensive part, and the support is nearly
+free.
+
+**One rule discovered itself during the write-up.** The schema now enforces `info ≤ toughness`: a
+body cannot carry more Information than it has body to hold. The thin shell was 3/1 holding 2
+Information, which is a card that pays out more than it is worth, so it became 2/2. The harness
+caught the violation, not the design.
+
+Final measurement, 1920 AI-vs-AI games (24 opponents, both seats, 40 seeds per opponent):
+
+| Opponent | Information wins | rate |
+| --- | --- | --- |
+| Quantum Foam | 42/80 | 53% |
+| Arithmetic Order | 39/80 | 49% |
+| Holographic Boundary | 35/80 | 44% |
+| Planck Entropy | 60/80 | 75% |
+| Supersymmetry Break | 47/80 | 59% |
+| String Landscape | 55/80 | 69% |
+| Brane Worlds | 47/80 | 59% |
+| Loop Quantum Gravity | 62/80 | 78% |
+| Causal Sets | 48/80 | 60% |
+| Asymptotic Safety | 42/80 | 53% |
+| Twistor Theory | 44/80 | 55% |
+| Modal HoTT | 59/80 | 74% |
+| Spin Foam | 34/80 | 43% |
+| Foam Fluctuations | 43/80 | 54% |
+| Emergent Life | 24/80 | 30% |
+| Supersymmetry Restoration | 47/80 | 59% |
+| Landscape Decay | 27/80 | 34% |
+| Tensor Networks | 43/80 | 54% |
+| Error Correction | 28/80 | 35% |
+| Renormalization | 41/80 | 51% |
+| Cartan Geometry | 35/80 | 44% |
+| Modal Type Theory | 33/80 | 41% |
+| Causal Dynamics | 34/80 | 43% |
+| Quantum Darwinism | 19/80 | 24% |
+| **overall** | **988/1920** | **51.5%** |
+
+The spread is the widest in the project, 24% to 78%, and it is the cleanest reading of what the
+mechanic is: **it beats decks that cannot close** (Loop Quantum Gravity 78%, Planck Entropy 75%,
+Modal HoTT 74%, String Landscape 69%) and loses hard to decks that punish a slow board (Quantum
+Darwinism 24%, Emergent Life 30%, Landscape Decay 34%, Error Correction 35%). A Record absorbs the
+hit and keeps the body; Information only pays after the body is gone, so the one deck that does
+almost the same thing better is the one that beats it worst — 24% against Quantum Darwinism is the
+set's real review.
+
+The engine pays the Information out at the death check, after the card has left the battlefield, and
+the payout is capped by the counters still on the body — which only matters once something can
+remove a counter, and nothing can yet.
+
 ### Draft balance (measured)
 
 Draft arms are not decks, so they get their own harness (`.scratch/draftbal.ts`): each field drafts

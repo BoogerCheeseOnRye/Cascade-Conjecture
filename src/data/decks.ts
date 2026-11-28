@@ -587,6 +587,38 @@ export const DECKS: Deck[] = [
       qd_lt_pointer_meter: 1,
     },
   },
+  {
+    id: 'black_hole_information',
+    name: 'Black Hole Information',
+    blurb: 'Every body carries Information that only comes back out when it collapses. Trade bodies for Coherence, and let the radiation remember.',
+    field: 'Planck',
+    cards: {
+      field_planck: 14,
+      bhi_hawking_radiation: 3,
+      bhi_horizon_area: 3,
+      bhi_thin_shell: 1,
+      bhi_soft_hair: 1,
+      bhi_inner_horizon: 1,
+      bhi_ergosphere: 1,
+      bhi_hawking_pair: 1,
+      bhi_baby_universe: 1,
+      bhi_firewall: 1,
+      bhi_scrambling: 1,
+      bhi_replica_wormhole: 1,
+      bhi_cauchy_horizon: 1,
+      bhi_screen: 1,
+      bhi_remnant: 1,
+      bhi_page_curve: 1,
+      bhi_island: 1,
+      bhi_area_law: 1,
+      bhi_tunnelling: 1,
+      bhi_evaporation: 1,
+      bhi_readout: 1,
+      bhi_unitarity: 1,
+      bhi_monogamy: 1,
+    },
+  },
+
 ]
 
 export const DECK_BY_ID: Record<string, Deck> = Object.fromEntries(DECKS.map((d) => [d.id, d]))
