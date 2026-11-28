@@ -18,7 +18,7 @@ export const SET23: Row[] = [
   {
     id: 'bhi_hawking_radiation', name: 'Hawking Radiation', field: 'Planck', type: 'Anomaly',
     cost: { Planck: 3 }, pt: [2, 2], info: 2, cascade: S, rarity: 'Common',
-    text: 'Information 1 — when this collapses, gain 1 Coherence and draw a card.',
+    text: 'Information 2 — when this collapses, gain 2 Coherence and draw two cards.',
     flavor: 'The hole radiates, and nothing it swallowed is allowed to be lost.',
     art: ['info', 0.2, 3, 0.25],
     formula: 'T = ħc³/(8πGMk_B)',
@@ -198,7 +198,7 @@ export const SET23: Row[] = [
   {
     id: 'bhi_soft_hair', name: 'Soft Hair', field: 'Planck', type: 'Anomaly',
     cost: { Planck: 3 }, pt: [2, 2], info: 2, cascade: S, rarity: 'Common',
-    text: 'Information 1 — when this collapses, gain 1 Coherence and draw a card.',
+    text: 'Information 2 — when this collapses, gain 2 Coherence and draw two cards.',
     flavor: 'Zero-energy modes at the horizon remember what the classical theorem forgot.',
     art: ['info', 0.5, 3, 0.9],
     formula: 'Q_soft = ∫ d²z ε(z) F_{zz}',
@@ -243,7 +243,7 @@ export const SET23: Row[] = [
   {
     id: 'bhi_horizon_area', name: 'Horizon Area', field: 'Planck', type: 'Anomaly',
     cost: { Planck: 2 }, pt: [1, 2], info: 2, cascade: S, rarity: 'Common',
-    text: 'Information 1 — when this collapses, gain 1 Coherence and draw a card.',
+    text: 'Information 2 — when this collapses, gain 2 Coherence and draw two cards.',
     flavor: 'Step one of any calculation: find the area.',
     art: ['info', 0.2, 2, 0.15],
     formula: 'A = 16πG²M²',
@@ -252,7 +252,7 @@ export const SET23: Row[] = [
   {
     id: 'bhi_thin_shell', name: 'Thin Shell', field: 'Planck', type: 'Anomaly',
     cost: { Planck: 3 }, pt: [2, 2], info: 2, cascade: S, rarity: 'Common',
-    text: 'Information 1 — when this collapses, gain 1 Coherence and draw a card.',
+    text: 'Information 2 — when this collapses, gain 2 Coherence and draw two cards.',
     flavor: 'Collapse is a surface, and the surface is where the physics happens.',
     art: ['info', 0.65, 3, 0.35],
     formula: 'ds² = −f(r)dv² + 2dvdr + r²dΩ²',
