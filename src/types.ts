@@ -6,7 +6,7 @@ export type Rarity = 'Common' | 'Uncommon' | 'Rare' | 'Mythic'
 
 export type Keyword = 'Haste' | 'Defender' | 'Phase' | 'Vigilance' | 'Sharp'
 
-export type Pick = 'strongest' | 'weakest' | 'random' | 'source' | 'all'
+export type Pick = 'strongest' | 'weakest' | 'random' | 'source' | 'all' | 'front' | 'back'
 
 export interface Cost {
   Quantum?: number
@@ -145,6 +145,10 @@ export interface CardDef {
   holonomy?: number
   /** Modal Type Theory: a proposition is inhabited — spend n Term tokens to arrive proved. */
   prove?: number
+  /** Causal Dynamics: this arrival strikes the nearest enemy Anomaly, inside the light cone. */
+  cone?: number
+  /** Causal Dynamics: this arrival strikes the furthest enemy Anomaly — a cone breach. */
+  breach?: number
 }
 
 export interface CardInstance {

@@ -466,6 +466,38 @@ function proof(ctx: GenCtx, depth: number, width: number, lean: number) {
   return s + txt(102, 118, `⊢ ${rules} rules`, ctx.lite, 8)
 }
 
+/**
+ * A light cone from one event: the two null rays, the future cone they bound, and events
+ * scattered inside it (reachable) and outside it (not). `slant` tilts the frame, `count` is
+ * how many events are plotted, `spread` is how far they scatter.
+ */
+function cone(ctx: GenCtx, slant: number, count: number, spread: number) {
+  let s = grid(ctx, 26, 0.02)
+  const tilt = (Math.max(0, Math.min(1, slant)) - 0.5) * 0.7
+  const k = Math.max(2, Math.min(9, Math.round(count)))
+  const wide = 0.35 + 0.6 * Math.max(0, Math.min(1, spread))
+  const apex: [number, number] = [100, 74]
+  const up = -46
+  const dx = (y: number) => Math.tan(Math.PI / 4 + tilt) * (apex[1] - y)
+  // the null rays: past and future cones
+  for (const dir of [-1, 1]) {
+    s += seg(apex[0], apex[1], apex[0] + dir * dx(apex[1] + up * 0.9), apex[1] + up * 0.9, ctx.c, 2, 0.9)
+    s += seg(apex[0], apex[1], apex[0] + dir * dx(apex[1] - up * 0.55), apex[1] - up * 0.55, ctx.c, 1.2, 0.35)
+  }
+  s += ring(apex[0], apex[1], 3.4, ctx.c, 2, 1)
+  // events: inside the future cone are solid, outside are hollow
+  for (let i = 0; i < k; i++) {
+    const t = (i + 1) / (k + 1)
+    const y = apex[1] + up * (0.15 + 0.7 * t)
+    const reach = Math.abs(dx(y)) * wide
+    const x = apex[0] + (i % 2 === 0 ? 1 : -1) * reach * (0.35 + 0.6 * ((i * 7) % 5) / 5)
+    const inside = Math.abs(x - apex[0]) <= Math.abs(dx(y))
+    if (inside) s += dot(x, y, 3, ctx.c, 0.95)
+    else s += ring(x, y, 3, ctx.c, 1.4, 0.55)
+  }
+  return s + txt(100, 118, `${k} events · ${Math.round(Math.tan(Math.PI / 4 + tilt) * 45)}° cone`, ctx.lite, 8)
+}
+
 /** A fluctuating foam: lattice sites displaced by a fixed pseudo-random jitter. */
 function flicker(ctx: GenCtx, cells: number, jitter: number, seed: number) {
   let s = grid(ctx, 30, 0.02)
@@ -682,6 +714,8 @@ export function drawGenerative(viz: string, ctx: GenCtx): string {
       return repair(ctx, p[0] ?? 4, p[1] ?? 8, p[2] ?? 0.5)
     case 'basin':
       return basin(ctx, p[0] ?? 4, p[1] ?? 0.6, p[2] ?? 0.4)
+    case 'cone':
+      return cone(ctx, p[0] ?? 0.5, p[1] ?? 4, p[2] ?? 0.5)
     case 'type':
       return proof(ctx, p[0] ?? 3, p[1] ?? 0.5, p[2] ?? 0.5)
     case 'frame':

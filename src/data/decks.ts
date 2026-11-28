@@ -536,6 +536,31 @@ export const DECKS: Deck[] = [
       mt_thm_soundness: 1,
     },
   },
+  {
+    id: 'causal_dynamics',
+    name: 'Causal Dynamics',
+    blurb: 'Reach is a position, not a stat: cones strike the nearest enemy card, breaches reach the one behind it, and nothing crosses the cone by accident.',
+    field: 'Relativity',
+    cards: {
+      field_relativity: 14,
+      cd_null_ray: 3,
+      cd_worldline: 3,
+      cd_timelike: 2,
+      cd_proper_time: 2,
+      cd_future_cone: 2,
+      cd_light_cone: 2,
+      cd_causal_diamond: 2,
+      cd_spacelike: 2,
+      cd_retarded: 1,
+      cd_cauchy: 1,
+      cd_signal_front: 1,
+      cd_superluminal: 1,
+      cd_eq_metric: 1,
+      cd_eq_dilation: 1,
+      cd_thm_causality: 1,
+      cd_lt_detector: 1,
+    },
+  },
 ]
 
 export const DECK_BY_ID: Record<string, Deck> = Object.fromEntries(DECKS.map((d) => [d.id, d]))

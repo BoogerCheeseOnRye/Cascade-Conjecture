@@ -268,6 +268,10 @@ function pushLog(state: GameState, text: string, tone?: LogEntry['tone']) {
 function pickTargets(list: CardInstance[], pick: Pick): CardInstance[] {
   const alive = list.filter((c) => c.def.type === 'Anomaly')
   if (alive.length === 0) return []
+  // Causal Dynamics: the cone is a place in the row, not a stat line — the nearest card in
+  // play order is the one an event can reach, and the furthest is a breach.
+  if (pick === 'front') return [alive[0]]
+  if (pick === 'back') return [alive[alive.length - 1]]
   const scored = [...alive].sort((a, b) => {
     const as = (a.def.power ?? 0) + (a.def.toughness ?? 0)
     const bs = (b.def.power ?? 0) + (b.def.toughness ?? 0)
@@ -1063,6 +1067,26 @@ function reduceInner(prev: GameState, action: Action): StepResult {
           pushLog(
             state,
             `${card.def.name} arrives ${others === 0 ? 'alone — a coarse cell' : 'at one neighbour'} — +${gain}/+${gain}.`,
+            me.id === 0 ? 'you' : 'them',
+          )
+        }
+      }
+
+      // Causal Dynamics: an event can only affect what is inside its future light cone. In
+      // this game that is the nearest enemy card in play order; a breach reaches behind it.
+      if (card.def.cone || card.def.breach) {
+        const amount = card.def.cone ?? card.def.breach ?? 0
+        const foe = state.players[1 - me.id]
+        const targets = pickTargets(foe.battlefield, card.def.breach ? 'back' : 'front')
+        if (targets.length === 0) {
+          damagePlayer(state, (1 - me.id) as 0 | 1, amount, events)
+        } else {
+          for (const t of targets) damageAnomaly(state, t, amount, events)
+          pushLog(
+            state,
+            card.def.breach
+              ? `${card.def.name} breaches the cone for ${amount} on ${targets[0].def.name}.`
+              : `${card.def.name} hits ${targets[0].def.name} for ${amount} at the edge of its cone.`,
             me.id === 0 ? 'you' : 'them',
           )
         }

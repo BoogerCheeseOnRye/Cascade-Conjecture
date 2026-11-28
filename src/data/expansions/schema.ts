@@ -136,6 +136,10 @@ export interface Row {
   holonomy?: number
   /** Modal Type Theory: spend this many Term tokens on arrival to arrive proved. */
   prove?: number
+  /** Causal Dynamics: damage to the nearest enemy Anomaly on arrival. */
+  cone?: number
+  /** Causal Dynamics: damage to the furthest enemy Anomaly on arrival. */
+  breach?: number
 }
 
 export function buildCard(r: Row): CardDef {
@@ -189,6 +193,8 @@ export function buildCard(r: Row): CardDef {
     flow: r.flow,
     holonomy: r.holonomy,
     prove: r.prove,
+    cone: r.cone,
+    breach: r.breach,
   }
 }
 
@@ -311,6 +317,12 @@ export function validate(rows: Row[], seenIds = new Set<string>()): Problem[] {
     if (r.flow !== undefined) {
       if (r.type !== 'Anomaly') bad('only an Anomaly has a body to flow')
       if (!Number.isInteger(r.flow) || r.flow < 1 || r.flow > 2) bad(`implausible flow ${r.flow}`)
+    }
+    if (r.cone !== undefined || r.breach !== undefined) {
+      if (r.type === 'Field') bad('a Field does not reach anything')
+      if (r.cone !== undefined && r.breach !== undefined) bad('one card cannot strike both ends of the cone')
+      const n = r.cone ?? r.breach
+      if (!Number.isInteger(n) || (n as number) < 1 || (n as number) > 5) bad(`implausible cone damage ${n}`)
     }
     if (r.prove !== undefined) {
       if (r.type === 'Field') bad('a Field cannot be proved')

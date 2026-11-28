@@ -976,6 +976,83 @@ The schema caps `prove` at 3 (which is +6/+6) and forbids it on Fields. The engi
 removing them from the battlefield rather than destroying them: a discharged proof is not a death,
 so nothing that watches cards die fires on it.
 
+### Causal Dynamics (Set 21: Cone and Breach, measured)
+
+An event can only affect what lies inside its future light cone. This set makes *reach* a board
+position rather than a stat line:
+
+- `cone: n` — when this arrives, it strikes the **nearest** enemy Anomaly for n.
+- `breach: n` — it strikes the **furthest** enemy Anomaly instead: something reached from outside
+  the cone, which is what a tachyon would look like.
+
+Two new pick modes — `front` and `back` in play order — are all the engine needed; every card that
+already said "the strongest" now has a positional alternative available to it.
+
+The first build measured **88.6%**, and the reason is structural rather than numeric: a body that
+also removes a body is a two-for-one on every single play, and there were fourteen of them. The
+set is the clearest case in the project of a keyword that has to be paid for in *stats*, because
+the removal is free.
+
+| Step | Change | Result |
+| --- | --- | --- |
+| 1 | 14 reach bodies at full statline | 88.6% (440) |
+| 2 | −1/−1 across the whole set | 74.3% (440) |
+| 3 | +1 mana across the whole set (on top of the trim) | 46.1% (440) |
+| 4 | statline restored, +1 mana kept | 63.4% (440) |
+| 5 | −1 toughness only, +1 mana kept | 58.4% (440) |
+| 6 | 13 Fields, one fewer cone, one slow Lab Tech in | 63.0% (440) — reverted |
+| 7 | cone 2 → 1 on the three cheap cone cards | 53.6% (440) → **48.2%** (1760) |
+
+Steps 3 to 5 are the same deck with three different prices, and they span 17 points. Step 2 shows
+that −1/−1 is worth 14 points on its own — large, but it made the cards unreadable: a 3-mana 1/1
+that pings for 1 is not a card anyone would put in a deck, even if the win rate likes it. The fix
+that shipped charges in mana (+1 on every reach body) and in the size of the reach itself (cone 2
+→ 1 on the three cheap ones), which keeps every card's text something a player would believe.
+
+Step 6 is the other lesson, and it repeats Set 20's: **a deck is a mana base as much as a spell
+list.** Cutting one Field to add one removal spell cost five points, even though the spell was
+strictly on theme.
+
+Final measurement, 1760 AI-vs-AI games (22 opponents, both seats, 40 seeds per opponent):
+
+| Opponent | Reach wins | rate |
+| --- | --- | --- |
+| Quantum Foam | 44/80 | 55% |
+| Arithmetic Order | 34/80 | 43% |
+| Holographic Boundary | 41/80 | 51% |
+| Planck Entropy | 47/80 | 59% |
+| Supersymmetry Break | 47/80 | 59% |
+| String Landscape | 46/80 | 57% |
+| Brane Worlds | 41/80 | 51% |
+| Loop Quantum Gravity | 39/80 | 49% |
+| Causal Sets | 34/80 | 43% |
+| Asymptotic Safety | 36/80 | 45% |
+| Twistor Theory | 40/80 | 50% |
+| Modal HoTT | 41/80 | 51% |
+| Spin Foam | 25/80 | 31% |
+| Foam Fluctuations | 45/80 | 56% |
+| Emergent Life | 26/80 | 33% |
+| Supersymmetry Restoration | 43/80 | 54% |
+| Landscape Decay | 34/80 | 43% |
+| Tensor Networks | 53/80 | 66% |
+| Error Correction | 26/80 | 33% |
+| Renormalization | 45/80 | 56% |
+| Cartan Geometry | 26/80 | 33% |
+| Modal Type Theory | 35/80 | 44% |
+| **overall** | **848/1760** | **48.2%** |
+
+The spread is a clean split: it beats decks whose plan is one big body (Tensor Networks 66%,
+Planck Entropy 59%, Supersymmetry Break 59%) because a cone can always find the front card, and it
+loses to decks that go wide or recur (Spin Foam 31%, Emergent Life 33%, Error Correction 33%,
+Cartan Geometry 33%) because position is worthless when everything is in reach.
+
+The schema allows one of `cone` or `breach` per card, never both, and caps the damage at 5.
+
+**A testing note worth keeping:** the reducer rebuilds state, so a harness that holds a
+`CardInstance` across a `reduce` call reads a stale object. Every positional assertion in this
+set's harness had to re-find its target by `uid` after the play, and the first run of all six
+damage tests failed for exactly that reason while the engine was already correct.
+
 ### Draft balance (measured)
 
 Draft arms are not decks, so they get their own harness (`.scratch/draftbal.ts`): each field drafts

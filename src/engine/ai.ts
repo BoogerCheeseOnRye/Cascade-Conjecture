@@ -126,6 +126,14 @@ function scoreCard(state: GameState, card: CardInstance, meId: 0 | 1): number {
     score += mine <= 1 ? 7 + def.flow * 4 : -8
   }
 
+  // Causal Dynamics: cone damage is worth more when it clears the front and less when the
+  // opponent has nothing in reach (then it is a face hit).
+  if (def.cone || def.breach) {
+    const foe = state.players[(1 - meId) as 0 | 1]
+    const hasBody = foe.battlefield.some((c) => c.def.type === 'Anomaly')
+    score += hasBody ? 3 * (def.cone ?? def.breach ?? 0) : 4
+  }
+
   // Modal Type Theory: a proof is only as good as the terms on the board, and it costs
   // those terms their blocking.
   if (def.prove) {

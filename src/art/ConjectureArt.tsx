@@ -1255,6 +1255,7 @@ export const SET_META: Record<string, { sigil: string; label: string; accent: st
   'Renormalization': { sigil: '⤳', label: 'ZOOM', accent: '#fdba74' },
   'Cartan Geometry': { sigil: '⌐', label: 'FRAME', accent: '#a5b4fc' },
   'Modal Type Theory': { sigil: '⊢', label: 'PROVE', accent: '#fca5a5' },
+  'Causal Dynamics': { sigil: '◺', label: 'CONE', accent: '#7dd3fc' },
 }
 
 const SET_FALLBACK = SET_META['Base Set']
@@ -1361,6 +1362,21 @@ function setTexture(cascade: string | undefined, ctx: Ctx): string {
         const a = pts[i]
         const b = pts[i + 4] ?? pts[(i + 1) % pts.length]
         s += seg(a[0], a[1], b[0], b[1], lite, 0.8, 0.14)
+      }
+      return s
+    }
+    case 'Causal Dynamics': {
+      let s = ''
+      const apex: [number, number] = [100, 70]
+      for (const dir of [-1, 1]) {
+        s += seg(apex[0], apex[1], apex[0] + dir * 40, 26, style.accent, 1, 0.35)
+        s += seg(apex[0], apex[1], apex[0] + dir * 16, 104, style.accent, 0.7, 0.18)
+      }
+      s += dot(apex[0], apex[1], 2.6, style.accent, 0.6)
+      for (let i = 0; i < 5; i++) {
+        const y = 96 - i * 12
+        const x = apex[0] + (i % 2 ? 1 : -1) * (8 + i * 4)
+        s += dot(x, y, 2, style.accent, 0.45)
       }
       return s
     }

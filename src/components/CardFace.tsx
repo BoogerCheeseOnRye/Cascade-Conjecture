@@ -270,6 +270,16 @@ function CardFaceImpl({
               PROVE {card.prove}
             </span>
           ) : null}
+          {card.cone ? (
+            <span className="kw" style={{ color: meta.color }}>
+              CONE {card.cone}
+            </span>
+          ) : null}
+          {card.breach ? (
+            <span className="kw" style={{ color: meta.color }}>
+              BREACH {card.breach}
+            </span>
+          ) : null}
           {card.encode ? (
             <span className="kw" style={{ color: '#67e8f9' }}>
               ENC
