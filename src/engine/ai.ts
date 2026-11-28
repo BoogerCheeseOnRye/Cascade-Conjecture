@@ -1,6 +1,6 @@
 import {
   BREAK_LIMIT, SCALE_TOP, canAfford, canDecode, canEncode, orderReady, proofTotal, statsOf,
-  validAttackers,
+  totalCost, validAttackers,
 } from './engine'
 import type { Action, CardInstance, GameState } from '../types'
 
@@ -43,6 +43,15 @@ function scoreCard(state: GameState, card: CardInstance, meId: 0 | 1): number {
       (c) => c.def.type !== 'Field' && c.def.field === def.line,
     )
     score += mate ? 9 : -5
+  }
+
+  // Modal HoTT: a body is worth what it can prove — same-cost friends.
+  if (def.equal) {
+    const cost = totalCost(def.cost)
+    const same = state.players[meId].battlefield.filter(
+      (c) => c.def.type === 'Anomaly' && totalCost(c.def.cost) === cost,
+    ).length
+    score += Math.min(def.equal, same) * 6
   }
 
   if (def.type === 'Anomaly') {

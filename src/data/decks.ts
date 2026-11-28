@@ -261,6 +261,28 @@ export const DECKS: Deck[] = [
       tw_ambitwistor: 1,
     },
   },
+  {
+    id: 'modal_hott',
+    name: 'Modal HoTT',
+    blurb: 'Identity types: a body proves itself against every Anomaly of the same cost, so stack the curve instead of spreading it.',
+    field: 'Arithmetic',
+    cards: {
+      field_arithmetic: 13,
+      field_geometry: 3,
+      hott_path: 3,
+      hott_loop: 3,
+      hott_refl: 3,
+      hott_point: 2,
+      hott_proposition: 2,
+      hott_symmetry: 2,
+      hott_transitivity: 2,
+      hott_application: 2,
+      hott_contractible: 2,
+      hott_eq_funext: 1,
+      hott_higher_path: 1,
+      hott_univalence: 1,
+    },
+  },
 ]
 
 export const DECK_BY_ID: Record<string, Deck> = Object.fromEntries(DECKS.map((d) => [d.id, d]))

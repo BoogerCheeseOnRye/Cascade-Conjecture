@@ -102,6 +102,8 @@ export interface Row {
   span?: number
   /** Twistor Theory: incident on this field — pairs with one of its cards. */
   line?: Field
+  /** Modal HoTT: +1/+1 per other Anomaly of the same total cost, capped. */
+  equal?: number
 }
 
 export function buildCard(r: Row): CardDef {
@@ -138,6 +140,7 @@ export function buildCard(r: Row): CardDef {
     scaled: r.scaled,
     span: r.span,
     line: r.line,
+    equal: r.equal,
   }
 }
 
@@ -197,6 +200,10 @@ export function validate(rows: Row[], seenIds = new Set<string>()): Problem[] {
     if (r.line !== undefined) {
       if (r.type === 'Field') bad('a Field cannot be incident on a colour')
       if (!FIELDS.includes(r.line)) bad(`unknown line colour ${r.line}`)
+    }
+    if (r.equal !== undefined) {
+      if (r.type !== 'Anomaly') bad('equality only applies to Anomalies')
+      if (!Number.isInteger(r.equal) || r.equal < 1 || r.equal > 3) bad(`implausible equal ${r.equal}`)
     }
     const key = genViz(String(r.art[0]), ...r.art.slice(1).map(Number))
     const prev = viz.get(key)

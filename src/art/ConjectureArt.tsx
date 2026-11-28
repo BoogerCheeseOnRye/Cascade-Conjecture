@@ -1244,6 +1244,7 @@ export const SET_META: Record<string, { sigil: string; label: string; accent: st
   'Causal Sets': { sigil: '≺', label: 'ORDER', accent: '#f472b6' },
   'Asymptotic Safety': { sigil: '↗', label: 'SCALE', accent: '#fb923c' },
   'Twistor Theory': { sigil: '✧', label: 'INCIDENCE', accent: '#22d3ee' },
+  'Modal HoTT': { sigil: '≡', label: 'PATH', accent: '#a3e635' },
 }
 
 const SET_FALLBACK = SET_META['Base Set']
@@ -1330,6 +1331,18 @@ function setTexture(cascade: string | undefined, ctx: Ctx): string {
       for (const [x, y] of pts) {
         const down = pts.find(([px, py]) => py > y && Math.abs(px - x) < 13)
         if (down) s += seg(x, y, down[0], down[1], lite, 0.5, 0.1)
+      }
+      return s
+    }
+    case 'Modal HoTT': {
+      let s = ''
+      for (let i = 0; i < 5; i++) {
+        const y = 18 + i * 20
+        s += seg(12, y, 188, y, i % 2 === 0 ? lite : style.accent, 0.6, i % 2 === 0 ? 0.1 : 0.16)
+        for (let j = 0; j < 4; j++) {
+          const x = 30 + j * 46
+          s += seg(x, y, x + 18, y + (i % 2 === 0 ? 12 : -12), lite, 0.5, 0.1)
+        }
       }
       return s
     }

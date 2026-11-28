@@ -99,6 +99,16 @@ export function statsOf(state: GameState, inst: CardInstance): { power: number; 
     power += mine.scale
     toughness += mine.scale
   }
+  // Modal HoTT: identity types — bodies of equal cost are the same term, and grow.
+  if (inst.def.equal) {
+    const cost = totalCost(inst.def.cost)
+    const same = mine.battlefield.filter(
+      (c) => c !== inst && c.def.type === 'Anomaly' && totalCost(c.def.cost) === cost,
+    ).length
+    // Equality proves power, not bulk: same-cost identities are interchangeable,
+    // so they sharpen each other rather than thicken each other.
+    power += Math.min(inst.def.equal, same)
+  }
   // Twistor Theory: a span widens with every colour the board carries.
   if (inst.def.span) {
     const colours = new Set(

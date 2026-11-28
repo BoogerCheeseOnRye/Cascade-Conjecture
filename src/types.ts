@@ -111,6 +111,8 @@ export interface CardDef {
   span?: number
   /** Twistor Theory: draws a line to a card of this field on arrival; both grow. */
   line?: Field
+  /** Modal HoTT: +1/+1 per other Anomaly you control with the same total cost, capped. */
+  equal?: number
 }
 
 export interface CardInstance {

@@ -240,6 +240,30 @@ function fibration(ctx: GenCtx, base: number, fibre: number, twist: number) {
   return s + txt(100, 112, `S¹ ↪ ${k} · ${f} fibres`, ctx.lite, 8)
 }
 
+/** A braid: strands that cross, with the crossings marked where they meet. */
+function braid(ctx: GenCtx, strands: number, crossings: number, phase: number) {
+  let s = grid(ctx, 30, 0.02)
+  const k = Math.max(2, Math.min(6, Math.round(strands)))
+  const c = Math.max(1, Math.round(crossings))
+  const ph = Math.max(0, Math.min(1, phase))
+  for (let i = 0; i < k; i++) {
+    let d = ''
+    for (let j = 0; j <= 48; j++) {
+      const t = j / 48
+      const centre = 60 + (i - (k - 1) / 2) * 13
+      const amp = (16 - i * 1.2) * Math.sin(t * Math.PI * 2 + ph * Math.PI) * (i % 2 === 0 ? 1 : -1)
+      d += `${j === 0 ? 'M' : 'L'} ${n(16 + t * 168)} ${n(centre + amp)} `
+    }
+    s += path(d, i % 2 === 0 ? ctx.c : ctx.lite, 1, i % 2 === 0 ? 0.5 : 0.24)
+  }
+  for (let j = 0; j < c; j++) {
+    const x = 28 + (j * 146) / Math.max(1, c)
+    const y = 60 + (j % 2 === 0 ? 4 : -4)
+    s += ring(x, y, 2.6, ctx.c, 0.8, 0.45)
+  }
+  return s + txt(100, 112, `${k} strands · ${c} crossings`, ctx.lite, 8)
+}
+
 /** Precessing geodesics. */
 function orbit(ctx: GenCtx, precession: number, ecc: number, trails: number) {
   let s = ''
@@ -279,6 +303,8 @@ export function drawGenerative(viz: string, ctx: GenCtx): string {
       return hierarchy(ctx, p[0] ?? 5, p[1] ?? 0.7, p[2] ?? 0.2)
     case 'fibration':
       return fibration(ctx, p[0] ?? 6, p[1] ?? 4, p[2] ?? 0.3)
+    case 'braid':
+      return braid(ctx, p[0] ?? 3, p[1] ?? 3, p[2] ?? 0.3)
     default:
       return grid(ctx, 20, 0.06) + txt(100, 62, '?', ctx.c, 18, 0.6)
   }

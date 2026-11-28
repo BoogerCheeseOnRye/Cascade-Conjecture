@@ -282,6 +282,47 @@ a keyword that cannot fire is worse than a keyword with a smaller number on it. 
 57.4%; trimming the two efficient line bodies (Null Ray 3/3 → 3/2, Self-Dual 4/3 → 3/3) landed
 **54.6%**.
 
+### Modal HoTT (Set 10: Identity, measured)
+
+In homotopy type theory `a = b` is itself a type, and two terms of the same type are
+interchangeable. Set 10 makes the board prove those identities:
+
+- `equal: n` — +1/**0** for every *other Anomaly you control with the same total cost*, capped at
+  `n`. Same-cost bodies are the same term, so they sharpen each other.
+
+Colour is already a constraint in this game; `equal` makes the **curve** one too. A 2-drop only
+counts other 2-drops, so the deck wants a clumped curve — the opposite of what most sets ask for,
+and the reason this set's puzzle is deck construction rather than sequencing.
+
+Balance, 880 AI-vs-AI games, both seats, 40 seeds per opponent:
+
+| Opponent | HoTT wins | rate |
+| --- | --- | --- |
+| Quantum Foam | 37/80 | 46% |
+| Arithmetic Order | 42/80 | 53% |
+| Holographic Boundary | 46/80 | 57% |
+| Planck Entropy | 49/80 | 61% |
+| Supersymmetry Break | 46/80 | 57% |
+| String Landscape | 43/80 | 54% |
+| Brane Worlds | 36/80 | 45% |
+| Loop Quantum Gravity | 39/80 | 49% |
+| Causal Sets | 44/80 | 55% |
+| Asymptotic Safety | 29/80 | 36% |
+| Twistor Theory | 34/80 | 43% |
+| **overall** | **445/880** | **50.6%** |
+
+The first build measured **64.9%**. The cause was arithmetic, not card selection: at +1/+1 per
+friend, an `equal: 2` two-drop became a 4/4 with one friend and a 5/5 with two, against a cost-2
+curve of 4.4 total stats. One engine line — equality proves power, `+1/+0`, not bulk — took the
+deck from 64.9% to **50.6% with no card costs changed at all**. A bonus that applies to both stats
+doubles; that is the cheapest lesson of the set, and it is why the mechanic now reads "sharpens"
+rather than "grows".
+
+`check:cards` caught two `graph` art collapses onto existing cards (the family rounds nodes, degree
+and a clustering flag, so 7/2/0.29 and 7/2/0.41 are the same picture), and the name check caught a
+second "Transitivity" already shipped in Set 7 — now "Path Composition", which is also the more
+accurate name for path concatenation.
+
 ### Draft balance (measured)
 
 Draft arms are not decks, so they get their own harness (`.scratch/draftbal.ts`): each field drafts
