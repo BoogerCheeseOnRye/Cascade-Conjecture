@@ -14,8 +14,12 @@ Each report is a **set-design document** for a *Conjecture Cascade* expansion. T
    over-use ("Alignment gives bonuses… parallel transport failure builds = connection singularity").
 3. **14 Anomalies**, then the rest of a 30-card list, each with cost, P/T, ability and a flavour line.
 
-The set numbers run into the 20s. At 30 cards per set that is **~700 cards and 20+ distinct counter
-systems** — almost none of which the prototypes implemented.
+The set numbers run into the 20s, and each report *claims* 30 cards — but the claim is a header, not
+content. Read end to end, `grok_report (12)` names **15 of its 30 cards**; the other seven Anomalies
+are one line ("Brane World Variants ×7") and four of its six Theorems are a section count with no
+text. It also has **no rarity field at all**, so the corpus does not designate a Mythic for any set.
+Measured detail and the full card-by-card comparison against our shipped Brane Worlds set:
+[`ARCHIVE_AUDIT.md`](./ARCHIVE_AUDIT.md).
 
 ## Index (sampled; the archive is not fully transcribed)
 

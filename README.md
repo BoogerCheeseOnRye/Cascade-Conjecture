@@ -66,3 +66,5 @@ measurements, and the probes used to find out *why* a deck is off, are recorded 
 - [`docs/DESIGN_BIBLE.md`](docs/DESIGN_BIBLE.md) — the rules, the set mechanics, the measured numbers.
 - [`docs/EXPANSION_PLAN.md`](docs/EXPANSION_PLAN.md) — the 24-set plan, architecture and phases.
 - [`docs/REPORTS.md`](docs/REPORTS.md) — index of the source design corpus.
+- [`docs/ARCHIVE_AUDIT.md`](docs/ARCHIVE_AUDIT.md) — what the corpus actually contains, measured.
+- [`docs/POLISH_PLAN.md`](docs/POLISH_PLAN.md) — collection, monetisation and online-play plan.
