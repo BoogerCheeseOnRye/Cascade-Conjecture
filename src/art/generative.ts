@@ -507,20 +507,40 @@ function copies(ctx: GenCtx, count: number, fade: number, tilt: number) {
   let s = grid(ctx, 26, 0.02)
   const k = Math.max(2, Math.min(9, Math.round(count)))
   const dim = Math.max(0, Math.min(1, fade))
-  const skew = (Math.max(0, Math.min(1, tilt)) - 0.5) * 44
-  const gap = 150 / Math.max(1, k - 1)
+  const skew = (Math.max(0, Math.min(1, tilt)) - 0.5) * 36
+  const cx = 100
+  const cy = 58
+  const rx = 62
+  const ry = 30 + dim * 10
   const survivor = Math.floor(k / 2)
-  for (let i = 0; i < k; i++) {
-    const x = 25 + i * gap
-    const y = 66 + (skew * (i - (k - 1) / 2)) / Math.max(1, k - 1)
-    const alive = i === survivor
-    const alpha = alive ? 1 : Math.max(0.08, 0.5 - dim * 0.4 * Math.abs(i - survivor))
-    const r = alive ? 9 : 7
-    s += ring(x, y, r, ctx.c, alive ? 2.4 : 1.4, alpha)
-    s += dot(x, y, alive ? 3 : 1.8, ctx.c, alpha)
-    if (!alive) s += seg(x - r, y - r, x + r, y + r, ctx.lite, 0.8, alpha * 0.5)
+  // The environment is a ring of copies of one state; the survivor is the one the observer reads.
+  const at = (i: number) => {
+    const a = (i / k) * Math.PI * 2 - Math.PI / 2 + (skew * Math.PI) / 180
+    return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry] as const
   }
-  return s + txt(100, 118, `${k} copies · 1 read`, ctx.lite, 8)
+  const [sx, sy] = at(survivor)
+  for (let i = 0; i < k; i++) {
+    const [x, y] = at(i)
+    if (i !== survivor) {
+      s += seg(sx, sy, x, y, ctx.lite, 0.9, 0.3)
+      s += seg(x - 5.2, y - 5.2, x + 5.2, y + 5.2, ctx.lite, 1.1, 0.6)
+    }
+  }
+  for (let i = 0; i < k; i++) {
+    const [x, y] = at(i)
+    const alive = i === survivor
+    const alpha = alive ? 1 : Math.max(0.55, 0.9 - dim * 0.2 * Math.abs(i - survivor))
+    s += ring(x, y, alive ? 11 : 7, ctx.c, alive ? 2.8 : 1.9, alpha)
+    s += dot(x, y, alive ? 3.6 : 2.1, ctx.c, alpha)
+  }
+  // The record behind the read: the same state written three times, one per subsystem.
+  const baseY = 104
+  for (let i = 0; i < 3; i++) {
+    const x = 62 + i * 38
+    s += seg(x - 10, baseY + 6, x + 10, baseY + 6, ctx.c, 1.8, 0.6)
+    s += dot(x, baseY + 6, 2.4, ctx.c, 0.7)
+  }
+  return s + txt(100, 122, `${k} copies · 1 read`, ctx.lite, 9)
 }
 
 /** A fluctuating foam: lattice sites displaced by a fixed pseudo-random jitter. */
