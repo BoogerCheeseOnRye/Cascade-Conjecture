@@ -1849,3 +1849,55 @@ default, previously hard-wired to `players[1]` via a state-swapping shim in the 
 shim produced byte-identical results — 184/400 before and after on the same deck — so it was correct
 all along, but the parameter removes a trap: the AI can now be asked to play seat 0 directly instead
 of through a swapped copy of the state.
+
+### What each set's number means now: shipped pool versus today's
+
+Every set was measured against the decks that existed when it shipped. Those numbers are still in
+their own sections above, and they are still true *of that pool*. In today's 25-opponent pool the
+same twenty-two decks average **46.9%**, down from the **50.7%** they averaged when shipped:
+
+| Set | Shipped | Today | Δ |
+| --- | --- | --- | --- |
+| Brane Worlds | 54.2% | 41.8% | −12.4 |
+| String Landscape | 53.8% | 44.0% | −9.8 |
+| Loop Quantum Gravity | 52.3% | 43.0% | −9.3 |
+| Twistor Theory | 54.6% | 46.9% | −7.7 |
+| Supersymmetry Break | 51.9% | 45.9% | −6.0 |
+| Foam Fluctuations | 48.5% | 43.1% | −5.4 |
+| Causal Sets | 49.2% | 43.0% | −6.2 |
+| Modal HoTT | 50.6% | 44.0% | −6.6 |
+| Asymptotic Safety | 51.4% | 45.9% | −5.5 |
+| Causal Dynamics | 48.2% | 44.7% | −3.5 |
+| Modal Type Theory | 49.3% | 46.6% | −2.7 |
+| Supersymmetry Restoration | 49.3% | 46.7% | −2.6 |
+| Tensor Networks | 49.4% | 46.0% | −3.4 |
+| Spin Foam | 53.2% | 50.2% | −3.0 |
+| Error Correction | 54.7% | 51.5% | −3.2 |
+| Landscape Decay | 49.4% | 48.6% | −0.8 |
+| Emergent Life | 50.8% | 51.0% | +0.2 |
+| Quantum Darwinism | 51.2% | 50.3% | −0.9 |
+| Black Hole Information | 51.5% | 50.4% | −1.1 |
+| Cartan Completion | 50.4% | 50.0% | −0.4 |
+| Cartan Geometry | 46.1% | 47.6% | +1.5 |
+| Renormalization | 46.3% | 50.1% | +3.8 |
+
+The pattern is not decay, it is **pool growth**. The sets that fall hardest are the early ones
+(Brane Worlds, String Landscape, LQG, Twistor), which were tuned against four base decks and now
+face twenty-one decks that were each designed to beat a larger field. The ones that hold or gain are
+the newest (Black Hole Information −1.1, Cartan Completion −0.4) and the two that were retuned this
+week after the audit (Renormalization +3.8, Cartan Geometry +1.5) — those two were measured low
+*and fixed*, and their "today" numbers are the fixed builds.
+
+Three consequences worth stating plainly:
+
+1. **A shipped number is a historical fact, not a rating.** "Brane Worlds, 54.2%" means *against the
+   five decks that existed in Set 5*, and quoting it next to a 2026 measurement without that context
+   would be dishonest.
+2. **The sets are converging, not diverging.** Today's spread across the twenty-two expansions is
+   41.8–51.5%, an 9.7-point band, versus 46.1–54.7% at ship time (8.6 points) — but the *newest
+   five* are inside a 1.5-point band. Later sets were easier to balance because they were measured
+   against more things, which is the only kind of luck this project has had.
+3. **The base decks are outside this table entirely.** They are not expansions, cannot be retuned
+   under the additive rule, and now sit at 36–47%. If the game is ever rebalanced as a whole rather
+   than additively, that is where the work is.
+
