@@ -2677,3 +2677,22 @@ a:focus-visible,
   .hand .card .card-name,
   .zone .card .card-name { font-size: 6.4px; letter-spacing: 0; -webkit-line-clamp: 3; }
 }
+
+/* ── disabled buttons ───────────────────────────────────────────────────────
+   `.btn:disabled` was styled, but the card sheet's Play button is a
+   `.primary-btn`, so a card you could not afford sat behind a bright purple
+   button that did nothing when tapped. Disabled now looks disabled, and its
+   hover state cannot lift it.
+   ────────────────────────────────────────────────────────────────────────── */
+
+.primary-btn:disabled,
+.primary-btn:disabled:hover,
+.primary-btn:disabled:active {
+  opacity: 0.4; cursor: not-allowed;
+  filter: saturate(0.55) brightness(0.9);
+  box-shadow: none; transform: none;
+}
+.ghost-btn:disabled,
+.ghost-btn:disabled:hover {
+  opacity: 0.4; cursor: not-allowed; transform: none;
+}
