@@ -402,7 +402,6 @@ input { font-family: inherit; }
 /* Off-screen codex cards skip layout and paint until scrolled near. */
 .codex-window .card { contain: layout paint; }
 
-
 @media (prefers-reduced-motion: reduce) {
   .bg-stars i,
   .card.playable .card-art,
@@ -1212,6 +1211,67 @@ input { font-family: inherit; }
    the two columns side by side, shrink the decoration, and never let the mode
    list run past the bottom edge. Deliberately not tied to an aspect ratio —
    width and height are handled independently. */
+/* ══ narrow screens: one owner ══════════════════════════════════════════════
+   Six separate `@media (max-width: 700px)` blocks, written at different times
+   and interleaved with base rules, had the last word on the same handful of
+   selectors. They are merged here, in their original order, as the only block at
+   this width. Anything that needs to differ by height is owned by the ladder
+   above, so the two dimensions no longer overwrite each other.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 700px) {
+  /* These two are the narrow-screen defaults; they read the same variables as
+     the base rules so a short viewport can still scale the board down. Setting
+     literal sizes here silently defeated the height-based scaling. */
+  .card { width: var(--card-w, 130px); height: var(--card-h, 184px); }
+  .hand .card { width: var(--hand-w, 122px); height: var(--hand-h, 172px); }
+  .card-art { min-height: 60px; }
+  .card-detail { display: none; }
+  .codex-head { padding: 12px 14px; gap: 10px; }
+  .codex-title { font-size: 17px; }
+  /* Title and search were fighting for one row; the search gets its own. */
+  .search { min-width: 0; flex: 1 1 100%; margin-left: 0; order: 3; padding: 7px 10px; }
+  .result-stats span { font-size: 9px; letter-spacing: 0.1em; white-space: nowrap; }
+  /* The daily meta line was ellipsised into meaninglessness on phones. */
+  .daily-meta { white-space: normal; overflow: visible; line-height: 1.45; }
+  .card-grid { padding: 14px; }
+  .codex-window { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+  .board { padding: 6px 8px 0; }
+  .strip { padding: 6px 8px; gap: 8px; }
+  .piles { display: none; }
+  .ladder { padding: 3px 6px; }
+  .ladder-pips i { width: 6px; height: 6px; }
+  .ladder-count { font-size: 7px; }
+  .draft { padding: 14px 12px 28px; gap: 14px; }
+  .draft-offers { gap: 8px; }
+  .draft-take { padding: 5px 10px; font-size: 9px; letter-spacing: 0.1em; }
+  .draft-pick { gap: 6px; }
+  .draft-pick .card .card-text { display: none; }
+  .draft-decklist { grid-template-columns: 1fr; }
+  .hand .card { width: var(--hand-w, 112px); height: var(--hand-h, 158px); }
+  .hand-cards { padding-top: 10px; }
+  .hand-slot {
+    transform: rotate(var(--rot, 0deg)) translateY(var(--lift, 0px));
+    transform-origin: 50% 150%;
+    transition: transform 0.16s ease;
+  }
+  .hand-slot .card.playable:hover { transform: none; }
+  .hand-label { top: 0; font-size: 7px; }
+  .zone-cards { gap: 4px; padding: 15px 6px 4px; }
+  .board { gap: 5px; }
+  .rail { padding: 6px 8px; gap: 6px; }
+  .rail-actions { gap: 4px; }
+  .btn { padding: 8px 9px; font-size: 10px; letter-spacing: 0.04em; }
+  .btn.sound { padding: 8px 9px; }
+  .coh-num { min-width: 44px; font-size: 13px; }
+  .res { gap: 4px; }
+  .res-pip { font-size: 9px; padding: 1px 4px; }
+  .coach { left: 10px !important; right: 10px; bottom: 186px !important; width: auto; }
+  .sheet { gap: 10px; padding: 10px; }
+  .sheet .card { width: 156px; height: 220px; }
+  .sheet-math.note { display: none; }
+}
+
 @media (max-height: 560px) {
   .menu {
     padding:
@@ -1341,28 +1401,6 @@ input { font-family: inherit; }
   .btn { padding: 4px 8px; font-size: 9.5px; }
 }
 
-@media (max-width: 700px) {
-  /* These two are the narrow-screen defaults; they read the same variables as
-     the base rules so a short viewport can still scale the board down. Setting
-     literal sizes here silently defeated the height-based scaling. */
-  .card { width: var(--card-w, 130px); height: var(--card-h, 184px); }
-  .hand .card { width: var(--hand-w, 122px); height: var(--hand-h, 172px); }
-  .card-art { min-height: 60px; }
-  .card-detail { display: none; }
-  .codex-head { padding: 12px 14px; gap: 10px; }
-  .codex-title { font-size: 17px; }
-  /* Title and search were fighting for one row; the search gets its own. */
-  .search { min-width: 0; flex: 1 1 100%; margin-left: 0; order: 3; padding: 7px 10px; }
-  .result-stats span { font-size: 9px; letter-spacing: 0.1em; white-space: nowrap; }
-  /* The daily meta line was ellipsised into meaninglessness on phones. */
-  .daily-meta { white-space: normal; overflow: visible; line-height: 1.45; }
-  .card-grid { padding: 14px; }
-  .codex-window { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
-  .board { padding: 6px 8px 0; }
-  .strip { padding: 6px 8px; gap: 8px; }
-  .piles { display: none; }
-}
-
 /* ── focus & accessibility ──────────────────────────────────────────────── */
 
 .sr-only {
@@ -1433,12 +1471,6 @@ a:focus-visible,
   font-size: 12px; color: var(--ink-dim);
 }
 .ladder-final b { color: var(--gold); }
-
-@media (max-width: 700px) {
-  .ladder { padding: 3px 6px; }
-  .ladder-pips i { width: 6px; height: 6px; }
-  .ladder-count { font-size: 7px; }
-}
 
 /* ── draft ──────────────────────────────────────────────────────────────── */
 
@@ -1548,15 +1580,6 @@ a:focus-visible,
   .draft-offers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .draft-pick .card { width: 100%; height: auto; aspect-ratio: 208 / 292; }
   .draft-ready { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 700px) {
-  .draft { padding: 14px 12px 28px; gap: 14px; }
-  .draft-offers { gap: 8px; }
-  .draft-take { padding: 5px 10px; font-size: 9px; letter-spacing: 0.1em; }
-  .draft-pick { gap: 6px; }
-  .draft-pick .card .card-text { display: none; }
-  .draft-decklist { grid-template-columns: 1fr; }
 }
 
 /* ── sound toggle ───────────────────────────────────────────────────────── */
@@ -1675,31 +1698,6 @@ a:focus-visible,
 }
 .proof-btn { border-color: #67e8f955; }
 .proof-btn:not(:disabled):hover { border-color: #67e8f9; box-shadow: 0 0 16px -8px #67e8f9; }
-
-@media (max-width: 700px) {
-  .hand .card { width: var(--hand-w, 112px); height: var(--hand-h, 158px); }
-  .hand-cards { padding-top: 10px; }
-  .hand-slot {
-    transform: rotate(var(--rot, 0deg)) translateY(var(--lift, 0px));
-    transform-origin: 50% 150%;
-    transition: transform 0.16s ease;
-  }
-  .hand-slot .card.playable:hover { transform: none; }
-  .hand-label { top: 0; font-size: 7px; }
-  .zone-cards { gap: 4px; padding: 15px 6px 4px; }
-  .board { gap: 5px; }
-  .rail { padding: 6px 8px; gap: 6px; }
-  .rail-actions { gap: 4px; }
-  .btn { padding: 8px 9px; font-size: 10px; letter-spacing: 0.04em; }
-  .btn.sound { padding: 8px 9px; }
-  .coh-num { min-width: 44px; font-size: 13px; }
-  .res { gap: 4px; }
-  .res-pip { font-size: 9px; padding: 1px 4px; }
-  .coach { left: 10px !important; right: 10px; bottom: 186px !important; width: auto; }
-  .sheet { gap: 10px; padding: 10px; }
-  .sheet .card { width: 156px; height: 220px; }
-  .sheet-math.note { display: none; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -2612,6 +2610,8 @@ a:focus-visible,
   .zone.empty .zone-empty { font-size: 7.5px; }
 }
 
+
+
 /* ══ short screens: one source of truth ═════════════════════════════════════
    These were eleven separate `@media (max-height: …)` blocks, each setting the
    same variables and each overriding the last, which is why the hand kept
@@ -2653,3 +2653,5 @@ a:focus-visible,
 @media (max-width: 760px) {
   .strip { padding-right: 46px; }
 }
+
+
