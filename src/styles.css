@@ -433,7 +433,9 @@ input { font-family: inherit; }
 
 .card {
   position: relative; display: flex; flex-direction: column;
-  width: 168px; height: 236px; flex: none;
+  /* Size comes from variables so a short viewport can scale the whole board
+     down instead of pushing the hand off the screen. */
+  width: var(--card-w, 168px); height: var(--card-h, 236px); flex: none;
   border-radius: 12px; border: 1px solid var(--line);
   background: linear-gradient(180deg, #121724, #0a0d15);
   overflow: hidden;
@@ -675,6 +677,9 @@ input { font-family: inherit; }
   gap: 7px; padding: 20px 12px 8px; overflow-x: auto; overflow-y: hidden;
   min-height: 0;
 }
+/* Permanent bodies can be smaller than hand cards — they only need to be
+   recognisable — which is what lets both lines fit above the hand on a phone. */
+.zone .card { width: var(--perm-w, var(--card-w, 168px)); height: var(--perm-h, var(--card-h, 236px)); }
 .zone-cards > * { flex: 0 0 auto; }
 .zone-empty { color: #2f3850; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; }
 
@@ -711,14 +716,15 @@ input { font-family: inherit; }
 .btn.end { background: #121724; }
 
 .hand {
-  flex: none; height: 236px; display: flex; align-items: flex-end; justify-content: center;
+  flex: none; height: calc(var(--hand-h, 198px) + 38px);
+  display: flex; align-items: flex-end; justify-content: center;
   padding: 0 12px 4px; gap: 0; position: relative;
 }
 .hand-cards {
   display: flex; align-items: flex-end; justify-content: center;
   height: 100%; max-width: 100%; padding-top: 4px;
 }
-.hand .card { width: 140px; height: 198px; }
+.hand .card { width: var(--hand-w, 140px); height: var(--hand-h, 198px); }
 .hand .card .card-name { font-size: 8.6px; }
 .hand .card .card-text { font-size: 6.6px; line-height: 1.28; }
 .hand .card .card-type { font-size: 6px; }
@@ -1109,6 +1115,45 @@ input { font-family: inherit; }
   .mode-name { font-size: 12px; }
   .mode-desc { display: none; }
   .daily-card { padding: 7px 10px; gap: 9px; }
+  /* Keep the header chrome from taking the whole screen on a phone. */
+  .codex-head { padding: 8px 12px; gap: 10px; }
+  .codex-title { font-size: 15px; }
+  .codex-count { font-size: 10.5px; }
+  /* 37 chips wrapped onto 15 rows here — 581px of filters against a 390px
+     screen, which left the card grid a 36px sliver. A single scrolling strip
+     is a fixed 36px at any width. Desktop keeps wrapping, where there is room. */
+  .filters {
+    flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain;
+    scrollbar-width: none; -ms-overflow-style: none;
+    padding: 6px 12px; gap: 6px;
+  }
+  .filters::-webkit-scrollbar { display: none; }
+  .filters > * { flex: 0 0 auto; }
+  .chip { padding: 4px 9px; font-size: 10.5px; }
+  .back-btn { padding: 5px 9px; font-size: 11px; }
+  .packs { padding: 12px 14px 40px; }
+  .packs-head { margin-bottom: 12px; }
+  .card-grid { padding: 12px 14px 40px; }
+  /* Duel: strip + two zones + rail + hand have to fit 390px. Every band is
+     scaled from the visible height, and the hand stays on screen. */
+  .game { --card-w: 92px; --card-h: 130px; --hand-w: 74px; --hand-h: 104px; }
+  .strip { padding: 4px 8px; gap: 8px; }
+  .avatar { width: 24px; height: 24px; font-size: 10px; border-radius: 7px; }
+  .player-name { font-size: 11px; }
+  .player-meta { font-size: 9px; margin-top: 0; }
+  .coh-bar { height: 14px; }
+  .coh-num { font-size: 12px; min-width: 44px; }
+  .pile { min-width: 34px; padding: 2px 5px; }
+  .pile .v { font-size: 11px; }
+  .res-pip { font-size: 9px; padding: 1px 5px; }
+  .board { padding: 4px 10px 0; gap: 4px; }
+  .zone { min-height: 56px; }
+  .zone-label { padding: 2px 8px; font-size: 7px; }
+  .zone-cards { padding: 12px 6px 4px; gap: 4px; }
+  .rail { padding: 4px 10px; gap: 8px; }
+  .btn { padding: 5px 10px; font-size: 10px; }
+  .phase-line { font-size: 11px; }
+  .hand-label { display: none; }
   .menu-side { gap: 10px; min-height: 0; max-height: calc(100dvh - 24px); overflow-y: auto; }
   .menu-side .panel { padding: 12px; }
   .menu-foot { margin-top: 10px; padding-top: 8px; }
@@ -1145,11 +1190,48 @@ input { font-family: inherit; }
   .daily-meta { font-size: 10px; }
   .ghost-btn { padding: 6px 9px; font-size: 11px; }
   .menu-foot { margin-top: 6px; padding-top: 6px; font-size: 10px; }
+  /* Two strips, two zones, a rail and a hand is ~450px at the sizes above;
+     these bring the duel under a 390px screen edge. */
+  .game { --card-w: 74px; --card-h: 106px; --hand-w: 60px; --hand-h: 64px; --perm-w: 42px; --perm-h: 58px; }
+  .strip { padding: 0 4px; gap: 5px; flex-wrap: nowrap; }
+  /* The ≤980 layout drops Coherence onto its own row, which doubles the height
+     of both strips — 56px of the 375px we are trying to fit. One row instead. */
+  .coherence { order: 0; flex-basis: auto; min-width: 64px; max-width: none; }
+  .board { gap: 2px; padding: 2px 8px 0; }
+  .rail { padding: 2px 8px; }
+  .avatar { width: 20px; height: 20px; font-size: 9px; }
+  .player-meta { display: none; }
+  .coh-bar { height: 12px; }
+  .zone { min-height: 62px; }
+  .rail { padding: 1px 6px; }
+  .hand { padding: 0 6px 2px; }
+}
+
+/* Very small landscape (an SE in fullscreen): scale the board again rather
+   than crop the hand. */
+@media (max-height: 360px) {
+  .game { --card-w: 58px; --card-h: 74px; --hand-w: 46px; --hand-h: 48px; --perm-w: 30px; --perm-h: 36px; }
+  .zone { min-height: 44px; }
+  .rail .hint { display: none; }
+  .rail .phase-line { font-size: 9px; }
+  .rail .btn { padding: 3px 6px; font-size: 9px; }
+  .strip { padding: 0 3px; }
+  .zone-cards { padding: 8px 4px 2px; }
+  .strip { padding: 1px 4px; }
+  .rail { padding: 0 6px; }
+  .avatar { width: 18px; height: 18px; font-size: 8px; }
+  .coh-bar { height: 10px; }
+  .coh-num { font-size: 11px; min-width: 36px; }
+  .phase-line { font-size: 10px; }
+  .btn { padding: 4px 8px; font-size: 9.5px; }
 }
 
 @media (max-width: 700px) {
-  .card { width: 130px; height: 184px; }
-  .hand .card { width: 122px; height: 172px; }
+  /* These two are the narrow-screen defaults; they read the same variables as
+     the base rules so a short viewport can still scale the board down. Setting
+     literal sizes here silently defeated the height-based scaling. */
+  .card { width: var(--card-w, 130px); height: var(--card-h, 184px); }
+  .hand .card { width: var(--hand-w, 122px); height: var(--hand-h, 172px); }
   .card-art { min-height: 60px; }
   .hand { height: 190px; }
   .card-detail { display: none; }
@@ -1481,8 +1563,8 @@ a:focus-visible,
 .proof-btn:not(:disabled):hover { border-color: #67e8f9; box-shadow: 0 0 16px -8px #67e8f9; }
 
 @media (max-width: 700px) {
-  .hand { height: 180px; padding: 0 8px 12px; }
-  .hand .card { width: 112px; height: 158px; }
+  .hand { height: calc(var(--hand-h, 158px) + 22px); padding: 0 8px 12px; }
+  .hand .card { width: var(--hand-w, 112px); height: var(--hand-h, 158px); }
   .hand-cards { padding-top: 10px; }
   .hand-slot {
     transform: rotate(var(--rot, 0deg)) translateY(var(--lift, 0px));
@@ -1705,7 +1787,12 @@ a:focus-visible,
 }
 
 /* ── Packs ──────────────────────────────────────────────────────────────── */
-.packs { max-width: 1180px; margin: 0 auto; padding: 22px 20px 60px; }
+.packs {
+  max-width: 1180px; margin: 0 auto; padding: 22px 20px 60px;
+  /* It was not a scroll container, so on a short screen the odds table and the
+     bottom of the pack list were painted outside the app and unreachable. */
+  height: 100%; overflow-y: auto; overscroll-behavior: contain;
+}
 .packs-head { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
 .packs-title { font-size: 13px; letter-spacing: 0.22em; color: var(--ink-mute); }
 .packs-chalk {
