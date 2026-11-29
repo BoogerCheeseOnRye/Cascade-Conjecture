@@ -2497,3 +2497,35 @@ a:focus-visible,
   .modal-actions { background: linear-gradient(180deg, #0a0d1600, #0a0d16 40%); position: sticky; bottom: -12px; }
   .modal { padding-bottom: 8px; }
 }
+
+/* ── opening hand ───────────────────────────────────────────────────────────
+   Seven md cards at a fixed 112px plus the gaps is 794px before padding, so on
+   an 844px phone the seventh card hung off the right edge. The hand now fits
+   the row it is given: each card takes an equal share, capped at md size, and
+   keeps its proportions. Names get two lines here because this is the one
+   screen where the player is reading every card they were dealt.
+   ────────────────────────────────────────────────────────────────────────── */
+
+.mulligan-hand { gap: 6px; flex-wrap: nowrap; }
+.mulligan-hand > .card {
+  flex: 1 1 0; min-width: 0; max-width: 112px;
+  width: auto; height: auto; aspect-ratio: 112 / 158;
+}
+.mulligan-hand .card-name { font-size: 8px; -webkit-line-clamp: 2; }
+.mulligan-hand .card-cost { gap: 1.5px; padding: 1px 2px; }
+.mulligan-hand .cost-pip { width: 10px; height: 10px; font-size: 5.4px; }
+.mulligan-hand .card-pt { font-size: 10px; padding: 1px 5px; }
+
+@media (max-height: 560px) {
+  .mulligan-card { padding: 14px 16px; width: min(900px, 100%); }
+  .mulligan-title { font-size: 17px; margin: 4px 0; }
+  .mulligan-sub { font-size: 11px; margin-bottom: 10px; }
+  .mulligan-actions { margin-top: 12px; }
+  .mulligan-actions .primary-btn, .mulligan-actions .ghost-btn { padding: 8px 14px; font-size: 12px; }
+}
+
+/* The 2-line name needs to out-rank `.card.md .card-name`'s clamp, so it is
+   written at the same specificity from a later line. */
+.mulligan-hand .card .card-name {
+  font-size: 7.6px; letter-spacing: 0.015em; -webkit-line-clamp: 2;
+}
