@@ -850,7 +850,11 @@ input { font-family: inherit; }
 .hand .card .card-type { font-size: 6px; }
 .hand-cards > * { margin-left: calc(-1 * var(--overlap, 30px)); transition: transform 0.18s ease; }
 .hand-cards > *:first-child { margin-left: 0; }
-.hand-cards > *:hover { transform: translateY(-14px) scale(1.05); z-index: 22; }
+/* Lifts belong to a real pointer. On a phone a tap leaves :hover stuck on the
+   last card, so the card stayed scaled over the strip until the next tap. */
+@media (hover: hover) and (pointer: fine) {
+  .hand-cards > *:hover { transform: translateY(-14px) scale(1.05); z-index: 22; }
+}
 .hand-label {
   position: absolute; left: 16px; top: 4px; font-size: 8px; letter-spacing: 0.2em;
   text-transform: uppercase; color: #3d4761; font-weight: 800;
@@ -2707,4 +2711,11 @@ a:focus-visible,
 .ghost-btn:disabled,
 .ghost-btn:disabled:hover {
   opacity: 0.4; cursor: not-allowed; transform: none;
+}
+
+/* Same reasoning for the board: a tapped permanent should not keep the hover
+   lift that a mouse would drop as soon as it moved away. */
+@media (hover: none) {
+  .card.playable:hover, .card.selectable:hover { transform: none; z-index: auto; }
+  .card.playable:hover { box-shadow: 0 0 0 1px #8b7bff66, 0 10px 26px -18px #8b7bff; }
 }
