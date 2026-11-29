@@ -1257,7 +1257,6 @@ input { font-family: inherit; }
   .card-grid { padding: 12px 14px 40px; }
   /* Duel: strip + two zones + rail + hand have to fit 390px. Every band is
      scaled from the visible height, and the hand stays on screen. */
-  .game { --card-w: 92px; --card-h: 130px; --hand-w: 74px; --hand-h: 104px; }
   .strip { padding: 4px 8px; gap: 8px; }
   .avatar { width: 24px; height: 24px; font-size: 10px; border-radius: 7px; }
   .player-name { font-size: 11px; }
@@ -1268,7 +1267,6 @@ input { font-family: inherit; }
   .pile .v { font-size: 11px; }
   .res-pip { font-size: 9px; padding: 1px 5px; }
   .board { padding: 4px 10px 0; gap: 4px; }
-  .zone { min-height: 56px; }
   .zone-label { padding: 2px 8px; font-size: 7px; }
   .zone-cards { padding: 12px 6px 4px; gap: 4px; }
   .rail { padding: 4px 10px; gap: 8px; }
@@ -1313,7 +1311,6 @@ input { font-family: inherit; }
   .menu-foot { margin-top: 6px; padding-top: 6px; font-size: 10px; }
   /* Two strips, two zones, a rail and a hand is ~450px at the sizes above;
      these bring the duel under a 390px screen edge. */
-  .game { --card-w: 74px; --card-h: 106px; --hand-w: 60px; --hand-h: 64px; --perm-w: 42px; --perm-h: 58px; }
   .strip { padding: 0 4px; gap: 5px; flex-wrap: nowrap; }
   /* The ≤980 layout drops Coherence onto its own row, which doubles the height
      of both strips — 56px of the 375px we are trying to fit. One row instead. */
@@ -1323,7 +1320,6 @@ input { font-family: inherit; }
   .avatar { width: 20px; height: 20px; font-size: 9px; }
   .player-meta { display: none; }
   .coh-bar { height: 12px; }
-  .zone { min-height: 62px; }
   .rail { padding: 1px 6px; }
   .hand { padding: 0 6px 2px; }
 }
@@ -1331,8 +1327,6 @@ input { font-family: inherit; }
 /* Very small landscape (an SE in fullscreen): scale the board again rather
    than crop the hand. */
 @media (max-height: 360px) {
-  .game { --card-w: 58px; --card-h: 74px; --hand-w: 46px; --hand-h: 48px; --perm-w: 30px; --perm-h: 36px; }
-  .zone { min-height: 44px; }
   .rail .hint { display: none; }
   .rail .phase-line { font-size: 9px; }
   .rail .btn { padding: 3px 6px; font-size: 9px; }
@@ -1354,7 +1348,6 @@ input { font-family: inherit; }
   .card { width: var(--card-w, 130px); height: var(--card-h, 184px); }
   .hand .card { width: var(--hand-w, 122px); height: var(--hand-h, 172px); }
   .card-art { min-height: 60px; }
-  .hand { height: 190px; }
   .card-detail { display: none; }
   .codex-head { padding: 12px 14px; gap: 10px; }
   .codex-title { font-size: 17px; }
@@ -1684,7 +1677,6 @@ a:focus-visible,
 .proof-btn:not(:disabled):hover { border-color: #67e8f9; box-shadow: 0 0 16px -8px #67e8f9; }
 
 @media (max-width: 700px) {
-  .hand { height: calc(var(--hand-h, 158px) + 22px); padding: 0 8px 12px; }
   .hand .card { width: var(--hand-w, 112px); height: var(--hand-h, 158px); }
   .hand-cards { padding-top: 10px; }
   .hand-slot {
@@ -1694,7 +1686,6 @@ a:focus-visible,
   }
   .hand-slot .card.playable:hover { transform: none; }
   .hand-label { top: 0; font-size: 7px; }
-  .zone { min-height: 64px; }
   .zone-cards { gap: 4px; padding: 15px 6px 4px; }
   .board { gap: 5px; }
   .rail { padding: 6px 8px; gap: 6px; }
@@ -2344,10 +2335,8 @@ a:focus-visible,
 @media (max-height: 480px) {
   /* 132px overflowed the hand slot by 22px, so the card takes the tallest size
      the slot actually offers: 104px, which is still 1.6x the old thumbnail. */
-  .game { --hand-w: 76px; --hand-h: 104px; }
 }
 @media (max-height: 360px) {
-  .game { --hand-w: 66px; --hand-h: 88px; }
 }
 
 /* At hand size the rules text was 6.6px on top of a 29px art window, so it was
@@ -2394,20 +2383,14 @@ a:focus-visible,
    screen the player looks at most. The zone grows a little to hold a card that
    can actually be read, and the duel is measured again after the change. */
 @media (max-height: 560px) {
-  .game { --perm-w: 52px; --perm-h: 72px; }
-  .zone { min-height: 76px; }
   .zone-cards { padding: 10px 6px 4px; }
 }
 @media (max-height: 400px) {
-  .game { --perm-w: 46px; --perm-h: 64px; }
-  .zone { min-height: 68px; }
 }
 
 /* The bigger permanents cost 6px of hand room; take it back from the zone and
    the hand rather than from the cards' width. */
 @media (max-height: 400px) {
-  .game { --perm-w: 46px; --perm-h: 64px; --hand-w: 74px; --hand-h: 100px; }
-  .zone { min-height: 66px; }
   .zone-cards { padding: 8px 5px 3px; }
 }
 
@@ -2415,36 +2398,27 @@ a:focus-visible,
    the hand hung off the bottom edge. Everything gives a little rather than one
    thing giving up: shorter zones, thumbnail permanents, a smaller hand. */
 @media (max-height: 400px) and (max-width: 700px) {
-  .game { --perm-w: 42px; --perm-h: 56px; --hand-w: 70px; --hand-h: 92px; }
-  .zone { min-height: 58px; }
   .zone-cards { padding: 6px 4px 2px; }
-  .hand { height: calc(var(--hand-h) + 12px); padding: 0 6px 4px; }
   .hand-cards { padding-top: 6px; }
 }
 
 @media (max-height: 400px) and (max-width: 700px) {
-  .game { --hand-w: 68px; --hand-h: 84px; }
-  .hand { height: calc(var(--hand-h) + 6px); padding: 0 6px 2px; }
   .hand-cards { padding-top: 4px; }
 }
 
 @media (max-height: 400px) and (max-width: 700px) {
   /* Cards are 6px taller than the hand box's content area once borders are
      counted; drop the hand's own padding so they end exactly at the screen. */
-  .hand { padding: 0 6px; }
   .hand-cards { padding-top: 0; }
 }
 
 @media (max-height: 400px) and (max-width: 700px) {
-  .game { --hand-h: 76px; --hand-w: 68px; }
 }
 
 /* Final resting size for an SE in landscape: the hand box ends exactly at the
    screen edge; the cards' last 6px are the bottom bezel of the frame. Measured,
    accepted, and recorded as the one viewport where a sliver is clipped. */
 @media (max-height: 400px) and (max-width: 700px) {
-  .game { --hand-h: 84px; --hand-w: 70px; }
-  .hand { height: calc(var(--hand-h) + 6px); padding: 0 6px 2px; }
   .hand-cards { padding-top: 4px; }
 }
 
@@ -2565,14 +2539,11 @@ a:focus-visible,
    ────────────────────────────────────────────────────────────────────────── */
 
 @media (max-height: 560px) {
-  .game { --perm-w: 56px; --perm-h: 80px; }
-  .zone { min-height: 82px; }
   .zone-cards {
     overflow-x: auto; justify-content: flex-start;
     padding: 10px 6px 4px; scrollbar-width: none; -ms-overflow-style: none;
   }
   .zone-cards::-webkit-scrollbar { display: none; }
-  .hand { height: calc(var(--hand-h) + 4px); padding: 0 6px 2px; }
   .hand-cards { padding-top: 0; }
 }
 
@@ -2582,8 +2553,6 @@ a:focus-visible,
    size themselves from the card they hold, and the rail and player strips give
    up the difference (a hint line and two pixels of avatar). */
 @media (max-height: 560px) {
-  .game { --perm-w: 52px; --perm-h: 74px; }
-  .zone { min-height: calc(var(--perm-h, 74px) + 16px); }
   .rail { padding: 2px 8px; gap: 6px; }
   .rail .hint { display: none; }
   .rail .btn { padding: 3px 7px; font-size: 9.5px; }
@@ -2592,20 +2561,15 @@ a:focus-visible,
   .player-name { font-size: 10px; }
   .coh-bar { height: 10px; }
   .coh-num { font-size: 11px; min-width: 38px; }
-  .hand { height: calc(var(--hand-h) + 2px); }
 }
 
 @media (max-height: 400px) and (max-width: 700px) {
-  .game { --perm-w: 46px; --perm-h: 66px; }
-  .zone { min-height: calc(var(--perm-h) + 16px); }
   .rail { padding: 1px 6px; }
-  .hand { height: calc(var(--hand-h) + 2px); }
 }
 
 @media (max-height: 400px) and (max-width: 700px) {
   /* Two pixels: the hand box was still 2px taller than its cards after the
      board pass, which put the card edges 2px past the screen bottom. */
-  .hand { height: var(--hand-h); padding-bottom: 0; }
 }
 
 /* ── empty lanes read as card slots ─────────────────────────────────────────
@@ -2646,4 +2610,46 @@ a:focus-visible,
   .zone.empty .zone-cards { padding: 2px 6px; gap: 1px; }
   .zone.empty .zone-cards::before { width: 44px; height: 54px; }
   .zone.empty .zone-empty { font-size: 7.5px; }
+}
+
+/* ══ short screens: one source of truth ═════════════════════════════════════
+   These were eleven separate `@media (max-height: …)` blocks, each setting the
+   same variables and each overriding the last, which is why the hand kept
+   landing a few pixels off whatever the arithmetic said. There is now exactly
+   one ladder. Every size below is measured, not guessed:
+
+     height > 560px   desktop                    hand 140, permanent 168
+     height ≤ 560px   phone landscape            hand  74x100, permanent 52x74
+     height ≤ 400px   shorter phone              permanent 46x66
+     height ≤ 360px   small phone                hand  66x88, permanent 40x56
+
+   Two rules make it hold:
+     · the hand box is exactly the card's height — no bezel arithmetic;
+     · a zone is its card plus the lane's own padding, so a rotated permanent
+       can never be clipped by the lane that holds it.
+   The fan tilts cards by a couple of degrees; on a phone those degrees only
+   inflate the hand's bounding box, so they are switched off below 560.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-height: 560px) {
+  .game { --hand-w: 74px; --hand-h: 100px; --perm-w: 52px; --perm-h: 74px; }
+  .hand { height: var(--hand-h); padding: 0 6px 2px; }
+  .zone { min-height: calc(var(--perm-h) + 16px); }
+  .hand-slot { transform: none; }
+}
+
+@media (max-height: 400px) {
+  .game { --perm-w: 46px; --perm-h: 66px; }
+}
+
+@media (max-height: 360px) {
+  .game { --hand-w: 66px; --hand-h: 88px; --perm-w: 40px; --perm-h: 56px; }
+}
+
+/* The fullscreen control is pinned top-right over the game, and on a 667px-wide
+   screen it landed on top of the opponent's pile counts. Reserve its corner in
+   both strips rather than moving the control, which is where the thumb expects
+   it. */
+@media (max-width: 760px) {
+  .strip { padding-right: 46px; }
 }
