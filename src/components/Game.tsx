@@ -950,7 +950,7 @@ function FieldZone({
   compact?: boolean
 }) {
   return (
-    <div className={`zone ${enemy ? 'enemy' : ''}`}>
+    <div className={`zone ${enemy ? 'enemy' : ''} ${cards.length === 0 ? 'empty' : ''}`}>
       <span className="zone-label">{label}</span>
       <div className="zone-cards">
         {cards.length === 0 && <span className="zone-empty">empty field</span>}
