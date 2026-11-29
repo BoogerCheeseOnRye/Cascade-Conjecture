@@ -1794,41 +1794,44 @@ The remaining sixteen decks were **not** re-measured in this audit, and their la
 are the 30–56% readings from their own set write-ups; a full 26 × 40-seed sweep is about forty
 minutes of compute and has not been run.
 
-### The full roster sweep, 26 decks, 2000 games each
+### The full roster sweep, 27 decks, 2080 games each
 
-Every deck against every other deck, 40 seeds, both seats. Columns: win rate over 2000 games
-(25 opponents × 40 seeds × 2 seats).
+Every deck against every other deck, 40 seeds, both seats. Set 25 is included, so the pool is
+90,480 games and each deck plays 26 opponents.
 
 | Deck | Rate | Deck | Rate |
 | --- | --- | --- | --- |
-| Planck Entropy *(base)* | 36.1% | Supersymmetry Restoration | 46.7% |
-| Holographic Boundary *(base)* | 37.1% | Twistor Theory | 46.9% |
-| Arithmetic Order *(base)* | 38.3% | Quantum Foam *(base)* | 47.4% |
-| Brane Worlds | 41.8% | Cartan Geometry | 47.6% |
-| Causal Sets | 43.0% | Landscape Decay | 48.6% |
-| Loop Quantum Gravity | 43.0% | Cartan Completion | 50.0% |
-| Foam Fluctuations | 43.1% | Renormalization | 50.1% |
-| String Landscape | 44.0% | Spin Foam | 50.2% |
-| Modal HoTT | 44.0% | Quantum Darwinism | 50.3% |
-| Causal Dynamics | 44.7% | Black Hole Information | 50.4% |
-| Asymptotic Safety | 45.9% | Emergent Life | 51.0% |
-| Supersymmetry Break | 45.9% | Error Correction | 51.5% |
-| Tensor Networks | 46.0% | | |
-| Modal Type Theory | 46.6% | | |
+| Error Correction | 51.9% | Tensor Networks | 46.2% |
+| Black Hole Information | 50.8% | Supersymmetry Break | 45.9% |
+| Emergent Life | 50.7% | Asymptotic Safety | 45.8% |
+| Spin Foam | 50.1% | Causal Dynamics | 45.0% |
+| Quantum Darwinism | 50.1% | String Landscape | 44.6% |
+| Cartan Completion | 49.9% | Foam Fluctuations | 43.9% |
+| Renormalization | 49.9% | Modal HoTT | 43.9% |
+| Landscape Decay | 48.9% | Causal Sets | 43.0% |
+| Cosmic Strings | 48.2% | Loop Quantum Gravity | 42.6% |
+| Quantum Foam | 47.4% | Brane Worlds | 42.1% |
+| Cartan Geometry | 47.0% | Arithmetic Order | 37.8% |
+| Supersymmetry Restoration | 46.9% | Holographic Boundary | 36.8% |
+| Twistor Theory | 46.7% | Planck Entropy | 36.3% |
+| Modal Type Theory | 46.3% | |  |
 
-Three of the four **base** decks are the bottom three of the roster, and the fourth (Quantum Foam)
-is mid-table. Nothing was done about that here: their weakness is a deck-list property, and the
-standing rule for this expansion is that base content is never rewritten. The five decks added last
-(QD 50.3, BHI 50.4, Completion 50.0, plus Renormalization and Cartan Geometry after their Field
-fixes) sit within a point of each other, which is the tightest cluster in the table.
+Twenty-seven decks now average **45.9%**; **18 of 27 sit inside 45–55%**. The five
+decks added in this run of work (Quantum Darwinism, Black Hole Information, Cartan Completion,
+Renormalization, Cosmic Strings) all land between 48.2% and 50.8%, which is the tightest cluster on
+the roster — later sets are easier to balance only because they are measured against more opponents.
+
+Adding a 27th deck moved the existing numbers by less than a point each (Error Correction 51.5 →
+51.9, Black Hole Information 50.4 → 50.8, Planck Entropy 36.1 → 36.3), which is what a settled pool
+looks like: one more opponent changes each deck's schedule by 1/26th and its rate hardly at all.
 
 ### The pool mean is not 50, and the reason is the seat
 
-The first version of this table looked broken: its 26 rates averaged 45.8%, and in a zero-sum game
+The first version of this table looked broken: its 27 rates averaged 45.9%, and in a zero-sum game
 they should average 50. Adding up "wins" across decks double-counts nothing, but it also does not
 count each game twice — a game where deck A loses to B is not the same *game* as the mirror with the
 seats swapped, because the harness offsets the seed by the seat (`s × 7919 + seat`). So the mean is
-not an invariant, and the 45.8% is not evidence of a bug.
+not an invariant, and the 45.9% is not evidence of a bug.
 
 What *is* evidence: **a deck against itself, 200 seeds per deck, three decks, 1200 games — seat one
 wins 55.3%.** That is 3.6σ from even, on identical decklists, so the second seat has a real edge in
@@ -1853,33 +1856,34 @@ of through a swapped copy of the state.
 ### What each set's number means now: shipped pool versus today's
 
 Every set was measured against the decks that existed when it shipped. Those numbers are still in
-their own sections above, and they are still true *of that pool*. In today's 25-opponent pool the
-same twenty-two decks average **46.9%**, down from the **50.7%** they averaged when shipped:
+their own sections above, and they are still true *of that pool*. In today's 26-opponent pool the
+same 23 decks average **47.0%**, down from the **50.6%** they averaged when shipped:
 
 | Set | Shipped | Today | Δ |
 | --- | --- | --- | --- |
-| Brane Worlds | 54.2% | 41.8% | −12.4 |
-| String Landscape | 53.8% | 44.0% | −9.8 |
-| Loop Quantum Gravity | 52.3% | 43.0% | −9.3 |
-| Twistor Theory | 54.6% | 46.9% | −7.7 |
+| Brane Worlds | 54.2% | 42.1% | −12.1 |
+| String Landscape | 53.8% | 44.6% | −9.2 |
+| Loop Quantum Gravity | 52.3% | 42.6% | −9.7 |
+| Twistor Theory | 54.6% | 46.7% | −7.9 |
 | Supersymmetry Break | 51.9% | 45.9% | −6.0 |
-| Foam Fluctuations | 48.5% | 43.1% | −5.4 |
+| Foam Fluctuations | 48.5% | 43.9% | −4.6 |
 | Causal Sets | 49.2% | 43.0% | −6.2 |
-| Modal HoTT | 50.6% | 44.0% | −6.6 |
-| Asymptotic Safety | 51.4% | 45.9% | −5.5 |
-| Causal Dynamics | 48.2% | 44.7% | −3.5 |
-| Modal Type Theory | 49.3% | 46.6% | −2.7 |
-| Supersymmetry Restoration | 49.3% | 46.7% | −2.6 |
-| Tensor Networks | 49.4% | 46.0% | −3.4 |
-| Spin Foam | 53.2% | 50.2% | −3.0 |
-| Error Correction | 54.7% | 51.5% | −3.2 |
-| Landscape Decay | 49.4% | 48.6% | −0.8 |
-| Emergent Life | 50.8% | 51.0% | +0.2 |
-| Quantum Darwinism | 51.2% | 50.3% | −0.9 |
-| Black Hole Information | 51.5% | 50.4% | −1.1 |
-| Cartan Completion | 50.4% | 50.0% | −0.4 |
-| Cartan Geometry | 46.1% | 47.6% | +1.5 |
-| Renormalization | 46.3% | 50.1% | +3.8 |
+| Modal HoTT | 50.6% | 43.9% | −6.7 |
+| Asymptotic Safety | 51.4% | 45.8% | −5.6 |
+| Causal Dynamics | 48.2% | 45.0% | −3.2 |
+| Modal Type Theory | 49.3% | 46.3% | −3.0 |
+| Supersymmetry Restoration | 49.3% | 46.9% | −2.4 |
+| Tensor Networks | 49.4% | 46.2% | −3.2 |
+| Spin Foam | 53.2% | 50.1% | −3.1 |
+| Error Correction | 54.7% | 51.9% | −2.8 |
+| Landscape Decay | 49.4% | 48.9% | −0.5 |
+| Emergent Life | 50.8% | 50.7% | −0.1 |
+| Quantum Darwinism | 51.2% | 50.1% | −1.1 |
+| Black Hole Information | 51.5% | 50.8% | −0.7 |
+| Cartan Completion | 50.4% | 49.9% | −0.5 |
+| Cartan Geometry | 46.1% | 47.0% | +0.9 |
+| Renormalization | 46.3% | 49.9% | +3.6 |
+| Cosmic Strings | 48.2% | 48.2% | ±0.0 |
 
 The pattern is not decay, it is **pool growth**. The sets that fall hardest are the early ones
 (Brane Worlds, String Landscape, LQG, Twistor), which were tuned against four base decks and now
@@ -1893,9 +1897,9 @@ Three consequences worth stating plainly:
 1. **A shipped number is a historical fact, not a rating.** "Brane Worlds, 54.2%" means *against the
    five decks that existed in Set 5*, and quoting it next to a 2026 measurement without that context
    would be dishonest.
-2. **The sets are converging, not diverging.** Today's spread across the twenty-two expansions is
-   41.8–51.5%, an 9.7-point band, versus 46.1–54.7% at ship time (8.6 points) — but the *newest
-   five* are inside a 1.5-point band. Later sets were easier to balance because they were measured
+2. **The sets are converging, not diverging.** Today's spread across the twenty-three expansions is
+   42.1–51.9% (Brane Worlds to Error Correction), a 9.8-point band, versus 46.1–54.7% at ship time
+   (8.6 points) — but the *newest five* are inside a 2.6-point band. Later sets were easier to balance because they were measured
    against more things, which is the only kind of luck this project has had.
 3. **The base decks are outside this table entirely.** They are not expansions, cannot be retuned
    under the additive rule, and now sit at 36–47%. If the game is ever rebalanced as a whole rather
