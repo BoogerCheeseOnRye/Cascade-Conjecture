@@ -1796,28 +1796,28 @@ minutes of compute and has not been run.
 
 ### The full roster sweep, 27 decks, 2080 games each
 
-Every deck against every other deck, 40 seeds, both seats. Latest run, after the compression pass.
+Every deck against every other deck, 40 seeds, both seats. Latest run, after the base-deck
+composition pass.
 
 | Deck | Rate | Deck | Rate |
 | --- | --- | --- | --- |
-| String Landscape | 50.9% | Spin Foam | 46.8% |
-| Brane Worlds | 49.6% | Landscape Decay | 46.5% |
-| Error Correction | 49.6% | Supersymmetry Break | 46.5% |
-| Black Hole Information | 48.8% | Asymptotic Safety | 46.4% |
-| Emergent Life | 48.5% | Loop Quantum Gravity | 46.4% |
-| Causal Dynamics | 48.3% | Foam Fluctuations | 45.9% |
-| Quantum Darwinism | 48.3% | Causal Sets | 45.8% |
-| Supersymmetry Restoration | 48.3% | Cosmic Strings | 45.5% |
-| Renormalization | 48.1% | Quantum Foam | 45.3% |
-| Cartan Completion | 47.8% | Modal Type Theory | 45.2% |
-| Tensor Networks | 47.5% | Arithmetic Order | 36.2% |
-| Twistor Theory | 47.2% | Holographic Boundary | 34.5% |
-| Modal HoTT | 47.0% | Planck Entropy | 34.4% |
-| Cartan Geometry | 46.9% | | |
+| String Landscape | 50.5% | Landscape Decay | 46.5% |
+| Error Correction | 49.5% | Twistor Theory | 46.4% |
+| Brane Worlds | 49.3% | Modal HoTT | 46.3% |
+| Black Hole Information | 48.5% | Foam Fluctuations | 46.0% |
+| Causal Dynamics | 48.5% | Asymptotic Safety | 45.7% |
+| Quantum Darwinism | 48.2% | Supersymmetry Break | 45.6% |
+| Quantum Foam | 47.9% | Loop Quantum Gravity | 45.5% |
+| Supersymmetry Restoration | 47.6% | Modal Type Theory | 45.5% |
+| Emergent Life | 47.5% | Arithmetic Order | 45.4% |
+| Cartan Completion | 47.2% | Causal Sets | 44.9% |
+| Tensor Networks | 47.1% | Cosmic Strings | 44.7% |
+| Renormalization | 46.9% | Holographic Boundary | 44.3% |
+| Spin Foam | 46.7% | Planck Entropy | 33.4% |
+| Cartan Geometry | 46.5% | | |
 
-Twenty-seven decks average **46.0%**; **24 of 27 sit inside 45–55%**. All
-23 expansions are in band — including the four base decks' expansion neighbours — and the
-only decks outside it are Arithmetic Order (36.2%), Holographic Boundary (34.5%), Planck Entropy (34.4%).
+Twenty-seven decks average **46.4%**; **23 of 27 sit inside 45–55%**. Outside it:
+Causal Sets (44.9%), Cosmic Strings (44.7%), Holographic Boundary (44.3%), Planck Entropy (33.4%).
 
 ### The pool mean is not 50, and the reason is the seat
 
@@ -1825,7 +1825,7 @@ The first version of this table looked broken: its 27 rates averaged 46.0%, and 
 they should average 50. Adding up "wins" across decks double-counts nothing, but it also does not
 count each game twice — a game where deck A loses to B is not the same *game* as the mirror with the
 seats swapped, because the harness offsets the seed by the seat (`s × 7919 + seat`). So the mean is
-not an invariant, and the 46.0% is not evidence of a bug.
+not an invariant, and the 46.4% is not evidence of a bug.
 
 What *is* evidence: **a deck against itself, 200 seeds per deck, three decks, 1200 games — seat one
 wins 55.3%.** That is 3.6σ from even, on identical decklists, so the second seat has a real edge in
@@ -1851,33 +1851,33 @@ of through a swapped copy of the state.
 
 Every set was measured against the decks that existed when it shipped. Those numbers are still in
 their own sections above, and they are still true *of that pool*. In today's 26-opponent pool the
-same 23 decks average **47.5%**, down from the **50.6%** they averaged when shipped:
+same 23 decks average **47.0%**, down from the **50.6%** they averaged when shipped:
 
 | Set | Shipped | Today | Δ |
 | --- | --- | --- | --- |
-| Brane Worlds | 54.2% | 49.6% | −4.6 |
-| String Landscape | 53.8% | 50.9% | −2.9 |
-| Loop Quantum Gravity | 52.3% | 46.4% | −5.9 |
-| Twistor Theory | 54.6% | 47.2% | −7.4 |
-| Supersymmetry Break | 51.9% | 46.5% | −5.4 |
-| Foam Fluctuations | 48.5% | 45.9% | −2.6 |
-| Causal Sets | 49.2% | 45.8% | −3.4 |
-| Modal HoTT | 50.6% | 47.0% | −3.6 |
-| Asymptotic Safety | 51.4% | 46.4% | −5.0 |
-| Causal Dynamics | 48.2% | 48.3% | +0.1 |
-| Modal Type Theory | 49.3% | 45.2% | −4.1 |
-| Supersymmetry Restoration | 49.3% | 48.3% | −1.0 |
-| Tensor Networks | 49.4% | 47.5% | −1.9 |
-| Spin Foam | 53.2% | 46.8% | −6.4 |
-| Error Correction | 54.7% | 49.6% | −5.1 |
+| Brane Worlds | 54.2% | 49.3% | −4.9 |
+| String Landscape | 53.8% | 50.5% | −3.3 |
+| Loop Quantum Gravity | 52.3% | 45.5% | −6.8 |
+| Twistor Theory | 54.6% | 46.4% | −8.2 |
+| Supersymmetry Break | 51.9% | 45.6% | −6.3 |
+| Foam Fluctuations | 48.5% | 46.0% | −2.5 |
+| Causal Sets | 49.2% | 44.9% | −4.3 |
+| Modal HoTT | 50.6% | 46.3% | −4.3 |
+| Asymptotic Safety | 51.4% | 45.7% | −5.7 |
+| Causal Dynamics | 48.2% | 48.5% | +0.3 |
+| Modal Type Theory | 49.3% | 45.5% | −3.8 |
+| Supersymmetry Restoration | 49.3% | 47.6% | −1.7 |
+| Tensor Networks | 49.4% | 47.1% | −2.3 |
+| Spin Foam | 53.2% | 46.7% | −6.5 |
+| Error Correction | 54.7% | 49.5% | −5.2 |
 | Landscape Decay | 49.4% | 46.5% | −2.9 |
-| Emergent Life | 50.8% | 48.5% | −2.3 |
-| Quantum Darwinism | 51.2% | 48.3% | −2.9 |
-| Black Hole Information | 51.5% | 48.8% | −2.7 |
-| Cartan Completion | 50.4% | 47.8% | −2.6 |
-| Cartan Geometry | 46.1% | 46.9% | +0.8 |
-| Renormalization | 46.3% | 48.1% | +1.8 |
-| Cosmic Strings | 48.2% | 45.5% | −2.7 |
+| Emergent Life | 50.8% | 47.5% | −3.3 |
+| Quantum Darwinism | 51.2% | 48.2% | −3.0 |
+| Black Hole Information | 51.5% | 48.5% | −3.0 |
+| Cartan Completion | 50.4% | 47.2% | −3.2 |
+| Cartan Geometry | 46.1% | 46.5% | +0.4 |
+| Renormalization | 46.3% | 46.9% | +0.6 |
+| Cosmic Strings | 48.2% | 44.7% | −3.5 |
 
 The pattern is not decay, it is **pool growth**. The sets that fall hardest are the early ones
 (Brane Worlds, String Landscape, LQG, Twistor), which were tuned against four base decks and now
@@ -2065,3 +2065,45 @@ The result is the first state this roster has reached where all twenty-three exp
 inside the band but sitting on the low half of it — the signature of three base decks at ~35% pulling
 the whole field down. Fix those and the expansions lift with them, without touching a single expansion
 card.
+
+---
+
+## Base decks: what composition can fix, and what it cannot
+
+The three weakest decks are base — their 68 cards are off-limits under the additive rule, so the only
+available lever is composition: which cards, how many, and how many Fields. I tried four shapes per
+deck and measured each one.
+
+| Deck | Original | Attempts | Best |
+| --- | --- | --- | --- |
+| Arithmetic Order | 36.2% | 18 Fields + `ackermann` in for `cantor_dust`; drop two dead spells | **45.4%** |
+| Holographic Boundary | 34.5% | 15 → 17 Fields; 18 Fields; swap `heisenberg_blur` for a third Bekenstein; swap Maxwell's Demon for Everett Slicer | **44.3%** |
+| Quantum Foam | 45.3% | 17 Fields, two colours instead of three, `calabi_yau` out, a fourth Tunnel Rat | **47.9%** |
+| Planck Entropy | 34.4% | 18 Fields; body swap (Bekenstein ×2, Vacuum Eruption ×1); 14 Fields with a cheaper curve; 17 Fields | **34.4%** |
+
+Two of these worked and two are instructive failures.
+
+**Arithmetic Order and Quantum Foam were composition problems.** Arithmetic Order was carrying
+`cantor_dust` — a 3-cost 1/1 — and two dead spells in an 18-Field build; swapping in `ackermann` (5-cost
+5/5) and cutting the junk bought **+9.2**. Quantum Foam was spread across three colours with `calabi_yau`
+as its only reason to splash Arithmetic; consolidating to two colours bought **+2.6**.
+
+**Holographic Boundary was a manabase problem, and then a card problem.** Fifteen Fields was starving a
+deck that taps its own Anomalies for Proof; 17 Fields bought **+10.3** immediately. Every further attempt
+made it worse: 18 Fields (44.2), trading the 1-mana 2/2 `heisenberg_blur` for a third Bekenstein (40.1),
+trading Maxwell's Demon for a cheaper body (39.1). The deck's cheap engine is load-bearing, and there is
+no composition left that gains anything.
+
+**Planck Entropy is not a composition problem at all.** Four shapes — 18 Fields, 17, 14 with a cheaper
+curve, and a body swap — measured 31.7, 31.7, 31.6 and 31.7 against an original 34.4. Every change made
+it slightly worse than doing nothing, which is the signature of a deck whose *cards* are under-rate
+rather than mis-assembled: `heat_death` is a 4-cost 2/6, `vacuum_eruption` a 2-cost 3/1, and the entropy
+keyword taxes its own Coherence. Closing its 11-point gap needs stat or cost changes to base cards, which
+the additive rule forbids. **That is the one item in this document I cannot fix without an explicit
+decision.**
+
+Pool effect: mean 46.0 → 46.4, and the base decks are now 44.3 / 45.4 / 47.9 / 33.4 instead of
+34.4 / 34.5 / 36.2 / 45.3. The band count went from 24 to 23, because strengthening four decks took
+points from everyone: Causal Sets (45.8 → 44.9) and Cosmic Strings (45.5 → 44.7) slipped out by a few
+tenths. That is the third time this roster has demonstrated the same point — it is a fixed pot, and
+every pass trades one near-miss for another.
