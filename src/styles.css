@@ -2447,3 +2447,53 @@ a:focus-visible,
   .hand { height: calc(var(--hand-h) + 6px); padding: 0 6px 2px; }
   .hand-cards { padding-top: 4px; }
 }
+
+/* ── deck select on a short screen ──────────────────────────────────────────
+   27 decks in a vertical grid inside a 327px modal meant one visible row and a
+   thumbnail of the second: choosing a deck became a scroll hunt before every
+   duel. Below 560px tall the list becomes one horizontal strip, the same shape
+   the codex filters use, so every deck is one swipe away and the Begin button
+   is always on screen.
+   ────────────────────────────────────────────────────────────────────────── */
+
+@media (max-height: 560px) {
+  .modal { max-height: calc(100dvh - 14px); padding: 12px 14px; }
+  .modal-head { margin-bottom: 8px; }
+  .modal h2 { font-size: 17px; }
+  .modal .eyebrow { font-size: 8.5px; }
+  .deck-list {
+    display: flex; flex-wrap: nowrap; gap: 8px;
+    overflow-x: auto; overflow-y: hidden; padding: 2px 2px 8px;
+    scrollbar-width: none; -ms-overflow-style: none;
+  }
+  .deck-list::-webkit-scrollbar { display: none; }
+  .deck-card { flex: 0 0 224px; gap: 9px; padding: 8px 10px; border-radius: 10px; }
+  .deck-name { font-size: 12px; }
+  .deck-blurb { font-size: 10.5px; line-height: 1.35; }
+  .modal-actions { margin-top: 8px; padding: 8px 0 0; }
+  .diff-row { gap: 6px; }
+  .diff-chip { padding: 6px 9px; }
+  .diff-chip small { font-size: 9.5px; }
+}
+
+@media (max-height: 560px) {
+  /* The backdrop's own 24px padding was the real ceiling: a calc(100dvh - 14px)
+     modal hung past it and the Begin button sat below the fold. */
+  .modal { max-height: calc(100dvh - 34px); }
+  .deck-card { padding: 6px 9px; }
+  .deck-blurb {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .deck-list { max-height: 76px; }
+}
+
+@media (max-height: 560px) {
+  /* On a 390px screen the three difficulty blurbs cost 24px and every deck row
+     already prints its own one-liner; the chips keep their names. */
+  .diff-chip { padding: 7px 10px; }
+  .diff-chip small { display: none; }
+  .modal .eyebrow { margin: 8px 0 6px !important; }
+  .modal-actions { background: linear-gradient(180deg, #0a0d1600, #0a0d16 40%); position: sticky; bottom: -12px; }
+  .modal { padding-bottom: 8px; }
+}
