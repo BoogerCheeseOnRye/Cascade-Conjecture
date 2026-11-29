@@ -311,8 +311,8 @@ export const DECKS: Deck[] = [
     blurb: 'The cheapest bodies in the game, each one on a countdown. Hold the clock still with one steady card, or spend them fast.',
     field: 'Quantum',
     cards: {
-      field_quantum: 12,
-      field_planck: 4,
+      field_quantum: 13,
+      field_planck: 5,
       ff_bubble: 3,
       ff_ripple: 2,
       ff_fluctuation: 3,
@@ -326,8 +326,8 @@ export const DECKS: Deck[] = [
       ff_thm_steady: 1,
       ff_eq_pair: 1,
       ff_eq_annihilate: 1,
-      ff_eq_resonance: 1,
-      ff_eq_damping: 1,
+      ff_eq_resonance: 0,
+      ff_eq_damping: 0,
     },
   },
   {

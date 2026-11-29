@@ -1796,42 +1796,40 @@ minutes of compute and has not been run.
 
 ### The full roster sweep, 27 decks, 2080 games each
 
-Every deck against every other deck, 40 seeds, both seats. Set 25 is included, so the pool is
-90,480 games and each deck plays 26 opponents.
+Every deck against every other deck, 40 seeds, both seats. Re-run after the Foam Fluctuations and
+Modal HoTT retune, so every number below is from the same pool.
 
 | Deck | Rate | Deck | Rate |
 | --- | --- | --- | --- |
-| Error Correction | 51.9% | Tensor Networks | 46.2% |
-| Black Hole Information | 50.8% | Supersymmetry Break | 45.9% |
-| Emergent Life | 50.7% | Asymptotic Safety | 45.8% |
-| Spin Foam | 50.1% | Causal Dynamics | 45.0% |
-| Quantum Darwinism | 50.1% | String Landscape | 44.6% |
-| Cartan Completion | 49.9% | Foam Fluctuations | 43.9% |
-| Renormalization | 49.9% | Modal HoTT | 43.9% |
-| Landscape Decay | 48.9% | Causal Sets | 43.0% |
-| Cosmic Strings | 48.2% | Loop Quantum Gravity | 42.6% |
-| Quantum Foam | 47.4% | Brane Worlds | 42.1% |
-| Cartan Geometry | 47.0% | Arithmetic Order | 37.8% |
-| Supersymmetry Restoration | 46.9% | Holographic Boundary | 36.8% |
-| Twistor Theory | 46.7% | Planck Entropy | 36.3% |
-| Modal Type Theory | 46.3% | |  |
+| Modal HoTT | 53.9% | Modal Type Theory | 46.3% |
+| Error Correction | 51.6% | Cartan Geometry | 46.2% |
+| Black Hole Information | 51.0% | Tensor Networks | 45.7% |
+| Emergent Life | 50.2% | Supersymmetry Break | 45.1% |
+| Quantum Darwinism | 50.0% | Asymptotic Safety | 45.0% |
+| Renormalization | 49.9% | Causal Dynamics | 44.5% |
+| Spin Foam | 49.6% | String Landscape | 44.1% |
+| Cartan Completion | 49.5% | Causal Sets | 42.5% |
+| Landscape Decay | 48.3% | Loop Quantum Gravity | 42.1% |
+| Cosmic Strings | 47.8% | Brane Worlds | 41.3% |
+| Quantum Foam | 47.1% | Arithmetic Order | 37.9% |
+| Foam Fluctuations | 46.5% | Holographic Boundary | 36.4% |
+| Supersymmetry Restoration | 46.4% | Planck Entropy | 35.9% |
+| Twistor Theory | 46.3% | | |
 
-Twenty-seven decks now average **45.9%**; **18 of 27 sit inside 45–55%**. The five
-decks added in this run of work (Quantum Darwinism, Black Hole Information, Cartan Completion,
-Renormalization, Cosmic Strings) all land between 48.2% and 50.8%, which is the tightest cluster on
-the roster — later sets are easier to balance only because they are measured against more opponents.
-
-Adding a 27th deck moved the existing numbers by less than a point each (Error Correction 51.5 →
-51.9, Black Hole Information 50.4 → 50.8, Planck Entropy 36.1 → 36.3), which is what a settled pool
-looks like: one more opponent changes each deck's schedule by 1/26th and its rate hardly at all.
+Twenty-seven decks average **46.0%**; **19 of 27 sit inside 45–55%**. The remaining eight are
+three base decks (Planck Entropy 35.9, Holographic Boundary 36.4, Arithmetic Order 37.9) and five
+early expansions (Brane Worlds 41.3, Loop Quantum Gravity 42.1, Causal Sets 42.5, String Landscape
+44.1, Causal Dynamics 44.5) — every one of them tuned against a pool of five to ten decks. The five
+newest decks (Quantum Darwinism 50.0, Black Hole Information 51.0, Cartan Completion 49.5,
+Renormalization 49.9, Cosmic Strings 47.8) sit in a 3.2-point band.
 
 ### The pool mean is not 50, and the reason is the seat
 
-The first version of this table looked broken: its 27 rates averaged 45.9%, and in a zero-sum game
+The first version of this table looked broken: its 27 rates averaged 46.0%, and in a zero-sum game
 they should average 50. Adding up "wins" across decks double-counts nothing, but it also does not
 count each game twice — a game where deck A loses to B is not the same *game* as the mirror with the
 seats swapped, because the harness offsets the seed by the seat (`s × 7919 + seat`). So the mean is
-not an invariant, and the 45.9% is not evidence of a bug.
+not an invariant, and the 46.0% is not evidence of a bug.
 
 What *is* evidence: **a deck against itself, 200 seeds per deck, three decks, 1200 games — seat one
 wins 55.3%.** That is 3.6σ from even, on identical decklists, so the second seat has a real edge in
@@ -1857,33 +1855,33 @@ of through a swapped copy of the state.
 
 Every set was measured against the decks that existed when it shipped. Those numbers are still in
 their own sections above, and they are still true *of that pool*. In today's 26-opponent pool the
-same 23 decks average **47.0%**, down from the **50.6%** they averaged when shipped:
+same 23 decks average **47.1%**, down from the **50.6%** they averaged when shipped:
 
 | Set | Shipped | Today | Δ |
 | --- | --- | --- | --- |
-| Brane Worlds | 54.2% | 42.1% | −12.1 |
-| String Landscape | 53.8% | 44.6% | −9.2 |
-| Loop Quantum Gravity | 52.3% | 42.6% | −9.7 |
-| Twistor Theory | 54.6% | 46.7% | −7.9 |
-| Supersymmetry Break | 51.9% | 45.9% | −6.0 |
-| Foam Fluctuations | 48.5% | 43.9% | −4.6 |
-| Causal Sets | 49.2% | 43.0% | −6.2 |
-| Modal HoTT | 50.6% | 43.9% | −6.7 |
-| Asymptotic Safety | 51.4% | 45.8% | −5.6 |
-| Causal Dynamics | 48.2% | 45.0% | −3.2 |
+| Brane Worlds | 54.2% | 41.3% | −12.9 |
+| String Landscape | 53.8% | 44.1% | −9.7 |
+| Loop Quantum Gravity | 52.3% | 42.1% | −10.2 |
+| Twistor Theory | 54.6% | 46.3% | −8.3 |
+| Supersymmetry Break | 51.9% | 45.1% | −6.8 |
+| Foam Fluctuations | 48.5% | 46.5% | −2.0 |
+| Causal Sets | 49.2% | 42.5% | −6.7 |
+| Modal HoTT | 50.6% | 53.9% | +3.3 |
+| Asymptotic Safety | 51.4% | 45.0% | −6.4 |
+| Causal Dynamics | 48.2% | 44.5% | −3.7 |
 | Modal Type Theory | 49.3% | 46.3% | −3.0 |
-| Supersymmetry Restoration | 49.3% | 46.9% | −2.4 |
-| Tensor Networks | 49.4% | 46.2% | −3.2 |
-| Spin Foam | 53.2% | 50.1% | −3.1 |
-| Error Correction | 54.7% | 51.9% | −2.8 |
-| Landscape Decay | 49.4% | 48.9% | −0.5 |
-| Emergent Life | 50.8% | 50.7% | −0.1 |
-| Quantum Darwinism | 51.2% | 50.1% | −1.1 |
-| Black Hole Information | 51.5% | 50.8% | −0.7 |
-| Cartan Completion | 50.4% | 49.9% | −0.5 |
-| Cartan Geometry | 46.1% | 47.0% | +0.9 |
+| Supersymmetry Restoration | 49.3% | 46.4% | −2.9 |
+| Tensor Networks | 49.4% | 45.7% | −3.7 |
+| Spin Foam | 53.2% | 49.6% | −3.6 |
+| Error Correction | 54.7% | 51.6% | −3.1 |
+| Landscape Decay | 49.4% | 48.3% | −1.1 |
+| Emergent Life | 50.8% | 50.2% | −0.6 |
+| Quantum Darwinism | 51.2% | 50.0% | −1.2 |
+| Black Hole Information | 51.5% | 51.0% | −0.5 |
+| Cartan Completion | 50.4% | 49.5% | −0.9 |
+| Cartan Geometry | 46.1% | 46.2% | +0.1 |
 | Renormalization | 46.3% | 49.9% | +3.6 |
-| Cosmic Strings | 48.2% | 48.2% | ±0.0 |
+| Cosmic Strings | 48.2% | 47.8% | −0.4 |
 
 The pattern is not decay, it is **pool growth**. The sets that fall hardest are the early ones
 (Brane Worlds, String Landscape, LQG, Twistor), which were tuned against four base decks and now
@@ -1948,3 +1946,31 @@ Two things stayed consistent through every step and are worth stating, because t
 temptation: statlines moved the deck by about eight points across two passes, and deck shape (13
 Relativity / 5 Geometry Fields) was never the problem. The delay is a mana problem, and only mana
 solved it.
+
+---
+
+## Roster retune, second pass: Foam Fluctuations and Modal HoTT
+
+Both sat at **43.9%** after the 27-deck sweep — identical rates, different causes, which made them a
+good pair to fix in one pass because the wrong fix for one would show up on the other.
+
+**Foam Fluctuations (43.9% → 46.5%).** Long games (11.9 turns) and a thin manabase: its bodies die
+on a countdown, so every Field it misses is a body that decays before it pays. The fix was deck
+shape — 16 Fields → 18 (13 Quantum, 5 Planck) by dropping two one-off Equations. That is +2.6 points,
+and the deck now sits mid-band rather than on the edge.
+
+**Modal HoTT (43.9% → 53.9%).** Shorter games (10.4) and a keyword that rewards *clustering on cost*:
+`equal: n` gives +1/+1 per other Anomaly of the same total cost. The first attempt — one more
+Arithmetic Field — made it **worse** (43.0%), which was the useful result: the deck was not short of
+mana, it was short of bodies at the same cost. Moving Symmetry, Path Composition and Application from
+3 to 2 cost put twelve cards on one rung and the rate jumped to **57.1%**, overshooting the band.
+Putting Application back to 3 landed at **53.9%**. Three card-cost lines, one measurement each.
+
+Two lessons worth keeping:
+
+1. **A delayed-value keyword and a clustering keyword need opposite fixes.** Tension (Set 25) wanted
+   its whole curve cut because it pays late; HoTT wanted cards *moved onto one cost* because its
+   payoff counts neighbours. Both are "mana", and neither would have been found by statline tuning.
+2. **The same 43.9% was two different problems.** One deck was one Field short of a plan; the other
+   was one cost-bucket short of a plan. The rate alone never says which — the turn count does: 11.9
+   meant the Foam deck was grinding, 10.4 meant the HoTT deck was being out-tempoed.
