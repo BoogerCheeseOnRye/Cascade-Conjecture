@@ -2178,3 +2178,60 @@ cards' bottom 6px — bezel only, no content — are clipped.
 `◆ Card Gallery` on the splash opens `CardShowcase.tsx`: the rarity ladder, the size ladder, every card
 type, the five fields and the play states (playable, selected, dimmed). It reads the live `CARDS` array,
 so it cannot drift from the printed set — if a frame change looks wrong, it looks wrong here first.
+
+## Measuring balance
+
+The band is 45–55% AI-vs-AI, and for a long time the only way to check it was a scratch script that
+lived outside the repo. `scripts/balance.ts` replaces that: it drives the real engine (`initGame` /
+`reduce`) with the real AI (`aiNextAction`) on both seats, so a number from it is a measurement of the
+shipped rules and not of a model of them.
+
+```
+npm run balance -- --games=8                     # every deck meets every deck, both seats
+npm run balance -- --only=planck_entropy         # one deck against the whole field
+npm run balance -- --only=x --variant=v.json     # test a deck list before committing it
+```
+
+Every row carries a 95% binomial margin, because the band is narrow relative to the noise. At 40 games
+a deck's interval is about ±15 points — the whole band wide — so a deck that "looks" 42% at that sample
+has not been shown to be off it. The report separates decks *proven* outside from those whose point
+estimate is outside but whose interval still reaches the band, and states the game count needed to
+resolve 2 points (about 2,400 per deck).
+
+What it found, on the build before the Planck re-cut:
+
+| deck | games | win% | 95% interval | verdict |
+|------|-------|------|--------------|---------|
+| planck_entropy | 624 | 35.1 | 31.4–38.8 | outside |
+| brane_worlds | 156 → 624 | 62.8 → 51.3 | — | sampling luck, not a result |
+| rest of the field | 624 each | 42.9–56.6 | overlaps 50 | unproven |
+
+`brane_worlds` is the useful warning: at 6 seeds per pairing it was the only deck "proven" outside the
+band at 62.8%; at 24 seeds it measured 51.3%. A 156-game sample is one bad afternoon of deals.
+
+### The Planck re-cut
+
+Isolating the deck (`--only`) and testing lists against the same opponents:
+
+| list | change | win% (624 games) |
+|------|--------|------------------|
+| shipped | — | 35.6 ± 3.8 |
+| A | −2 Burst, −1 Harbinger, +2 Eruption, +1 Zero | 44.2 |
+| B | −3 Burst, −2 Harbinger, +2 Eruption, +3 Zero | 48.1 ± 2.8 (1,248 games) |
+| C | −3 Planck fields, +3 Zero | 32.5 |
+| D | one Harbinger kept | 45.5 |
+| I | Burst removed, both Harbingers kept | 43.9 |
+
+Two cards were the weight, and neither was the field count: **Planck-Scale Burst** pays 1 Coherence for
+2 damage (three copies is a race you lose at 26), and **Heat Death Harbinger** is a 4-cost 2/6 Defender
+that never attacks. Cutting the Bursts alone recovers ~8 points; cutting the Harbingers too reaches the
+band. The re-cut removes both and adds **Vacuum Foam Eruption** (haste 3/1, one damage on entry) and
+**Absolute Zero Elemental** (2/3, freezes the strongest enemy) — the deck keeps its Planck shell, its
+entropy spikes and the Second Law, and turns the Coherence it was paying into board presence.
+
+Field counts are not the lever: variant C, which cut three Planck fields and added bodies, measured
+*worse* than the shipped list. That is worth remembering before "fixing" a slow deck by trimming its
+mana.
+
+After the re-cut, 11,664 games at 8 seeds per pairing: no deck is provably outside 45–55%, seat 0 wins
+50.2%, no stalls, average 9.8 turns.

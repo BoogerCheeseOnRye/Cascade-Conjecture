@@ -9,6 +9,7 @@
  *
  *   node scripts/balance.mjs [--games=2] [--difficulty=standard]
  */
+import { readFileSync } from 'node:fs'
 import { DECKS } from '../src/data/decks'
 import { initGame, reduce } from '../src/engine/engine'
 import { aiNextAction, type Difficulty } from '../src/engine/ai'
@@ -20,8 +21,16 @@ const read = (name: string, fallback: string) => {
 }
 
 const GAMES_PER_DECK = Number(read('games', '2'))
+const ONLY = read('only', '')
+const VARIANT = read('variant', '')
 const DIFFICULTY = read('difficulty', 'standard') as Difficulty
 const ACTION_CAP = 8000
+
+/* A deck list is configuration, not a card: a variant is the same deck with
+   different counts, so a measurement can say whether the list is the problem. */
+function variantCards(counts: Record<string, number>): string[] {
+  return Object.entries(counts).flatMap(([id, n]) => Array.from({ length: n }, () => id))
+}
 
 interface Result {
   deck: string
@@ -32,10 +41,20 @@ interface Result {
   actions: number
 }
 
+const OVERRIDE: Record<string, string[]> = {}
+if (VARIANT) {
+  const raw = JSON.parse(readFileSync(VARIANT, 'utf8')) as Record<string, Record<string, number>>
+  for (const [deck, counts] of Object.entries(raw)) OVERRIDE[deck] = variantCards(counts)
+}
+
 function playGame(a: string, b: string, aSeat: 0 | 1, seed: number): Result {
+  const seat0Deck = aSeat === 0 ? a : b
+  const seat1Deck = aSeat === 0 ? b : a
   const init = initGame({
-    playerDeck: aSeat === 0 ? a : b,
-    aiDeck: aSeat === 0 ? b : a,
+    playerCards: OVERRIDE[seat0Deck],
+    aiCards: OVERRIDE[seat1Deck],
+    playerDeck: seat0Deck,
+    aiDeck: seat1Deck,
     playerName: 'A',
     opponentName: 'B',
     seed,
@@ -66,14 +85,24 @@ const started = Date.now()
 // Round robin. A deck's rate must not be decided by one favourable pairing, so
 // every deck meets every other deck, in both seats, at the same seeds — and the
 // result is attributed to the deck that is being measured, not to the pairing.
-for (let i = 0; i < DECKS.length; i++) {
-  for (let j = i + 1; j < DECKS.length; j++) {
-    const a = DECKS[i].id
+const measured = ONLY ? DECKS.filter((d) => d.id === ONLY) : DECKS
+if (ONLY && measured.length === 0) throw new Error(`unknown deck ${ONLY}`)
+for (let i = 0; i < measured.length; i++) {
+  for (let j = 0; j < DECKS.length; j++) {
+    if (ONLY && DECKS[j].id === ONLY) continue
+    const a = measured[i].id
     const b = DECKS[j].id
     for (let g = 0; g < GAMES_PER_DECK; g++) {
       const seed = 1000 + i * 7919 + j * 104729 + g
-      results.push({ ...playGame(a, b, 0, seed), deck: a })
-      results.push({ ...playGame(b, a, 0, seed), deck: b })
+      if (ONLY) {
+        // Measuring one deck: it takes both seats against every opponent, and
+        // every game counts for it.
+        results.push(playGame(a, b, 0, seed))
+        results.push(playGame(a, b, 1, seed))
+      } else {
+        results.push({ ...playGame(a, b, 0, seed), deck: a })
+        results.push({ ...playGame(b, a, 0, seed), deck: b })
+      }
     }
   }
 }
