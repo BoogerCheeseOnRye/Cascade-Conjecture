@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import Menu from './components/Menu'
 import Codex from './components/Codex'
 import Packs from './components/Packs'
+import CardShowcase from './components/CardShowcase'
 import Draft from './components/Draft'
 import Game from './components/Game'
 import HowToPlay from './components/HowToPlay'
@@ -15,7 +16,7 @@ import { loadReplay } from './lib/replay'
 import './styles.css'
 
 export default function App() {
-  const [screen, setScreen] = useState<'menu' | 'codex' | 'draft' | 'packs'>('menu')
+  const [screen, setScreen] = useState<'menu' | 'codex' | 'draft' | 'packs' | 'showcase'>('menu')
   const [config, setConfig] = useState<GameConfig | null>(null)
   const [run, setRun] = useState<RunState | null>(null)
   const [howto, setHowto] = useState(false)
@@ -100,6 +101,8 @@ export default function App() {
         <Codex onBack={() => setScreen('menu')} />
       ) : screen === 'packs' ? (
         <Packs onBack={() => setScreen('menu')} />
+      ) : screen === 'showcase' ? (
+        <CardShowcase onBack={() => setScreen('menu')} />
       ) : screen === 'draft' ? (
         <Draft
           onStart={(cfg) => {
@@ -115,6 +118,7 @@ export default function App() {
           onCodex={() => setScreen('codex')}
           onDraft={() => setScreen('draft')}
           onPacks={() => setScreen('packs')}
+          onShowcase={() => setScreen('showcase')}
           onHowTo={() => setHowto(true)}
         />
       )}

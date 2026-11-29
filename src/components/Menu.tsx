@@ -15,6 +15,7 @@ export default function Menu({
   onCodex,
   onDraft,
   onPacks,
+  onShowcase,
   onHowTo,
 }: {
   onStart: (config: GameConfig) => void
@@ -22,6 +23,7 @@ export default function Menu({
   onCodex: () => void
   onDraft: () => void
   onPacks: () => void
+  onShowcase: () => void
   onHowTo: () => void
 }) {
   const stats = useMemo(() => loadStats(), [])
@@ -187,6 +189,9 @@ export default function Menu({
             </button>
             <button className="ghost-btn" onClick={onHowTo}>
               ? How to Play
+            </button>
+            <button className="ghost-btn" onClick={onShowcase}>
+              ◆ Card Gallery
             </button>
           </div>
 

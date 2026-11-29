@@ -13,6 +13,15 @@ const SIZE_CLASS: Record<Size, string> = {
   xl: 'card lg',
 }
 
+/** A stable collector number, the way a printed set does it: derived from the
+ *  card id, so the same card always shows the same number in the codex, the
+ *  gallery and a screenshot. */
+function collectorNo(id: string): string {
+  let h = 0
+  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 9973
+  return String(1 + (h % 299)).padStart(3, '0')
+}
+
 function costPips(cost: Cost) {
   const out: { key: string; sym: string; color: string }[] = []
   for (const [field, amount] of Object.entries(cost)) {
@@ -89,6 +98,7 @@ function CardFaceImpl({
         .filter(Boolean)
         .join(' ')}
       style={{ ['--card-color' as string]: meta.color }}
+      data-rarity={card.rarity}
       onClick={onClick}
       onMouseEnter={onHover ? () => onHover(card) : undefined}
       onMouseLeave={onLeave}
@@ -103,11 +113,12 @@ function CardFaceImpl({
         }
       }}
     >
+      <div className="card-frame">
       <div className="card-top">
         <span className="card-name">{card.name}</span>
         <span className="card-cost">
           {pips.map((p) => (
-            <span key={p.key} className="cost-pip" style={{ color: p.color }}>
+            <span key={p.key} className="cost-pip" style={{ ['--pip' as string]: p.color }}>
               {p.sym}
             </span>
           ))}
@@ -138,8 +149,12 @@ function CardFaceImpl({
           <span>
             {meta.symbol} {card.type === 'LabTech' ? 'Lab Tech' : card.type}
           </span>
-          <span>
+          <span className="card-type-set">
             {SET_META[card.cascade]?.sigil ?? '◇'} {SET_META[card.cascade]?.label ?? card.cascade}
+            {/* The collector number is printed where a set prints it: in the
+                type line, not tucked under the footer where the keyword row
+                and the power plaque already live. */}
+            <b className="card-collector">{collectorNo(card.id)}</b>
           </span>
         </div>
       )}
@@ -359,9 +374,9 @@ function CardFaceImpl({
         )}
       </div>
 
-      {size === 'sm' ? null : (
-        <span className="card-badge">{card.rarity[0]}</span>
-      )}
+      </div>
+
+      {size === 'sm' ? null : <span className="card-gem" data-rarity={card.rarity} aria-hidden="true" />}
     </div>
   )
 }

@@ -24,6 +24,9 @@
   --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.9);
   --font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+  /* Printed-card type: the rules box reads as ink on stock, not UI text. */
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='0.55'/></svg>");
 }
 
 * { box-sizing: border-box; }
@@ -431,112 +434,230 @@ input { font-family: inherit; }
 
 /* ── card plate ─────────────────────────────────────────────────────────── */
 
+/* A card is built the way a printed one is: a bezel, an inset art window, a
+   name plate with mana gems, a type band, a rules box and a collector footer.
+   Every edge is a light hairline over a dark one rather than a single flat
+   border — that pairing is what stops it reading as a UI panel. */
 .card {
-  position: relative; display: flex; flex-direction: column;
-  /* Size comes from variables so a short viewport can scale the whole board
-     down instead of pushing the hand off the screen. */
+  position: relative; display: block;
   width: var(--card-w, 168px); height: var(--card-h, 236px); flex: none;
-  border-radius: 12px; border: 1px solid var(--line);
-  background: linear-gradient(180deg, #121724, #0a0d15);
-  overflow: hidden;
-  transition: transform 0.18s cubic-bezier(0.2, 0.9, 0.2, 1), box-shadow 0.18s ease, border-color 0.18s ease;
-  user-select: none;
+  border-radius: calc(var(--card-w, 168px) * 0.062);
+  background: #03050a;
+  box-shadow:
+    0 0 0 1px #000,
+    0 16px 34px -20px #000,
+    0 2px 6px -3px #000d;
+  overflow: hidden; isolation: isolate; user-select: none;
+  transition: transform 0.18s cubic-bezier(0.2, 0.9, 0.2, 1), box-shadow 0.18s ease;
 }
-/* One cheap inner tint instead of two gradient pseudo-elements: the old shine
-   and inset-glow pair cost ~11 fps while scrolling the codex. */
-.card::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 3;
-  border-radius: inherit;
-  outline: 1px solid color-mix(in srgb, var(--card-color) 24%, transparent);
-  outline-offset: -1px;
+
+.card-frame {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  border-radius: inherit; padding: 3.4%;
+  background:
+    linear-gradient(168deg,
+      color-mix(in srgb, var(--card-color) 30%, #161d2a) 0%,
+      #0e1320 24%, #080b13 58%, #04060b 100%);
+  box-shadow:
+    inset 0 1px 0 #ffffff33,
+    inset 0 0 0 1px #000000a8,
+    inset 0 -14px 26px -18px color-mix(in srgb, var(--card-color) 55%, transparent);
+}
+/* Filigree: a hairline inside the bezel, lit from the top-left. */
+.card-frame::before {
+  content: ''; position: absolute; inset: 2.1%; pointer-events: none; z-index: 4;
+  border-radius: calc(var(--card-w, 168px) * 0.04);
+  border: 1px solid #ffffff16;
+  border-bottom-color: #00000070; border-right-color: #00000059;
+  box-shadow: inset 0 0 20px -12px #000;
+}
+/* Printed stock grain: one static texture, no per-frame paint. */
+.card-frame::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 5;
+  border-radius: inherit; opacity: 0.045; mix-blend-mode: overlay;
+  background-image: var(--grain);
 }
 
 .card.sm { width: 84px; height: 118px; border-radius: 8px; }
 .card.md { width: 112px; height: 158px; border-radius: 10px; }
 .card.lg { width: 208px; height: 292px; }
 
-.card-top {
-  display: flex; align-items: center; gap: 5px;
-  padding: 6px 7px 4px; background: #07091199; z-index: 1;
-}
-.card.sm .card-top { padding: 3px 4px 2px; }
-.card-name {
-  font-weight: 800; font-size: 9.5px; line-height: 1.14; letter-spacing: 0.01em;
-  flex: 1; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-}
-.card.md .card-name { font-size: 8.6px; }
-.card.sm .card-name { font-size: 6.6px; -webkit-line-clamp: 2; }
-.card.lg .card-name { font-size: 12.5px; }
+/* ── name plate ─────────────────────────────────────────────────────────── */
 
-.card-cost { display: flex; gap: 2px; flex-wrap: wrap; justify-content: flex-end; max-width: 52%; }
+.card-top {
+  position: relative; z-index: 3;
+  display: flex; align-items: center; gap: 5px;
+  padding: 3.2% 3.4% 2.8%;
+  border-radius: 2px 2px 0 0;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--card-color) 24%, #131a27), #080b12 94%);
+  box-shadow:
+    inset 0 1px 0 #ffffff2e,
+    inset 0 -1px 0 #000000b8,
+    0 1px 0 #00000070;
+}
+.card-name {
+  flex: 1; min-width: 0;
+  font-weight: 800; font-size: 9.4px; line-height: 1.1;
+  letter-spacing: 0.035em; text-transform: uppercase;
+  color: #f2f5ff;
+  text-shadow: 0 1px 0 #000, 0 0 12px #0008;
+  overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.card.md .card-name { font-size: 8.4px; letter-spacing: 0.025em; }
+.card.sm .card-name { font-size: 6.4px; -webkit-line-clamp: 2; }
+.card.lg .card-name { font-size: 12.4px; letter-spacing: 0.05em; }
+
+.card-cost { display: flex; gap: 2.5px; flex-wrap: wrap; justify-content: flex-end; max-width: 54%; }
+/* Mana gems: a specular highlight top-left, a dark rim, and the field colour
+   as the stone rather than a flat pill. */
 .cost-pip {
   width: 13px; height: 13px; border-radius: 50%;
-  display: grid; place-items: center; font-size: 7.5px; font-weight: 800;
-  font-family: var(--mono); border: 1px solid currentColor;
-  background: color-mix(in srgb, currentColor 16%, transparent);
+  display: grid; place-items: center;
+  font-family: var(--mono); font-size: 7px; font-weight: 800; color: #fff;
+  text-shadow: 0 1px 1px #000c;
+  background:
+    radial-gradient(circle at 32% 26%,
+      #ffffffdd 0%,
+      color-mix(in srgb, var(--pip, #9aa4bd) 78%, #fff) 28%,
+      color-mix(in srgb, var(--pip, #9aa4bd) 82%, #000) 72%,
+      #05070c 100%);
+  box-shadow:
+    inset 0 0 0 1px #ffffff30,
+    inset 0 -2px 3px -1px #000000a8,
+    0 1px 2px #000;
 }
-.card.sm .cost-pip { width: 9px; height: 9px; font-size: 5.5px; }
-.card.lg .cost-pip { width: 16px; height: 16px; font-size: 9px; }
+.card.sm .cost-pip { width: 9px; height: 9px; font-size: 5.2px; }
+.card.lg .cost-pip { width: 16px; height: 16px; font-size: 8.6px; }
+
+/* ── art window ─────────────────────────────────────────────────────────── */
 
 .card-art {
-  position: relative; flex: 1; min-height: 0; overflow: hidden;
-  background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--card-color) 20%, transparent), transparent 72%), #06080f;
+  position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden;
+  margin: 1.6% 0 0;
+  background: radial-gradient(ellipse at 50% 38%, color-mix(in srgb, var(--card-color) 18%, transparent), transparent 74%), #04060b;
+  box-shadow:
+    inset 0 0 0 1px #000,
+    inset 0 0 0 2px #ffffff10,
+    inset 0 0 16px -2px #000,
+    0 0 0 1px #0000008c;
 }
 .conj-art { width: 100%; height: 100%; display: block; }
 .card-art-fade {
   position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, transparent 55%, #06080fdd 100%);
+  background: linear-gradient(180deg, #04060b33 0%, transparent 22%, transparent 62%, #04060be0 100%);
 }
+.count-badge, .proof-badge { z-index: 6; }
+
+/* ── type band and rules box ────────────────────────────────────────────── */
 
 .card-type {
   display: flex; align-items: center; justify-content: space-between; gap: 4px;
-  padding: 3px 7px; background: #070911dd; z-index: 1;
-  font-size: 6.8px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute);
-  border-top: 1px solid color-mix(in srgb, var(--card-color) 22%, transparent);
+  margin-top: 1.4%; padding: 2.2% 3.2%;
+  font-family: var(--serif); font-style: italic;
+  font-size: 7.2px; letter-spacing: 0.03em; color: #d3dbee;
+  background: linear-gradient(180deg, #1a2131 0%, #0d1220 100%);
+  box-shadow:
+    inset 0 1px 0 #ffffff1f,
+    inset 0 -1px 0 #000000a8;
 }
-.card.type-equation .card-type, .card.type-theorem .card-type { color: #c9b8ff; }
+.card.type-equation .card-type,
+.card.type-theorem .card-type { color: #d8c9ff; }
 .card.sm .card-type { display: none; }
 
 .card-text {
-  padding: 4px 7px 5px; font-size: 7.4px; line-height: 1.32; color: #c8d0e4;
-  background: #080b13f2; z-index: 1;
+  margin-top: 1px; padding: 2.6% 3.4% 3%;
+  font-family: var(--serif); font-size: 7.4px; line-height: 1.34;
+  color: #dfe5f4; text-shadow: 0 1px 0 #000a;
+  background:
+    linear-gradient(180deg, #141a28 0%, #0c111c 100%);
+  box-shadow:
+    inset 0 1px 0 #ffffff1a,
+    inset 0 10px 18px -14px #000,
+    inset 0 -1px 0 #00000080;
   flex: 0 0 auto;
 }
 .card.sm .card-text { display: none; }
-.card.lg .card-text { font-size: 10px; padding: 7px 10px 8px; }
+.card.md .card-text { font-size: 6.6px; line-height: 1.3; }
+.card.lg .card-text { font-size: 10.2px; line-height: 1.38; padding: 3% 3.6% 3.4%; }
+
+/* ── footer ─────────────────────────────────────────────────────────────── */
 
 .card-bottom {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 4px 6px 5px; background: #060810f2; z-index: 1;
+  margin-top: auto; display: flex; align-items: center; gap: 4px;
+  padding: 2.6% 3.2% 2.8%;
+  background: linear-gradient(180deg, #0a0e18 0%, #04060b 100%);
+  box-shadow: inset 0 1px 0 #ffffff14;
 }
 .card-pt {
   font-family: var(--mono); font-weight: 800; font-size: 12px;
-  background: #05070d; border: 1px solid color-mix(in srgb, var(--card-color) 50%, #000);
-  border-radius: 6px; padding: 1px 6px; letter-spacing: 0.02em;
-  box-shadow: 0 0 14px -4px var(--card-color);
+  padding: 1px 7px; border-radius: 4px; letter-spacing: 0.02em;
+  color: #f4f7ff;
+  background: radial-gradient(130% 150% at 50% 0%, #223047 0%, #0a0f1a 62%, #05070c 100%);
+  box-shadow:
+    inset 0 0 0 1px #ffffff26,
+    inset 0 -3px 6px -3px #000,
+    0 1px 2px #000;
 }
-.card.sm .card-pt { font-size: 8px; padding: 0 3px; border-radius: 4px; }
-.card.lg .card-pt { font-size: 16px; padding: 2px 9px; }
-.card-pt.hurt { color: #ff8a8a; border-color: #ff4d6d88; box-shadow: 0 0 16px -4px #ff4d6d; }
-.card-pt.buffed { color: #8affc1; }
+.card.sm .card-pt { font-size: 8px; padding: 0 3px; border-radius: 3px; }
+.card.lg .card-pt { font-size: 15px; padding: 2px 10px; }
+.card-pt.hurt { color: #ffb4b4; box-shadow: inset 0 0 0 1px #ff4d6d99, 0 0 14px -4px #ff4d6d; }
+.card-pt.buffed { color: #9dffca; box-shadow: inset 0 0 0 1px #3ee08f99, 0 0 14px -4px #3ee08f; }
 
-.kw-row { display: flex; gap: 3px; flex-wrap: wrap; }
+.kw-row { display: flex; gap: 3px; flex-wrap: wrap; align-items: center; min-width: 0; }
 .kw {
   font-size: 6px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 800;
-  border-radius: 3px; padding: 1px 3px; border: 1px solid currentColor; opacity: 0.9;
+  border-radius: 3px; padding: 1px 3px; border: 1px solid currentColor; opacity: 0.92;
 }
 .card.sm .kw { font-size: 4.6px; padding: 0 2px; }
 
 .rarity-dot { width: 6px; height: 6px; border-radius: 50%; }
 
-/* Foam Fluctuations: counters still on a card, shown in the type row. */
-.flux-pip {
-  font-family: var(--mono); font-weight: 800; font-size: 9px; letter-spacing: 0.02em;
-  color: #67e8f9; background: #05262ef2; border: 1px solid #67e8f966;
-  border-radius: 5px; padding: 0 4px; margin-left: auto; margin-right: 4px;
+/* Rarity stone, set into the frame like a gem rather than a dot. */
+.card-gem {
+  position: absolute; right: 5.2%; bottom: 4.4%; z-index: 6;
+  width: 8px; height: 8px; transform: rotate(45deg); border-radius: 2px;
+  background: radial-gradient(circle at 30% 28%, #e9eef8, #8f9bb4 45%, #2a3242 100%);
+  box-shadow: 0 0 0 1px #000000b8, 0 0 6px -1px #ffffff4d;
 }
-.card.sm .flux-pip { font-size: 6px; padding: 0 2px; }
-.card.sm .rarity-dot { width: 4px; height: 4px; }
+.card-gem[data-rarity='Rare'] {
+  background: radial-gradient(circle at 30% 28%, #fff8e2, #ffc857 45%, #6f4a0d 100%);
+  box-shadow: 0 0 0 1px #000, 0 0 9px -1px #ffc85799;
+}
+.card-gem[data-rarity='Mythic'] {
+  background: radial-gradient(circle at 30% 28%, #fff0e0, #ff8a3d 45%, #5f1c08 100%);
+  box-shadow: 0 0 0 1px #000, 0 0 11px -1px #ff7a2fb3;
+}
+.card-collector {
+  position: absolute; left: 5%; bottom: 4.6%; z-index: 6;
+  font-family: var(--mono); font-size: 5.4px; letter-spacing: 0.12em; color: #66708a;
+}
+
+/* ── rarity frames ──────────────────────────────────────────────────────── */
+
+.card.rarity-common .card-frame {
+  background: linear-gradient(168deg, #2b3548 0%, #141a27 22%, #0a0e18 58%, #04060b 100%);
+}
+.card.rarity-uncommon .card-frame {
+  background: linear-gradient(168deg, #56637a 0%, #1d2534 24%, #0b101a 60%, #04060b 100%);
+}
+.card.rarity-rare .card-frame {
+  background:
+    linear-gradient(168deg, #a2823c 0%, #3a2c12 18%, #141020 52%, #06070d 100%);
+}
+.card.rarity-rare .card-frame::before { border-color: #ffd98a3d; border-bottom-color: #00000080; }
+.card.rarity-mythic .card-frame {
+  background:
+    linear-gradient(168deg, #b8622c 0%, #4a1d0e 16%, #1a1020 48%, #06070d 100%);
+}
+.card.rarity-mythic .card-frame::before {
+  border-color: #ffb06a4d; border-bottom-color: #00000080;
+  box-shadow: inset 0 0 26px -12px #ff8a3d66;
+}
+
+/* Foil-only finish for the top rarity: a slow sheen across the bezel. */
+.card.rarity-mythic .card-frame { position: relative; }
+.card.rarity-mythic .card-frame::after { opacity: 0.06; }
 
 .card.is-tapped { transform: rotate(9deg) scale(0.97); opacity: 0.72; }
 .card.is-sick { opacity: 0.86; }
@@ -1851,3 +1972,396 @@ a:focus-visible,
 @media (max-width: 1000px) {
   .packs-body { grid-template-columns: 1fr; }
 }
+
+/* ── card gallery ───────────────────────────────────────────────────────── */
+
+.showcase { background: linear-gradient(180deg, #070a12, #05060a 60%); }
+.gallery-top {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding: 14px 26px; border-bottom: 1px solid var(--line);
+  background: #080b13f2;
+}
+.gallery-eyebrow {
+  font-size: 9px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-mute);
+}
+.gallery-title { margin: 3px 0 0; font-size: 21px; font-weight: 900; letter-spacing: 0.01em; }
+.gallery-count { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--ink-mute); }
+.gallery-body { flex: 1; min-height: 0; overflow-y: auto; padding: 22px 26px 90px; }
+
+.gallery-group { margin-bottom: 36px; }
+.gallery-head h2 {
+  margin: 0; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #cfd7ea;
+}
+.gallery-head p {
+  margin: 7px 0 18px; max-width: 78ch; font-size: 12px; line-height: 1.55; color: var(--ink-mute);
+}
+.gallery-row { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+.gallery-item { margin: 0; width: 208px; flex: none; }
+.gallery-item figcaption { margin-top: 11px; display: flex; flex-direction: column; gap: 3px; }
+.gallery-item b {
+  font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #e3e9f7;
+}
+.gallery-item span { font-size: 11px; line-height: 1.5; color: var(--ink-mute); }
+
+@media (max-height: 560px) {
+  .gallery-top { padding: 8px 12px; gap: 10px; }
+  .gallery-title { font-size: 16px; }
+  .gallery-body { padding: 12px 14px 60px; }
+  .gallery-group { margin-bottom: 24px; }
+  .gallery-head p { margin: 4px 0 12px; font-size: 11px; }
+  .gallery-row { gap: 16px; }
+}
+
+/* ── card depth pass ────────────────────────────────────────────────────────
+   Each surface on a printed card catches light differently, so each one is
+   built as its own stack of static gradients rather than one flat fill:
+
+     bezel      brushed metal, lit top-left, dark toward bottom-right
+     art        glass: a specular sweep, a top sheen and a floor shadow
+     name plate raised bar with a lit top edge and a cast shadow beneath
+     rules box  recessed stock with a lit top hairline and a shadowed floor
+     footer     sunk below the bezel, darkest surface on the card
+     gems       specular dot, body gradient, rim, cast shadow
+
+   All of it is gradients and insets — no filters, no per-frame work — so a
+   board of twenty cards still paints once.
+   ────────────────────────────────────────────────────────────────────────── */
+
+.card {
+  --frame-1: #43506a;
+  --frame-2: #0a0e18;
+  --frame-glow: transparent;
+  box-shadow:
+    inset 0 1px 0 #ffffff26,
+    inset 0 -1px 0 #000000b8,
+    0 18px 34px -22px #000,
+    0 3px 10px -6px #000e;
+}
+.card.rarity-uncommon { --frame-1: #77879f; --frame-2: #0d1420; }
+.card.rarity-rare { --frame-1: #c9a04a; --frame-2: #1a1206; --frame-glow: #ffc85726; }
+.card.rarity-mythic { --frame-1: #cf7130; --frame-2: #20090a; --frame-glow: #ff8a3d33; }
+
+/* Outer glass rim: catches the light at the top-left, falls into shadow at the
+   bottom-right. Sits above the content so it reads as a coated edge. */
+.card::after {
+  content: ''; position: absolute; inset: 0; z-index: 7; pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(148deg, #ffffff2e 0%, #ffffff0d 12%, transparent 30%),
+    linear-gradient(328deg, #00000066 0%, transparent 26%);
+}
+
+.card-frame {
+  background:
+    /* brushed metal: 1px striations, one gradient */
+    repeating-linear-gradient(92deg, #ffffff0a 0 1px, transparent 1px 3px),
+    radial-gradient(120% 80% at 12% -10%, color-mix(in srgb, var(--frame-1) 70%, transparent), transparent 58%),
+    linear-gradient(168deg,
+      color-mix(in srgb, var(--card-color) 20%, var(--frame-1)) 0%,
+      color-mix(in srgb, var(--frame-1) 55%, #0b0f18) 18%,
+      var(--frame-2) 62%, #04060b 100%);
+  box-shadow:
+    inset 0 1px 0 #ffffff3d,
+    inset 1px 0 0 #ffffff14,
+    inset -1px 0 0 #000000a6,
+    inset 0 -2px 0 #000000c2,
+    inset 0 0 26px -10px var(--frame-glow),
+    inset 0 -18px 30px -22px #000;
+}
+
+/* Glass over the art window: specular sweep, top sheen, floor shadow. */
+.card-art::before {
+  content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background:
+    linear-gradient(118deg, #ffffff30 0%, #ffffff14 13%, transparent 32%, transparent 68%, #ffffff08 92%, transparent 100%),
+    radial-gradient(120% 64% at 50% -12%, #ffffff1f, transparent 62%),
+    radial-gradient(150% 90% at 50% 118%, #0000007a, transparent 58%);
+}
+
+/* Name plate: raised bar. Lit top edge, cast shadow under its lip. */
+.card-top {
+  box-shadow:
+    inset 0 1px 0 #ffffff3d,
+    inset 0 -1px 0 #000000c7,
+    0 2px 4px -2px #000000cc;
+}
+.card-top::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, #ffffff21 0%, #ffffff08 42%, transparent 72%);
+}
+
+/* Type band: a thin metal strip; slightly proud of the rules box. */
+.card-type {
+  box-shadow:
+    inset 0 1px 0 #ffffff2b,
+    inset 0 -1px 0 #000000b3,
+    0 1px 2px -1px #000;
+}
+
+/* Rules box: recessed stock. */
+.card-text {
+  background:
+    repeating-linear-gradient(90deg, #ffffff05 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #1c2333 0%, #121826 46%, #0a0f19 100%);
+  box-shadow:
+    inset 0 1px 0 #ffffff26,
+    inset 0 -1px 0 #000000a6,
+    inset 0 16px 24px -22px #000,
+    inset 0 -14px 22px -22px #000,
+    0 0 0 1px #0000005c;
+}
+
+/* Footer: the sunk channel at the bottom of the bezel. */
+.card-bottom {
+  box-shadow:
+    inset 0 1px 0 #000000b8,
+    inset 0 8px 12px -10px #000,
+    inset 0 -1px 0 #ffffff12;
+}
+
+/* Power/toughness: a small bevelled plaque, not a text pill. */
+.card-pt {
+  position: relative;
+  background:
+    linear-gradient(180deg, #2a3a53 0%, #121b2b 52%, #070b13 100%);
+  box-shadow:
+    inset 0 1px 0 #ffffff3d,
+    inset 0 -2px 3px -1px #000000cc,
+    0 1px 2px #000,
+    0 0 12px -6px var(--card-color);
+}
+.card-pt::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, #ffffff1f 0%, transparent 60%);
+}
+
+/* Rarity stones: body, rim, specular dot and a glow that spills onto the bezel. */
+.card-gem {
+  box-shadow:
+    0 0 0 1px #000000cc,
+    inset 0 1px 1px #ffffffb3,
+    inset 0 -1px 2px #000000cc,
+    0 0 7px -1px #ffffff40;
+}
+.card-gem::after {
+  content: ''; position: absolute; inset: 16% 16% 58% 58%;
+  border-radius: 50%; background: radial-gradient(circle, #ffffffdd, transparent 70%);
+}
+.card.rarity-rare .card-gem { box-shadow: 0 0 0 1px #000, inset 0 1px 1px #fff8, 0 0 10px -1px #ffc857cc; }
+.card.rarity-mythic .card-gem { box-shadow: 0 0 0 1px #000, inset 0 1px 1px #fff8, 0 0 14px -1px #ff7a2fdd; }
+
+/* Foil frame only for the top tier: a slow diagonal sheen across the bezel. */
+.card.rarity-mythic .card-frame::after {
+  opacity: 0.07;
+  background-image:
+    linear-gradient(115deg, transparent 34%, #ffd9a8 46%, transparent 58%),
+    var(--grain);
+  background-size: 220% 220%, auto;
+}
+
+/* ── card fit pass ──────────────────────────────────────────────────────────
+   The frame is a fixed-size shell, so every band inside it has to declare how
+   it yields. Without this the rules box grew past the bezel and the keyword
+   row landed on top of the footer on any card with more than one line of text.
+   ────────────────────────────────────────────────────────────────────────── */
+
+.card-frame { overflow: hidden; }
+.card-top { flex: 0 0 auto; }
+.card-art { flex: 1 1 auto; min-height: 0; }
+.card-type { flex: 0 0 auto; }
+.card-text { flex: 0 1 auto; overflow: hidden; }
+.card-bottom { flex: 0 0 auto; }
+
+/* Thumbnails: one line of name, one keyword, the plaque. Everything else is
+   illegible at 84px and was only adding clutter. */
+.card.sm .card-name { -webkit-line-clamp: 1; }
+.card.sm .kw:nth-child(n + 2) { display: none; }
+.card.sm .card-bottom { padding: 2px 3px 3px; gap: 2px; }
+
+/* Silver with a cool cast, so Uncommon separates from Common at arm's length. */
+.card.rarity-uncommon { --frame-1: #8ea3b5; --frame-2: #0b131d; }
+
+/* ── card print pass ────────────────────────────────────────────────────────
+   Two things a printed card does that a UI card usually doesn't: the power /
+   toughness plaque lives in the bottom-right corner no matter what else is in
+   the footer, and the name bar is tinted with the card's colour rather than
+   being a neutral grey strip.
+   ────────────────────────────────────────────────────────────────────────── */
+
+.card-bottom { overflow: hidden; }
+.kw-row { flex: 1 1 auto; min-width: 0; overflow: hidden; flex-wrap: nowrap; }
+.card-pt { margin-left: auto; flex: 0 0 auto; }
+.card.md .kw { font-size: 5px; padding: 0 2px; letter-spacing: 0.05em; }
+.card.sm .kw-row { display: none; }
+
+.card-top {
+  background:
+    linear-gradient(180deg, #ffffff12 0%, transparent 46%, #00000047 100%),
+    linear-gradient(96deg,
+      color-mix(in srgb, var(--card-color) 34%, #0b1018) 0%,
+      color-mix(in srgb, var(--card-color) 16%, #0a0f17) 58%,
+      #070b12 100%);
+}
+
+/* Rules text never shrinks to fit; the art window above it is the part that
+   yields. A clipped rule is a misprinted card, a shorter picture is not. */
+.card-text { flex: 0 0 auto; max-height: 46%; overflow: hidden; }
+
+/* The stone and the collector line only exist where there is room to read
+   them: at hand size they landed on top of the power plaque. */
+.card.md .card-gem, .card.md .card-collector, .card.sm .card-collector { display: none; }
+.card.sm .card-name { font-size: 5.6px; letter-spacing: 0.02em; }
+
+/* ── finish layers ──────────────────────────────────────────────────────────
+   Five passes sit over the art, cheapest first. Each is one gradient or one
+   repeating pattern, blended by the GPU, and each is added only as the rarity
+   budget allows — so the finish is a hierarchy, not a filter on everything:
+
+     foil      conic rainbow, colour-dodged, slowly rotating on tier 3
+     grating   the fine rulings that catch a light source
+     etch      engraved micro-print, the texture under the foil
+     sparkle   a static starfield of pinprick highlights
+     glare     a soft specular bloom that follows the pointer
+
+   Nothing here animates below tier 3, and nothing animates at all under
+   prefers-reduced-motion.
+   ────────────────────────────────────────────────────────────────────────── */
+
+.holo-etch {
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    48deg,
+    #ffffff12 0 0.6px,
+    #ffffff00 0.6px 2.6px
+  );
+  mix-blend-mode: soft-light;
+  opacity: 0.55;
+}
+
+.holo-sparkle {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 17% 23%, #ffffff 0 0.7px, transparent 1px),
+    radial-gradient(circle at 63% 41%, #ffffff 0 0.6px, transparent 1px),
+    radial-gradient(circle at 38% 77%, #ffffff 0 0.8px, transparent 1.1px),
+    radial-gradient(circle at 82% 66%, #ffffff 0 0.5px, transparent 0.9px);
+  background-size: 13px 11px, 17px 15px, 23px 19px, 29px 31px;
+  mix-blend-mode: color-dodge;
+  opacity: 0.2;
+  transform: translate3d(calc(var(--mx, 0) * 4%), calc(var(--my, 0) * 4%), 0);
+  transition: transform 0.18s ease-out;
+}
+
+.holo-glare {
+  position: absolute; inset: 0;
+  background: radial-gradient(
+    42% 34% at calc(50% + var(--mx, 0) * 34%) calc(46% + var(--my, 0) * 30%),
+    #ffffff4d 0%,
+    #ffffff14 42%,
+    transparent 72%
+  );
+  mix-blend-mode: screen;
+  opacity: 0.55;
+}
+
+/* ── hardware pass ──────────────────────────────────────────────────────────
+   The last pass is the small metal: the cost gems sit in a sunk well instead of
+   floating on the name bar, the art window gets a real inner bezel, and the
+   type band lifts off the rules box instead of blending into it.
+   ────────────────────────────────────────────────────────────────────────── */
+
+.card-cost {
+  gap: 2.5px; padding: 2px 3px; border-radius: 7px;
+  background: linear-gradient(180deg, #000000a6, #00000059);
+  box-shadow:
+    inset 0 1px 3px #000000d9,
+    inset 0 -1px 0 #ffffff1a,
+    0 1px 0 #ffffff0f;
+}
+.cost-pip {
+  color: #f8fbff;
+  text-shadow: 0 1px 1px #000, 0 0 3px #000c;
+  box-shadow:
+    inset 0 0 0 1px #ffffff38,
+    inset 0 2px 2px -1px #ffffffb3,
+    inset 0 -3px 5px -2px #000000cc,
+    0 0 0 1px #000000d9,
+    0 1px 2px #000c;
+}
+
+.card-art {
+  box-shadow:
+    inset 0 0 0 1px #000,
+    inset 0 0 0 2px #ffffff2e,
+    inset 0 0 16px -2px #000,
+    0 0 0 1px #ffffff17,
+    0 1px 0 #000000a6;
+}
+.card.rarity-rare .card-art { box-shadow: inset 0 0 0 1px #000, inset 0 0 0 2px #ffc8573b, inset 0 0 18px -2px #000, 0 0 0 1px #ffc85724; }
+.card.rarity-mythic .card-art { box-shadow: inset 0 0 0 1px #000, inset 0 0 0 2px #ff8a3d40, inset 0 0 20px -2px #000, 0 0 0 1px #ff8a3d2e; }
+
+.card-type { color: #dde4f4; }
+.card-type { box-shadow: inset 0 1px 0 #ffffff2e, inset 0 -1px 0 #000000b3, 0 2px 3px -2px #000; }
+
+/* Keep the header clear of the fullscreen control pinned top-right. */
+.gallery-top { padding-right: 58px; }
+
+/* ── type line & collector ──────────────────────────────────────────────────
+   The set line and the collector number share the right half of the type band,
+   the way a printed card puts its set symbol and number on the same line.
+   ────────────────────────────────────────────────────────────────────────── */
+
+.card-type { padding: 2.4% 3.4%; }
+.card-type > span:first-child { color: #eef2fb; text-shadow: 0 1px 0 #000a; }
+.card-type-set { display: inline-flex; align-items: baseline; gap: 5px; min-width: 0; }
+.card-collector {
+  position: static; inset: auto; z-index: auto;
+  font-family: var(--mono); font-size: 6px; font-style: normal; font-weight: 700;
+  letter-spacing: 0.06em; color: #8994ad;
+}
+.card-collector::before { content: '·'; margin-right: 4px; color: #5d6a85; }
+
+/* Rules stock breathes at the top edge instead of starting on the border. */
+.card-text { padding: 3.2% 3.6% 3.6%; }
+
+/* Hand-sized plaque: at 112px the corner plaque and the keyword pills were
+   fighting for the same row, so both step down a size. */
+.card.md .card-pt { font-size: 10px; padding: 1px 5px; border-radius: 3px; }
+.card.md .card-bottom { padding: 2% 2.4%; gap: 3px; }
+
+/* Hand size carries four things and no more: name, cost, picture, stats. The
+   type band and the collector line were eating the height that the art needs,
+   and at 78px wide the type line was unreadable anyway — the frame tint and
+   the field symbol on the plaque already say which field a card is. */
+.card.md .card-type { display: none; }
+.card.md .card-name { -webkit-line-clamp: 1; font-size: 7.6px; }
+.card.md .card-pt { font-size: 9.5px; padding: 1px 4px; }
+.card.md .card-bottom { padding: 3% 4%; }
+
+/* A 390px-tall phone was shrinking hand cards to 60×64, which is smaller than
+   the art window needs to read as a picture. The width is there — six cards at
+   96px is 576px on an 844px screen — so the hand can afford real cards. */
+@media (max-height: 480px) {
+  /* 132px overflowed the hand slot by 22px, so the card takes the tallest size
+     the slot actually offers: 104px, which is still 1.6x the old thumbnail. */
+  .game { --hand-w: 76px; --hand-h: 104px; }
+}
+@media (max-height: 360px) {
+  .game { --hand-w: 66px; --hand-h: 88px; }
+}
+
+/* At hand size the rules text was 6.6px on top of a 29px art window, so it was
+   neither readable nor leaving the picture room to read. The hand is for
+   choosing a card; the rules are on the board card and in the codex detail. */
+.card.md .card-text { display: none; }
+
+/* Thumbnail hardware: the cost gems were wider than the name bar at 84px and
+   spilled over the frame edge, and the name needs its second line back. */
+.card.sm .cost-pip { width: 7px; height: 7px; font-size: 4.2px; }
+.card.sm .card-cost { gap: 1px; padding: 1px 2px; border-radius: 4px; }
+.card.sm .card-name { -webkit-line-clamp: 2; font-size: 5.4px; }
+.card.sm .card-top { padding: 3% 4%; }
+
+/* A size ladder reads as a ladder when the cards stand on one baseline. */
+.gallery-row { align-items: flex-end; }
+.gallery-item figcaption { min-height: 54px; }

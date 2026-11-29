@@ -10,8 +10,8 @@ import type { CardDef } from '../types'
  * glance. Coins (LOD tiers):
  *   tier 0  flat card, no layers at all          Common, or any `sm` card
  *   tier 1  foil sheen only                     Uncommon
- *   tier 2  + diffraction grating               Rare, or Mythic at `md`
- *   tier 3  + pointer-tracked parallax, spin    Rare at `xl`, all Mythic
+ *   tier 2  + diffraction grating, etching      Rare, or Mythic at `md`
+ *   tier 3  + sparkle, glare, parallax, spin    Rare at `xl`, all Mythic
  *
  * Small sizes are held back deliberately: a hand of seven cards at `md` must
  * not pay for four blended layers each. The tier is a function of (size,
@@ -75,6 +75,9 @@ function CardShineImpl({ card, size }: { card: CardDef; size: ShineSize }) {
     >
       <span className="holo-foil" />
       {tier >= 2 && <span className="holo-grating" />}
+      {tier >= 2 && <span className="holo-etch" />}
+      {tier >= 3 && <span className="holo-sparkle" />}
+      {tier >= 3 && <span className="holo-glare" />}
     </div>
   )
 }

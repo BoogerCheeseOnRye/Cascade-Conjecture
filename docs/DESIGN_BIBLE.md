@@ -2107,3 +2107,68 @@ Pool effect: mean 46.0 → 46.4, and the base decks are now 44.3 / 45.4 / 47.9 /
 points from everyone: Causal Sets (45.8 → 44.9) and Cosmic Strings (45.5 → 44.7) slipped out by a few
 tenths. That is the third time this roster has demonstrated the same point — it is a fixed pot, and
 every pass trades one near-miss for another.
+
+## The card template
+
+A card is a physical object first and a rules reminder second, so the face is built the way a printer
+builds one: a metal bezel, a raised name bar, a recessed art window, a type line, a rules box sunk into
+the stock, and a footer channel. Nothing in the frame is a flat rectangle — each surface has its own
+light, which is what separates a card from a panel of UI.
+
+![The card gallery](card-gallery.png)
+
+### Layer stack
+
+The material pass is gradients only. No canvas, no `filter` on a per-frame path, no JS per card: a board
+of twenty cards still costs one paint each, and the holo layers are added by rarity budget, not by
+default.
+
+| Layer | Surface | What it does |
+| --- | --- | --- |
+| bezel | `.card-frame` | brushed-metal striations, lit top-left, falling to `--frame-2` at the bottom |
+| glass rim | `.card::after` | a coated edge: specular at 148°, shadow at 328° |
+| art glass | `.card-art::before` | specular sweep, top sheen and a floor shadow over the picture |
+| name bar | `.card-top` + `::after` | raised plate, lit top hairline, shadow under its lip |
+| cost well | `.card-cost` + `.cost-pip` | sunk well with faceted stones set into it |
+| rules stock | `.card-text` | recessed paper: lit top hairline, shadowed floor, 1px dark inner stroke |
+| footer | `.card-bottom` | the channel below the bezel, darkest surface on the card |
+| plaque | `.card-pt` | small bevelled metal plate in the bottom-right corner |
+| stone | `.card-gem` | rarity gem with rim, specular dot and a cast glow |
+
+### Rarity is a frame, not a rule
+
+Rarity changes the metal, the stone and the foil budget; it never changes the card. Four rungs, each one
+readable at arm's length:
+
+| Rarity | Frame | Stone | Foil |
+| --- | --- | --- | --- |
+| Common | cool steel | pale grey | none |
+| Uncommon | silver with a cool cast | pale grey | sheen only |
+| Rare | gilt, with a gold inner line on the art | gold | foil + grating + etching |
+| Mythic | copper-bronze, lit inner edge | emissive orange | full stack, pointer-tracked |
+
+### The foil stack
+
+`CardShine.tsx` budgets five passes — foil, grating, etching, sparkle, glare — across four tiers derived
+from `(rarity, size)`. Small sizes are held back on purpose: a hand of seven at `md` must not pay for
+five blended layers each. Only tier 3 (Rare at `xl`, all Mythic) tracks the pointer and rotates its
+foil; `prefers-reduced-motion` stops even that.
+
+### Sizes
+
+| Size | Use | Carries |
+| --- | --- | --- |
+| `sm` 84px | codex grid, deck lists | name, cost, art, plaque |
+| `md` 76–112px | hand | name, cost, art, plaque |
+| `lg` 168px | board, codex detail | + type line, rules text |
+| `xl` 208px | gallery, detail | + collector number, full foil |
+
+The type band and the rules text are dropped below `lg` rather than shrunk: at 76px a 6px rule is not a
+rule, it is texture, and the art needs that height more. Field colour and the plaque's field symbol
+carry the identification.
+
+### The gallery
+
+`◆ Card Gallery` on the splash opens `CardShowcase.tsx`: the rarity ladder, the size ladder, every card
+type, the five fields and the play states (playable, selected, dimmed). It reads the live `CARDS` array,
+so it cannot drift from the printed set — if a frame change looks wrong, it looks wrong here first.
