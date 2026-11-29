@@ -2664,3 +2664,16 @@ a:focus-visible,
   .hand .card .card-name,
   .zone .card .card-name { font-size: 6.8px; letter-spacing: 0.01em; -webkit-line-clamp: 2; }
 }
+
+/* The cost well was eating half the name bar at hand size: four 9px gems plus
+   their padding is 46 of a 74px card, which left room for "QUANT…". Smaller
+   stones and a third line buy the name the space it needs; the well is still the
+   top-right corner, still one gem per mana. */
+@media (max-height: 560px) {
+  .hand .card .cost-pip,
+  .zone .card .cost-pip { width: 7px; height: 7px; font-size: 4px; }
+  .hand .card .card-cost,
+  .zone .card .card-cost { gap: 1px; padding: 1px 2px; border-radius: 4px; }
+  .hand .card .card-name,
+  .zone .card .card-name { font-size: 6.4px; letter-spacing: 0; -webkit-line-clamp: 3; }
+}
