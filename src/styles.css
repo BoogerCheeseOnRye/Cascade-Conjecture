@@ -30,6 +30,11 @@
 
 html, body, #root {
   height: 100%;
+  /* 100% resolves against the layout viewport, which is taller than the visible
+     screen once browser chrome hides or the app goes fullscreen — the bottom of
+     the splash ended up below the device edge. dvh tracks what is actually on
+     screen; the 100% above is the fallback where dvh is unsupported. */
+  height: 100dvh;
   margin: 0;
 }
 
@@ -53,6 +58,7 @@ input { font-family: inherit; }
 .app {
   position: relative;
   height: 100%;
+  height: 100dvh;
   width: 100%;
   overflow: hidden;
   isolation: isolate;
@@ -107,15 +113,26 @@ input { font-family: inherit; }
 
 .menu {
   position: relative; z-index: 1;
-  height: 100%; overflow-y: auto;
-  display: flex; align-items: center; justify-content: center;
-  padding: 24px;
+  height: 100%; height: 100dvh; overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex; align-items: flex-start; justify-content: center;
+  /* Safe-area insets: in fullscreen the notch and home indicator sit over the
+     page, so the padding has to clear them on every edge. max() keeps the
+     normal spacing on devices that report no inset. */
+  padding:
+    max(18px, env(safe-area-inset-top))
+    max(20px, env(safe-area-inset-right))
+    max(18px, env(safe-area-inset-bottom))
+    max(20px, env(safe-area-inset-left));
 }
-
 .menu-inner {
   width: 100%; max-width: 1060px;
   display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: 56px; align-items: center;
+  /* auto margins centre the block when it fits and still let the top scroll
+     into reach when it does not — centring with align-items on the flex parent
+     clipped the first row off short screens with no way to scroll back to it. */
+  margin: auto 0;
 }
 
 .brand-mark {
@@ -1061,6 +1078,73 @@ input { font-family: inherit; }
   .hint { display: none; }
   .strip { flex-wrap: wrap; }
   .coherence { order: 3; max-width: none; flex-basis: 100%; }
+}
+
+/* Short viewports. A landscape phone in fullscreen is ~380px tall, and phones
+   are 700–950px wide there, so the splash must be driven by height alone: keep
+   the two columns side by side, shrink the decoration, and never let the mode
+   list run past the bottom edge. Deliberately not tied to an aspect ratio —
+   width and height are handled independently. */
+@media (max-height: 560px) {
+  .menu {
+    padding:
+      max(8px, env(safe-area-inset-top))
+      max(12px, env(safe-area-inset-right))
+      max(8px, env(safe-area-inset-bottom))
+      max(12px, env(safe-area-inset-left));
+  }
+  .menu-inner {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 20px; align-items: flex-start;
+  }
+  .brand-mark { font-size: clamp(28px, 7vh, 44px); margin: 0 0 0 -4px; }
+  .brand-title { font-size: clamp(15px, 4.2vh, 23px); letter-spacing: 0.07em; }
+  .brand-sub { display: none; }
+  /* Six modes stacked is 295px of a 390px screen; two columns turns that into
+     three rows, which is what actually makes the splash fit. */
+  .menu-modes { margin-top: 8px; gap: 5px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mode-card { padding: 7px 10px; gap: 9px; border-radius: 10px; }
+  /* The 46px icon box, not the text, was setting every row's height (62px). */
+  .mode-icon { width: 26px; height: 26px; flex-basis: 26px; border-radius: 8px; font-size: 13px; }
+  .mode-name { font-size: 12px; }
+  .mode-desc { display: none; }
+  .daily-card { padding: 7px 10px; gap: 9px; }
+  .menu-side { gap: 10px; min-height: 0; max-height: calc(100dvh - 24px); overflow-y: auto; }
+  .menu-side .panel { padding: 12px; }
+  .menu-foot { margin-top: 10px; padding-top: 8px; }
+}
+
+/* Shallow desktops and tablets in landscape: the same two-column splash, less
+   air. Still height-driven, so it holds at any aspect ratio above the phone
+   breakpoint. */
+@media (max-height: 940px) and (min-width: 981px) {
+  .menu { padding-top: max(14px, env(safe-area-inset-top)); padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+  .menu-inner { gap: 34px; }
+  .brand-mark { font-size: clamp(48px, 8vh, 72px); }
+  .brand-title { font-size: clamp(24px, 4.6vh, 36px); }
+  .brand-sub { margin-top: 10px; font-size: 13.5px; line-height: 1.5; }
+  .menu-modes { margin-top: 12px; gap: 6px; }
+  .mode-card { padding: 9px 13px; }
+  .mode-icon { width: 38px; height: 38px; flex-basis: 38px; font-size: 17px; }
+  .mode-desc { font-size: 11.5px; margin-top: 2px; }
+  .menu-side { gap: 12px; }
+  .menu-side .panel { padding: 14px; }
+  .menu-foot { margin-top: 12px; padding-top: 10px; }
+}
+
+/* Very short: a landscape phone where even the compact rows wrapped onto two
+   lines. Tighten again rather than hide anything the player needs. */
+@media (max-height: 480px) {
+  .brand-mark { font-size: 22px; }
+  .brand-title { font-size: 15px; }
+  .menu-modes { margin-top: 6px; gap: 4px; }
+  .mode-card, .daily-card { padding: 5px 8px; gap: 7px; }
+  .mode-icon { width: 22px; height: 22px; flex-basis: 22px; font-size: 11px; border-radius: 6px; }
+  .mode-name { font-size: 11px; }
+  .daily-name { font-size: 12px; }
+  .daily-meta { font-size: 10px; }
+  .ghost-btn { padding: 6px 9px; font-size: 11px; }
+  .menu-foot { margin-top: 6px; padding-top: 6px; font-size: 10px; }
 }
 
 @media (max-width: 700px) {
