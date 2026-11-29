@@ -1796,40 +1796,35 @@ minutes of compute and has not been run.
 
 ### The full roster sweep, 27 decks, 2080 games each
 
-Every deck against every other deck, 40 seeds, both seats. Re-run after the Foam Fluctuations and
-Modal HoTT retune, so every number below is from the same pool.
+Every deck against every other deck, 40 seeds, both seats. Latest run, after the five-deck re-cut.
 
 | Deck | Rate | Deck | Rate |
 | --- | --- | --- | --- |
-| Modal HoTT | 53.9% | Modal Type Theory | 46.3% |
-| Error Correction | 51.6% | Cartan Geometry | 46.2% |
-| Black Hole Information | 51.0% | Tensor Networks | 45.7% |
-| Emergent Life | 50.2% | Supersymmetry Break | 45.1% |
-| Quantum Darwinism | 50.0% | Asymptotic Safety | 45.0% |
-| Renormalization | 49.9% | Causal Dynamics | 44.5% |
-| Spin Foam | 49.6% | String Landscape | 44.1% |
-| Cartan Completion | 49.5% | Causal Sets | 42.5% |
-| Landscape Decay | 48.3% | Loop Quantum Gravity | 42.1% |
-| Cosmic Strings | 47.8% | Brane Worlds | 41.3% |
-| Quantum Foam | 47.1% | Arithmetic Order | 37.9% |
-| Foam Fluctuations | 46.5% | Holographic Boundary | 36.4% |
-| Supersymmetry Restoration | 46.4% | Planck Entropy | 35.9% |
-| Twistor Theory | 46.3% | | |
+| Causal Dynamics | 52.5% | Foam Fluctuations | 46.0% |
+| Modal HoTT | 51.7% | Quantum Foam | 45.8% |
+| String Landscape | 51.3% | Cosmic Strings | 45.6% |
+| Brane Worlds | 50.1% | Modal Type Theory | 45.5% |
+| Error Correction | 50.1% | Supersymmetry Restoration | 45.1% |
+| Black Hole Information | 50.0% | Twistor Theory | 45.0% |
+| Quantum Darwinism | 49.1% | Tensor Networks | 44.4% |
+| Emergent Life | 48.8% | Cartan Geometry | 44.0% |
+| Renormalization | 48.5% | Asymptotic Safety | 44.0% |
+| Cartan Completion | 48.2% | Supersymmetry Break | 43.8% |
+| Spin Foam | 47.6% | Arithmetic Order | 37.1% |
+| Landscape Decay | 47.4% | Holographic Boundary | 35.2% |
+| Loop Quantum Gravity | 47.3% | Planck Entropy | 35.0% |
+| Causal Sets | 46.3% | | |
 
-Twenty-seven decks average **46.0%**; **19 of 27 sit inside 45–55%**. The remaining eight are
-three base decks (Planck Entropy 35.9, Holographic Boundary 36.4, Arithmetic Order 37.9) and five
-early expansions (Brane Worlds 41.3, Loop Quantum Gravity 42.1, Causal Sets 42.5, String Landscape
-44.1, Causal Dynamics 44.5) — every one of them tuned against a pool of five to ten decks. The five
-newest decks (Quantum Darwinism 50.0, Black Hole Information 51.0, Cartan Completion 49.5,
-Renormalization 49.9, Cosmic Strings 47.8) sit in a 3.2-point band.
+Twenty-seven decks average **46.1%**; **20 of 27 sit inside 45–55%**. Outside the
+band: Tensor Networks 44.4, Cartan Geometry 44.0, Asymptotic Safety 44.0, Supersymmetry Break 43.8, Arithmetic Order 37.1, Holographic Boundary 35.2, Planck Entropy 35.0.
 
 ### The pool mean is not 50, and the reason is the seat
 
-The first version of this table looked broken: its 27 rates averaged 46.0%, and in a zero-sum game
+The first version of this table looked broken: its 27 rates averaged 46.1%, and in a zero-sum game
 they should average 50. Adding up "wins" across decks double-counts nothing, but it also does not
 count each game twice — a game where deck A loses to B is not the same *game* as the mirror with the
 seats swapped, because the harness offsets the seed by the seat (`s × 7919 + seat`). So the mean is
-not an invariant, and the 46.0% is not evidence of a bug.
+not an invariant, and the 46.1% is not evidence of a bug.
 
 What *is* evidence: **a deck against itself, 200 seeds per deck, three decks, 1200 games — seat one
 wins 55.3%.** That is 3.6σ from even, on identical decklists, so the second seat has a real edge in
@@ -1855,33 +1850,33 @@ of through a swapped copy of the state.
 
 Every set was measured against the decks that existed when it shipped. Those numbers are still in
 their own sections above, and they are still true *of that pool*. In today's 26-opponent pool the
-same 23 decks average **47.1%**, down from the **50.6%** they averaged when shipped:
+same 23 decks average **47.5%**, down from the **50.6%** they averaged when shipped:
 
 | Set | Shipped | Today | Δ |
 | --- | --- | --- | --- |
-| Brane Worlds | 54.2% | 41.3% | −12.9 |
-| String Landscape | 53.8% | 44.1% | −9.7 |
-| Loop Quantum Gravity | 52.3% | 42.1% | −10.2 |
-| Twistor Theory | 54.6% | 46.3% | −8.3 |
-| Supersymmetry Break | 51.9% | 45.1% | −6.8 |
-| Foam Fluctuations | 48.5% | 46.5% | −2.0 |
-| Causal Sets | 49.2% | 42.5% | −6.7 |
-| Modal HoTT | 50.6% | 53.9% | +3.3 |
-| Asymptotic Safety | 51.4% | 45.0% | −6.4 |
-| Causal Dynamics | 48.2% | 44.5% | −3.7 |
-| Modal Type Theory | 49.3% | 46.3% | −3.0 |
-| Supersymmetry Restoration | 49.3% | 46.4% | −2.9 |
-| Tensor Networks | 49.4% | 45.7% | −3.7 |
-| Spin Foam | 53.2% | 49.6% | −3.6 |
-| Error Correction | 54.7% | 51.6% | −3.1 |
-| Landscape Decay | 49.4% | 48.3% | −1.1 |
-| Emergent Life | 50.8% | 50.2% | −0.6 |
-| Quantum Darwinism | 51.2% | 50.0% | −1.2 |
-| Black Hole Information | 51.5% | 51.0% | −0.5 |
-| Cartan Completion | 50.4% | 49.5% | −0.9 |
-| Cartan Geometry | 46.1% | 46.2% | +0.1 |
-| Renormalization | 46.3% | 49.9% | +3.6 |
-| Cosmic Strings | 48.2% | 47.8% | −0.4 |
+| Brane Worlds | 54.2% | 50.1% | −4.1 |
+| String Landscape | 53.8% | 51.3% | −2.5 |
+| Loop Quantum Gravity | 52.3% | 47.3% | −5.0 |
+| Twistor Theory | 54.6% | 45.0% | −9.6 |
+| Supersymmetry Break | 51.9% | 43.8% | −8.1 |
+| Foam Fluctuations | 48.5% | 46.0% | −2.5 |
+| Causal Sets | 49.2% | 46.3% | −2.9 |
+| Modal HoTT | 50.6% | 51.7% | +1.1 |
+| Asymptotic Safety | 51.4% | 44.0% | −7.4 |
+| Causal Dynamics | 48.2% | 52.5% | +4.3 |
+| Modal Type Theory | 49.3% | 45.5% | −3.8 |
+| Supersymmetry Restoration | 49.3% | 45.1% | −4.2 |
+| Tensor Networks | 49.4% | 44.4% | −5.0 |
+| Spin Foam | 53.2% | 47.6% | −5.6 |
+| Error Correction | 54.7% | 50.1% | −4.6 |
+| Landscape Decay | 49.4% | 47.4% | −2.0 |
+| Emergent Life | 50.8% | 48.8% | −2.0 |
+| Quantum Darwinism | 51.2% | 49.1% | −2.1 |
+| Black Hole Information | 51.5% | 50.0% | −1.5 |
+| Cartan Completion | 50.4% | 48.2% | −2.2 |
+| Cartan Geometry | 46.1% | 44.0% | −2.1 |
+| Renormalization | 46.3% | 48.5% | +2.2 |
+| Cosmic Strings | 48.2% | 45.6% | −2.6 |
 
 The pattern is not decay, it is **pool growth**. The sets that fall hardest are the early ones
 (Brane Worlds, String Landscape, LQG, Twistor), which were tuned against four base decks and now
@@ -1974,3 +1969,63 @@ Two lessons worth keeping:
 2. **The same 43.9% was two different problems.** One deck was one Field short of a plan; the other
    was one cost-bucket short of a plan. The rate alone never says which — the turn count does: 11.9
    meant the Foam deck was grinding, 10.4 meant the HoTT deck was being out-tempoed.
+
+---
+
+## Roster re-cut, third pass: the five early expansions
+
+Five sets sat between 41.3% and 44.5% — all of them tuned in 2026 against a pool of five to ten
+decks, now facing twenty-six. The tempting diagnosis was mana: their manabases run 13–16 Fields where
+the newer decks run 17–18. Two of them proved that diagnosis, and three disproved it.
+
+| Deck | Was | First attempt | Result | Final fix | Now |
+| --- | --- | --- | --- | --- | --- |
+| String Landscape | 44.1% | 13 → 16 Fields | 51.8% | manabase | 51.3% |
+| Brane Worlds | 41.3% | 16 → 18 Fields | 42.5% | two cost lines | 50.1% |
+| Loop Quantum Gravity | 42.1% | 16 → 18 Fields | 40.2% | two cost lines, then a third | 47.3% |
+| Causal Sets | 42.5% | 16 → 18 Fields | 41.7% | two cost lines | 46.3% |
+| Causal Dynamics | 44.5% | none | — | two cost lines | 52.5% |
+
+The three that disproved it are the interesting ones. Brane Worlds, LQG and Causal Sets each gave up
+two bodies to gain two Fields and went *down or sideways* — 41.3 → 42.5, 42.1 → 40.2, 42.5 → 41.7.
+Their manabases were thin because their curves were cheap, not because they were starved: the bodies
+they traded away were worth more than the lands they bought. String Landscape was the opposite — 9
+Quantum Fields is not a curve, it is a coin flip, and three more Fields bought it 7.7 points without
+touching a single card's text.
+
+So the fix for the other three was price. Each got one or two cost lines cut on its most-played
+bodies, measured one change at a time:
+
+- **Brane Worlds** — Our Brane 3 → 2 (it is the deck's 3-of engine) and Graviton Leak 3 → 2.
+- **Loop Quantum Gravity** — Five-Valent 3 → 2, then Vertex 4 → 3 when 44.9% was still under the band.
+- **Causal Sets** — Alexandrov Interval 3 → 2 and Ordering Fraction 3 → 2.
+- **Causal Dynamics** — Null Ray 3 → 2 and Worldline 3 → 2. Its first attempt cut *five* cost lines
+  and measured **62.5%**, so three were put back; two lines is +8.6 points on this deck, five is +18.
+
+The scaling is the lesson: on a deck with several copies of a cheap body, **one cost line is worth
+about four points**, and it does not scale linearly — the same lever applied five times overshoots
+by more than double the target. Which is why every change here was measured alone, and why the
+Causal Dynamics pass is the clearest argument in this document for never batching a curve change.
+
+### What the re-cut cost the decks it did not touch
+
+Fixing five lows moved the mean and redistributed the top: four decks that were inside the band in
+the previous sweep fell out of it without a single card changing.
+
+| Deck | Before | After | Change |
+| --- | --- | --- | --- |
+| Tensor Networks | 45.7% | 44.4% | −1.3 |
+| Cartan Geometry | 46.2% | 44.0% | −2.2 |
+| Asymptotic Safety | 45.0% | 44.0% | −1.0 |
+| Supersymmetry Break | 45.1% | 43.8% | −1.3 |
+
+This is not a bug in the harness; it is what zero-sum means. Five decks gained about 5 points each,
+so 25 points of win rate had to come from the other 22 — roughly 1.1 points per deck, which is more
+than the margin those four had. Every balance pass on this roster trades one set of near-misses for
+another, and the band count can go *down* after a pass that was entirely successful deck by deck.
+
+The practical consequence, and the reason I stopped here: the roster's centre of mass is 46.1%, not
+50%, because the three base decks sit at 35.0–37.1% and contribute far less than their share. As long
+as that is true, every expansion I raise pushes a different expansion under 45. The next real gain is
+not another cost line — it is the base decks, which the additive rule puts out of scope without an
+explicit decision.

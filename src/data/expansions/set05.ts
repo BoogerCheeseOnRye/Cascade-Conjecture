@@ -12,7 +12,7 @@ const S = 'Brane Worlds'
 export const SET05: Row[] = [
   {
     id: 'brane_our_brane', name: 'Our Brane', field: 'Relativity', type: 'Anomaly',
-    cost: { Relativity: 3 }, pt: [3, 5], brane: true, cascade: S, rarity: 'Uncommon',
+    cost: { Relativity: 2 }, pt: [3, 5], brane: true, cascade: S, rarity: 'Uncommon',
     text: 'Brane — the first damage that would hit your Coherence each turn hits this instead.',
     flavor: 'Everything you have ever touched lives on this sheet.',
     art: ['brane', 2.13, 0.47, 7],
@@ -58,7 +58,7 @@ export const SET05: Row[] = [
   },
   {
     id: 'brane_graviton_leak', name: 'Graviton Leak', field: 'Relativity', type: 'Anomaly',
-    cost: { Relativity: 3 }, pt: [3, 3], brane: true, cascade: S, rarity: 'Uncommon',
+    cost: { Relativity: 2 }, pt: [3, 3], brane: true, cascade: S, rarity: 'Uncommon',
     text: 'Brane — the first damage that would hit your Coherence each turn hits this instead.',
     flavor: 'Gravity is the only thing that notices the other dimensions.',
     art: ['flow', 2.71, 0.31, 0.47],

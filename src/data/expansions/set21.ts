@@ -18,7 +18,7 @@ const S = 'Causal Dynamics'
 export const SET21: Row[] = [
   {
     id: 'cd_null_ray', name: 'Null Geodesic', field: 'Relativity', type: 'Anomaly',
-    cost: { Relativity: 3 }, pt: [2, 1], cone: 1, cascade: S, rarity: 'Common',
+    cost: { Relativity: 2 }, pt: [2, 1], cone: 1, cascade: S, rarity: 'Common',
     text: 'Cone 1 — when this arrives, deal 1 to the nearest enemy Anomaly.',
     flavor: 'Light itself, going exactly as fast as it is allowed to.',
     art: ['cone', 0.15, 3, 0.25],
@@ -54,7 +54,7 @@ export const SET21: Row[] = [
   },
   {
     id: 'cd_worldline', name: 'Worldline', field: 'Relativity', type: 'Anomaly',
-    cost: { Relativity: 3 }, pt: [2, 2], cone: 1, cascade: S, rarity: 'Common',
+    cost: { Relativity: 2 }, pt: [2, 2], cone: 1, cascade: S, rarity: 'Common',
     text: 'Cone 1 — when this arrives, deal 1 to the nearest enemy Anomaly.',
     flavor: 'A history, drawn as a single curve.',
     art: ['cone', 0.15, 7, 0.85],

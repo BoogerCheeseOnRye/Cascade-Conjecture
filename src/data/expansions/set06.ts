@@ -20,7 +20,7 @@ export const SET06: Row[] = [
   },
   {
     id: 'lqg_five_valent', name: 'Five-Valent Node', field: 'Geometry', type: 'Anomaly',
-    cost: { Geometry: 3 }, pt: [3, 4], area: 1, cascade: S, rarity: 'Uncommon',
+    cost: { Geometry: 2 }, pt: [3, 4], area: 1, cascade: S, rarity: 'Uncommon',
     text: 'When this arrives, bank 1 Area.',
     flavor: 'More edges, more surface, more room for the world.',
     art: ['graph', 5.13, 5, 0.43],
@@ -29,7 +29,7 @@ export const SET06: Row[] = [
   },
   {
     id: 'lqg_vertex', name: 'Spin-Foam Vertex', field: 'Geometry', type: 'Anomaly',
-    cost: { Geometry: 4 }, pt: [3, 4], area: 2, cascade: S, rarity: 'Rare',
+    cost: { Geometry: 3 }, pt: [3, 4], area: 2, cascade: S, rarity: 'Rare',
     text: 'When this arrives, bank 2 Area.',
     flavor: 'A history of a spin network, frozen at one move.',
     art: ['graph', 13.17, 5, 0.37],

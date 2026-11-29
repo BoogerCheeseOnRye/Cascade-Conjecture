@@ -48,7 +48,7 @@ export const SET07: Row[] = [
   },
   {
     id: 'causal_alexandrov', name: 'Alexandrov Interval', field: 'Relativity', type: 'Anomaly',
-    cost: { Relativity: 3 }, pt: [3, 4], chain: 2, cascade: S, rarity: 'Uncommon',
+    cost: { Relativity: 2 }, pt: [3, 4], chain: 2, cascade: S, rarity: 'Uncommon',
     text: 'Chain 2 — +1/+1 per earlier card this turn (max +2/+2).',
     flavor: 'The region between two events that can see each other.',
     art: ['lattice', 3, 5, 7],
@@ -112,7 +112,7 @@ export const SET07: Row[] = [
   },
   {
     id: 'causal_ordering_fraction', name: 'Ordering Fraction', field: 'Relativity', type: 'Anomaly',
-    cost: { Relativity: 3 }, pt: [3, 4], chain: 3, cascade: S, rarity: 'Rare',
+    cost: { Relativity: 2 }, pt: [3, 4], chain: 3, cascade: S, rarity: 'Rare',
     text: 'Chain 3 — +1/+1 per earlier card this turn (max +3/+3).',
     flavor: 'Count the comparable pairs and the dimension falls out.',
     art: ['spectrum', 12, 0.31, 0.47],
