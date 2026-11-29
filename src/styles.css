@@ -2554,3 +2554,56 @@ a:focus-visible,
     linear-gradient(104deg, transparent 34%, #ffe6a866 48%, transparent 64%),
     linear-gradient(180deg, #ffffff1f 0%, #ffffff08 42%, transparent 72%);
 }
+
+/* ── board pass: spend the hand's dead padding on the zones ─────────────────
+   Measured at 844x390: strips 33/33, zones 66/66, rail 42, and a hand box of
+   138px holding 100px cards — 38px of padding doing nothing while permanents
+   were drawn at 46x64. The hand box now hugs its cards and the two zones take
+   the difference, so a permanent is 56x80 on the part of the screen the player
+   reads most. A lane that outgrows the width scrolls sideways instead of
+   shrinking its cards.
+   ────────────────────────────────────────────────────────────────────────── */
+
+@media (max-height: 560px) {
+  .game { --perm-w: 56px; --perm-h: 80px; }
+  .zone { min-height: 82px; }
+  .zone-cards {
+    overflow-x: auto; justify-content: flex-start;
+    padding: 10px 6px 4px; scrollbar-width: none; -ms-overflow-style: none;
+  }
+  .zone-cards::-webkit-scrollbar { display: none; }
+  .hand { height: calc(var(--hand-h) + 4px); padding: 0 6px 2px; }
+  .hand-cards { padding-top: 0; }
+}
+
+/* Re-budget: a permanent is rotated a few degrees on the board, so its bounding
+   box is taller than its box — a 56x80 card occupies 85px, and the lane's 14px
+   padding meant the name bar and the plaque were being clipped. The zones now
+   size themselves from the card they hold, and the rail and player strips give
+   up the difference (a hint line and two pixels of avatar). */
+@media (max-height: 560px) {
+  .game { --perm-w: 52px; --perm-h: 74px; }
+  .zone { min-height: calc(var(--perm-h, 74px) + 16px); }
+  .rail { padding: 2px 8px; gap: 6px; }
+  .rail .hint { display: none; }
+  .rail .btn { padding: 3px 7px; font-size: 9.5px; }
+  .strip { padding: 1px 6px; gap: 6px; }
+  .avatar { width: 18px; height: 18px; font-size: 8.5px; border-radius: 6px; }
+  .player-name { font-size: 10px; }
+  .coh-bar { height: 10px; }
+  .coh-num { font-size: 11px; min-width: 38px; }
+  .hand { height: calc(var(--hand-h) + 2px); }
+}
+
+@media (max-height: 400px) and (max-width: 700px) {
+  .game { --perm-w: 46px; --perm-h: 66px; }
+  .zone { min-height: calc(var(--perm-h) + 16px); }
+  .rail { padding: 1px 6px; }
+  .hand { height: calc(var(--hand-h) + 2px); }
+}
+
+@media (max-height: 400px) and (max-width: 700px) {
+  /* Two pixels: the hand box was still 2px taller than its cards after the
+     board pass, which put the card edges 2px past the screen bottom. */
+  .hand { height: var(--hand-h); padding-bottom: 0; }
+}
