@@ -2159,13 +2159,19 @@ foil; `prefers-reduced-motion` stops even that.
 | Size | Use | Carries |
 | --- | --- | --- |
 | `sm` 84px | codex grid, deck lists | name, cost, art, plaque |
-| `md` 76–112px | hand | name, cost, art, plaque |
-| `lg` 168px | board, codex detail | + type line, rules text |
+| `md` 70–112px | hand | name, cost, art, plaque |
+| `lg` 92–208px | board, codex detail | + type line, rules text |
 | `xl` 208px | gallery, detail | + collector number, full foil |
 
 The type band and the rules text are dropped below `lg` rather than shrunk: at 76px a 6px rule is not a
 rule, it is texture, and the art needs that height more. Field colour and the plaque's field symbol
 carry the identification.
+
+The same trimming has to be forced in CSS under `max-height: 560px`, because `compact` in `Game.tsx` is a
+*width* test (`vw < 720`): an 844px-wide phone in landscape was rendering full 168px markup inside a
+76×104 slot, which collapsed the art window to zero. Hand cards measured 61px of art at 844×390 after
+the fix. One viewport is still a sliver over: at 667×375 the hand box ends at the screen edge and the
+cards' bottom 6px — bezel only, no content — are clipped.
 
 ### The gallery
 

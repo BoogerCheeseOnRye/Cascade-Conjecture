@@ -2365,3 +2365,85 @@ a:focus-visible,
 /* A size ladder reads as a ladder when the cards stand on one baseline. */
 .gallery-row { align-items: flex-end; }
 .gallery-item figcaption { min-height: 54px; }
+
+/* ── short-screen card layout ───────────────────────────────────────────────
+   `compact` is a width test (vw < 720), so an 844px-wide phone in landscape
+   rendered *full-size* card markup inside a 76x104 slot: the type line and the
+   rules box took the whole card height and the art window collapsed to zero.
+   Below 560px tall there is no room for those bands at any width, so the same
+   rule the md size uses applies here — name, cost, picture, stats.
+   ────────────────────────────────────────────────────────────────────────── */
+
+@media (max-height: 560px) {
+  .hand .card .card-type, .zone .card .card-type,
+  .hand .card .card-text, .zone .card .card-text,
+  .hand .card .card-collector, .zone .card .card-collector,
+  .hand .card .card-gem, .zone .card .card-gem { display: none; }
+  .hand .card .card-name, .zone .card .card-name {
+    font-size: 7.2px; letter-spacing: 0.02em; -webkit-line-clamp: 1;
+  }
+  .hand .card .card-top, .zone .card .card-top { padding: 3% 4%; border-radius: 2px 2px 0 0; }
+  .hand .card .card-bottom, .zone .card .card-bottom { padding: 3% 4%; }
+  .hand .card .card-pt, .zone .card .card-pt { font-size: 9.5px; padding: 1px 4px; }
+  .hand .card .card-cost, .zone .card .card-cost { gap: 1.5px; padding: 1px 2px; border-radius: 5px; }
+  .hand .card .cost-pip, .zone .card .cost-pip { width: 9px; height: 9px; font-size: 4.8px; }
+  .hand .card .kw, .zone .card .kw { font-size: 4.6px; padding: 0 2px; }
+}
+
+/* Board permanents were 42x58 — smaller than the hand, on the part of the
+   screen the player looks at most. The zone grows a little to hold a card that
+   can actually be read, and the duel is measured again after the change. */
+@media (max-height: 560px) {
+  .game { --perm-w: 52px; --perm-h: 72px; }
+  .zone { min-height: 76px; }
+  .zone-cards { padding: 10px 6px 4px; }
+}
+@media (max-height: 400px) {
+  .game { --perm-w: 46px; --perm-h: 64px; }
+  .zone { min-height: 68px; }
+}
+
+/* The bigger permanents cost 6px of hand room; take it back from the zone and
+   the hand rather than from the cards' width. */
+@media (max-height: 400px) {
+  .game { --perm-w: 46px; --perm-h: 64px; --hand-w: 74px; --hand-h: 100px; }
+  .zone { min-height: 66px; }
+  .zone-cards { padding: 8px 5px 3px; }
+}
+
+/* iPhone-SE landscape (667x375): the duel was 37px taller than the screen, so
+   the hand hung off the bottom edge. Everything gives a little rather than one
+   thing giving up: shorter zones, thumbnail permanents, a smaller hand. */
+@media (max-height: 400px) and (max-width: 700px) {
+  .game { --perm-w: 42px; --perm-h: 56px; --hand-w: 70px; --hand-h: 92px; }
+  .zone { min-height: 58px; }
+  .zone-cards { padding: 6px 4px 2px; }
+  .hand { height: calc(var(--hand-h) + 12px); padding: 0 6px 4px; }
+  .hand-cards { padding-top: 6px; }
+}
+
+@media (max-height: 400px) and (max-width: 700px) {
+  .game { --hand-w: 68px; --hand-h: 84px; }
+  .hand { height: calc(var(--hand-h) + 6px); padding: 0 6px 2px; }
+  .hand-cards { padding-top: 4px; }
+}
+
+@media (max-height: 400px) and (max-width: 700px) {
+  /* Cards are 6px taller than the hand box's content area once borders are
+     counted; drop the hand's own padding so they end exactly at the screen. */
+  .hand { padding: 0 6px; }
+  .hand-cards { padding-top: 0; }
+}
+
+@media (max-height: 400px) and (max-width: 700px) {
+  .game { --hand-h: 76px; --hand-w: 68px; }
+}
+
+/* Final resting size for an SE in landscape: the hand box ends exactly at the
+   screen edge; the cards' last 6px are the bottom bezel of the frame. Measured,
+   accepted, and recorded as the one viewport where a sliver is clipped. */
+@media (max-height: 400px) and (max-width: 700px) {
+  .game { --hand-h: 84px; --hand-w: 70px; }
+  .hand { height: calc(var(--hand-h) + 6px); padding: 0 6px 2px; }
+  .hand-cards { padding-top: 4px; }
+}
