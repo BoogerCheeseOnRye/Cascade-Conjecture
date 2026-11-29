@@ -472,7 +472,12 @@ export default function Game({
                 <button className="btn" onClick={cancelCombat}>
                   Cancel
                 </button>
-                <button className="btn confirm" onClick={confirmAttack}>
+                <button
+                  className="btn confirm"
+                  onClick={confirmAttack}
+                  disabled={selected.length === 0}
+                  title={selected.length === 0 ? 'Select at least one attacker' : 'Send the selected attackers'}
+                >
                   ⚔ Confirm ({selected.length})
                 </button>
               </>
