@@ -2650,8 +2650,20 @@ a:focus-visible,
    screen it landed on top of the opponent's pile counts. Reserve its corner in
    both strips rather than moving the control, which is where the thumb expects
    it. */
-@media (max-width: 760px) {
+/* The fullscreen control is pinned to the corner at every size, so the strip
+   reserves it everywhere it could collide — measured at 844x390 the ladder was
+   running 29px underneath it. */
+@media (max-width: 900px) {
   .strip { padding-right: 46px; }
+}
+
+@media (max-width: 760px) {
+  /* The Ascension ladder's numbers were the first thing to collide with the
+     fullscreen control; its five pips still read at a glance, so the count
+     steps aside and the strip keeps its air. The full reading stays in the
+     player panel. */
+  .ladder-count { display: none; }
+  .ladder { padding: 2px 6px; gap: 3px; }
 }
 
 
