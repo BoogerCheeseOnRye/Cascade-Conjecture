@@ -2529,3 +2529,28 @@ a:focus-visible,
 .mulligan-hand .card .card-name {
   font-size: 7.6px; letter-spacing: 0.015em; -webkit-line-clamp: 2;
 }
+
+/* ── final colour pass ──────────────────────────────────────────────────────
+   The art window read as near-black on every field, so a wall of cards looked
+   like a wall of grey rectangles. Two changes: the field colour sits further
+   forward inside the window, and it gathers at the floor of the picture the way
+   a printed illustration is graded, instead of sitting flat behind the line art.
+   Mythic name bars also catch the same foil as the frame.
+   ────────────────────────────────────────────────────────────────────────── */
+
+.card-art {
+  background:
+    radial-gradient(78% 62% at 50% 24%, color-mix(in srgb, var(--card-color) 26%, transparent), transparent 76%),
+    linear-gradient(180deg, transparent 58%, color-mix(in srgb, var(--card-color) 16%, transparent) 100%),
+    #05070d;
+}
+.card.rarity-mythic .card-top::after {
+  background:
+    linear-gradient(104deg, transparent 30%, #ffd9a855 46%, #ffffff22 52%, transparent 68%),
+    linear-gradient(180deg, #ffffff1f 0%, #ffffff08 42%, transparent 72%);
+}
+.card.rarity-rare .card-top::after {
+  background:
+    linear-gradient(104deg, transparent 34%, #ffe6a866 48%, transparent 64%),
+    linear-gradient(180deg, #ffffff1f 0%, #ffffff08 42%, transparent 72%);
+}
