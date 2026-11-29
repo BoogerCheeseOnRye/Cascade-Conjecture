@@ -62,7 +62,7 @@ export const SET10: Row[] = [
   },
   {
     id: 'hott_transitivity', name: 'Path Composition', field: 'Arithmetic', type: 'Anomaly',
-    cost: { Arithmetic: 2 }, pt: [3, 3], equal: 2, cascade: S, rarity: 'Uncommon',
+    cost: { Arithmetic: 3 }, pt: [3, 3], equal: 2, cascade: S, rarity: 'Uncommon',
     text: 'Equal 2 — +1/+0 for each other Anomaly you control of the same cost, up to +2/+0.',
     flavor: 'Two proofs in a row are one proof, slightly longer.',
     art: ['braid', 4, 3, -0.07],

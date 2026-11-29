@@ -48,7 +48,7 @@ export const SET16: Row[] = [
   },
   {
     id: 'tn_bond_dimension', name: 'Bond Dimension', field: 'Geometry', type: 'Anomaly',
-    cost: { Geometry: 4 }, pt: [2, 2], contract: 2, cascade: S, rarity: 'Uncommon',
+    cost: { Geometry: 4 }, pt: [2, 3], contract: 2, cascade: S, rarity: 'Uncommon',
     text: 'Contract 2 — when this arrives, absorb the non-Field card you played before it: it leaves play, this gains twice its power and toughness plus +2/+2, then you draw a card.',
     flavor: 'Double the bond and you double everything the network can hold.',
     art: ['tensor', 5, 6, 3],
@@ -66,7 +66,7 @@ export const SET16: Row[] = [
   },
   {
     id: 'tn_peps', name: 'PEPS Block', field: 'Geometry', type: 'Anomaly',
-    cost: { Geometry: 3 }, pt: [2, 3], cascade: S, rarity: 'Uncommon',
+    cost: { Geometry: 3 }, pt: [3, 3], cascade: S, rarity: 'Uncommon',
     text: 'When this arrives, your Anomalies get +1/+0.',
     play: [['buffAll', 1, 0]],
     flavor: 'A tensor per site, and the lattice does the bookkeeping.',

@@ -50,7 +50,7 @@ export const SET19: Row[] = [
   },
   {
     id: 'cg_moving_frame', name: 'Moving Frame', field: 'Geometry', type: 'Anomaly',
-    cost: { Geometry: 3 }, pt: [3, 2], holonomy: 2, cascade: S, rarity: 'Uncommon',
+    cost: { Geometry: 3 }, pt: [4, 2], holonomy: 2, cascade: S, rarity: 'Uncommon',
     text: 'Holonomy 2 — when this arrives, untap 2 of your Fields.',
     flavor: 'The basis is not fixed. That is the entire trick.',
     art: ['frame', 6, 0.2, 0.1],
@@ -77,7 +77,7 @@ export const SET19: Row[] = [
   },
   {
     id: 'cg_covariant', name: 'Covariant Derivative', field: 'Geometry', type: 'Anomaly',
-    cost: { Geometry: 3 }, pt: [3, 2], holonomy: 1, cascade: S, rarity: 'Common',
+    cost: { Geometry: 3 }, pt: [3, 3], holonomy: 1, cascade: S, rarity: 'Common',
     text: 'Holonomy 1 — when this arrives, untap 1 of your Fields.',
     flavor: 'Differentiate, then correct for the basis you just changed into.',
     art: ['frame', 4, 0.35, 0.25],

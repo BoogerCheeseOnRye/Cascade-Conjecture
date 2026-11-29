@@ -43,7 +43,7 @@ export const SET03: Row[] = [
   },
   {
     id: 'susy_photino_flash', name: 'Photino Flash', field: 'Planck', type: 'Anomaly',
-    cost: { Planck: 3 }, pt: [3, 2], keywords: ['Sharp'], cascade: S, rarity: 'Uncommon',
+    cost: { Planck: 3 }, pt: [3, 3], keywords: ['Sharp'], cascade: S, rarity: 'Uncommon',
     text: 'Sharp — +1 damage while attacking.',
     flavor: 'Dark, but it still travels at c.',
     art: ['spectrum', 7, 0.35, 0.4],
@@ -96,7 +96,7 @@ export const SET03: Row[] = [
   },
   {
     id: 'susy_bino_shadow', name: 'Bino Shadow', field: 'Quantum', type: 'Anomaly',
-    cost: { Quantum: 3 }, pt: [3, 2], keywords: ['Phase'], cascade: S, rarity: 'Uncommon',
+    cost: { Quantum: 3 }, pt: [3, 3], keywords: ['Phase'], cascade: S, rarity: 'Uncommon',
     text: 'Phase — cannot be blocked. ∞ Infinite: deal 1 to the opponent.',
     infinite: [['damagePlayer', 1, 'opponent']],
     flavor: 'The hypercharge partner of the photon, and it refuses to be seen.',

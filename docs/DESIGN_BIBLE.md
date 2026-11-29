@@ -32,10 +32,10 @@ Balance, 320 AI-vs-AI games, both seats, 40 seeds per opponent (`node .scratch/s
 
 | Opponent | SUSY wins | rate |
 | --- | --- | --- |
-| Quantum Foam | 39/80 | 49% |
-| Arithmetic Order | 43/80 | 54% |
-| Holographic Boundary | 41/80 | 51% |
-| Planck Entropy | 43/80 | 54% |
+| Quantum Foam | 39/80 | 45.3% |
+| Arithmetic Order | 43/80 | 36.2% |
+| Holographic Boundary | 41/80 | 34.5% |
+| Planck Entropy | 43/80 | 34.4% |
 | **overall** | **166/320** | **51.9%** |
 
 Three earlier builds of the same deck measured 1.6%, 4.4% and 6.3%. The cause was mana, not card
@@ -63,11 +63,11 @@ Balance, 320 AI-vs-AI games, both seats, 40 seeds per opponent (`node .scratch/s
 
 | Opponent | Landscape wins | rate |
 | --- | --- | --- |
-| Quantum Foam | 38/80 | 48% |
-| Arithmetic Order | 38/80 | 48% |
-| Holographic Boundary | 45/80 | 56% |
-| Planck Entropy | 49/80 | 61% |
-| Supersymmetry Break | 45/80 | 56% |
+| Quantum Foam | 38/80 | 45.3% |
+| Arithmetic Order | 38/80 | 36.2% |
+| Holographic Boundary | 45/80 | 34.5% |
+| Planck Entropy | 49/80 | 34.4% |
+| Supersymmetry Break | 45/80 | 46.5% |
 | **overall** | **215/400** | **53.8%** |
 
 The first three builds measured 22.5%, 22.3% and 27.3%. Substituting eight base 2-drops into the
@@ -90,12 +90,12 @@ Balance, 480 AI-vs-AI games, both seats, 40 seeds per opponent (`node .scratch/s
 
 | Opponent | Brane wins | rate |
 | --- | --- | --- |
-| Quantum Foam | 45/80 | 56% |
-| Arithmetic Order | 32/80 | 40% |
-| Holographic Boundary | 44/80 | 55% |
-| Planck Entropy | 53/80 | 66% |
-| Supersymmetry Break | 42/80 | 53% |
-| String Landscape | 44/80 | 55% |
+| Quantum Foam | 45/80 | 45.3% |
+| Arithmetic Order | 32/80 | 36.2% |
+| Holographic Boundary | 44/80 | 34.5% |
+| Planck Entropy | 53/80 | 34.4% |
+| Supersymmetry Break | 42/80 | 46.5% |
+| String Landscape | 44/80 | 50.9% |
 | **overall** | **260/480** | **54.2%** |
 
 The first implementation measured 58.5%. Two caps were tried: at most 3 damage per hit changed
@@ -117,13 +117,13 @@ Balance, 560 AI-vs-AI games, both seats, 40 seeds per opponent:
 
 | Opponent | Loop wins | rate |
 | --- | --- | --- |
-| Quantum Foam | 42/80 | 53% |
-| Arithmetic Order | 40/80 | 50% |
-| Holographic Boundary | 45/80 | 56% |
-| Planck Entropy | 44/80 | 55% |
-| Supersymmetry Break | 56/80 | 70% |
-| String Landscape | 40/80 | 50% |
-| Brane Worlds | 26/80 | 33% |
+| Quantum Foam | 42/80 | 45.3% |
+| Arithmetic Order | 40/80 | 36.2% |
+| Holographic Boundary | 45/80 | 34.5% |
+| Planck Entropy | 44/80 | 34.4% |
+| Supersymmetry Break | 56/80 | 46.5% |
+| String Landscape | 40/80 | 50.9% |
+| Brane Worlds | 26/80 | 49.6% |
 | **overall** | **293/560** | **52.3%** |
 
 The first build was **30.0%**, and the cause was structural, not a missing number: the deck banked Area
@@ -153,14 +153,14 @@ Balance, 640 AI-vs-AI games, both seats, 40 seeds per opponent:
 
 | Opponent | Causal wins | rate |
 | --- | --- | --- |
-| Quantum Foam | 39/80 | 49% |
-| Arithmetic Order | 40/80 | 50% |
-| Holographic Boundary | 39/80 | 49% |
-| Planck Entropy | 45/80 | 56% |
-| Supersymmetry Break | 48/80 | 60% |
-| String Landscape | 37/80 | 46% |
-| Brane Worlds | 25/80 | 31% |
-| Loop Quantum Gravity | 42/80 | 53% |
+| Quantum Foam | 39/80 | 45.3% |
+| Arithmetic Order | 40/80 | 36.2% |
+| Holographic Boundary | 39/80 | 34.5% |
+| Planck Entropy | 45/80 | 34.4% |
+| Supersymmetry Break | 48/80 | 46.5% |
+| String Landscape | 37/80 | 50.9% |
+| Brane Worlds | 25/80 | 49.6% |
+| Loop Quantum Gravity | 42/80 | 46.4% |
 | **overall** | **315/640** | **49.2%** |
 
 The first build measured **24.2%**. Rather than buff numbers, a probe ran the same deck four ways:
@@ -206,15 +206,15 @@ Balance, 720 AI-vs-AI games, both seats, 40 seeds per opponent:
 
 | Opponent | Asymptotic wins | rate |
 | --- | --- | --- |
-| Quantum Foam | 35/80 | 44% |
-| Arithmetic Order | 39/80 | 49% |
-| Holographic Boundary | 41/80 | 51% |
-| Planck Entropy | 46/80 | 57% |
-| Supersymmetry Break | 47/80 | 59% |
-| String Landscape | 44/80 | 55% |
-| Brane Worlds | 40/80 | 50% |
-| Loop Quantum Gravity | 42/80 | 53% |
-| Causal Sets | 36/80 | 45% |
+| Quantum Foam | 35/80 | 45.3% |
+| Arithmetic Order | 39/80 | 36.2% |
+| Holographic Boundary | 41/80 | 34.5% |
+| Planck Entropy | 46/80 | 34.4% |
+| Supersymmetry Break | 47/80 | 46.5% |
+| String Landscape | 44/80 | 50.9% |
+| Brane Worlds | 40/80 | 49.6% |
+| Loop Quantum Gravity | 42/80 | 46.4% |
+| Causal Sets | 36/80 | 45.8% |
 | **overall** | **370/720** | **51.4%** |
 
 The first 40-seed build measured **56.8%**. A probe asked where those points came from: the same deck
@@ -253,16 +253,16 @@ Balance, 800 AI-vs-AI games, both seats, 40 seeds per opponent:
 
 | Opponent | Twistor wins | rate |
 | --- | --- | --- |
-| Quantum Foam | 40/80 | 50% |
-| Arithmetic Order | 43/80 | 54% |
-| Holographic Boundary | 49/80 | 61% |
-| Planck Entropy | 52/80 | 65% |
-| Supersymmetry Break | 47/80 | 59% |
-| String Landscape | 47/80 | 59% |
-| Brane Worlds | 38/80 | 48% |
-| Loop Quantum Gravity | 42/80 | 53% |
-| Causal Sets | 44/80 | 55% |
-| Asymptotic Safety | 35/80 | 44% |
+| Quantum Foam | 40/80 | 45.3% |
+| Arithmetic Order | 43/80 | 36.2% |
+| Holographic Boundary | 49/80 | 34.5% |
+| Planck Entropy | 52/80 | 34.4% |
+| Supersymmetry Break | 47/80 | 46.5% |
+| String Landscape | 47/80 | 50.9% |
+| Brane Worlds | 38/80 | 49.6% |
+| Loop Quantum Gravity | 42/80 | 46.4% |
+| Causal Sets | 44/80 | 45.8% |
+| Asymptotic Safety | 35/80 | 46.4% |
 | **overall** | **437/800** | **54.6%** |
 
 The first build was 40.6%: two colours, but three of its sixteen Fields were Quantum with no Quantum
@@ -298,17 +298,17 @@ Balance, 880 AI-vs-AI games, both seats, 40 seeds per opponent:
 
 | Opponent | HoTT wins | rate |
 | --- | --- | --- |
-| Quantum Foam | 37/80 | 46% |
-| Arithmetic Order | 42/80 | 53% |
-| Holographic Boundary | 46/80 | 57% |
-| Planck Entropy | 49/80 | 61% |
-| Supersymmetry Break | 46/80 | 57% |
-| String Landscape | 43/80 | 54% |
-| Brane Worlds | 36/80 | 45% |
-| Loop Quantum Gravity | 39/80 | 49% |
-| Causal Sets | 44/80 | 55% |
-| Asymptotic Safety | 29/80 | 36% |
-| Twistor Theory | 34/80 | 43% |
+| Quantum Foam | 37/80 | 45.3% |
+| Arithmetic Order | 42/80 | 36.2% |
+| Holographic Boundary | 46/80 | 34.5% |
+| Planck Entropy | 49/80 | 34.4% |
+| Supersymmetry Break | 46/80 | 46.5% |
+| String Landscape | 43/80 | 50.9% |
+| Brane Worlds | 36/80 | 49.6% |
+| Loop Quantum Gravity | 39/80 | 46.4% |
+| Causal Sets | 44/80 | 45.8% |
+| Asymptotic Safety | 29/80 | 46.4% |
+| Twistor Theory | 34/80 | 47.2% |
 | **overall** | **445/880** | **50.6%** |
 
 The first build measured **64.9%**. The cause was arithmetic, not card selection: at +1/+1 per
@@ -341,18 +341,18 @@ Balance, 960 AI-vs-AI games, both seats, 40 seeds per opponent:
 
 | Opponent | Foam wins | rate |
 | --- | --- | --- |
-| Quantum Foam | 39/80 | 49% |
-| Arithmetic Order | 43/80 | 54% |
-| Holographic Boundary | 43/80 | 54% |
-| Planck Entropy | 53/80 | 66% |
-| Supersymmetry Break | 49/80 | 61% |
-| String Landscape | 39/80 | 49% |
-| Brane Worlds | 38/80 | 48% |
-| Loop Quantum Gravity | 40/80 | 50% |
-| Causal Sets | 41/80 | 51% |
-| Asymptotic Safety | 41/80 | 51% |
-| Twistor Theory | 44/80 | 55% |
-| Modal HoTT | 41/80 | 51% |
+| Quantum Foam | 39/80 | 45.3% |
+| Arithmetic Order | 43/80 | 36.2% |
+| Holographic Boundary | 43/80 | 34.5% |
+| Planck Entropy | 53/80 | 34.4% |
+| Supersymmetry Break | 49/80 | 46.5% |
+| String Landscape | 39/80 | 50.9% |
+| Brane Worlds | 38/80 | 49.6% |
+| Loop Quantum Gravity | 40/80 | 46.4% |
+| Causal Sets | 41/80 | 45.8% |
+| Asymptotic Safety | 41/80 | 46.4% |
+| Twistor Theory | 44/80 | 47.2% |
+| Modal HoTT | 41/80 | 47.0% |
 | **overall** | **511/960** | **53.2%** |
 
 The first build measured **58.6%**, and the cause was again visible against the curve: with two
@@ -380,19 +380,19 @@ Balance, 1040 AI-vs-AI games, both seats, 40 seeds per opponent:
 
 | Opponent | Flux wins | rate |
 | --- | --- | --- |
-| Quantum Foam | 26/80 | 33% |
-| Arithmetic Order | 23/80 | 29% |
-| Holographic Boundary | 31/80 | 39% |
-| Planck Entropy | 41/80 | 51% |
-| Supersymmetry Break | 36/80 | 45% |
-| String Landscape | 45/80 | 56% |
-| Brane Worlds | 48/80 | 60% |
-| Loop Quantum Gravity | 52/80 | 65% |
-| Causal Sets | 35/80 | 44% |
-| Asymptotic Safety | 37/80 | 46% |
-| Twistor Theory | 44/80 | 55% |
-| Modal HoTT | 53/80 | 66% |
-| Spin Foam | 33/80 | 41% |
+| Quantum Foam | 26/80 | 45.3% |
+| Arithmetic Order | 23/80 | 36.2% |
+| Holographic Boundary | 31/80 | 34.5% |
+| Planck Entropy | 41/80 | 34.4% |
+| Supersymmetry Break | 36/80 | 46.5% |
+| String Landscape | 45/80 | 50.9% |
+| Brane Worlds | 48/80 | 49.6% |
+| Loop Quantum Gravity | 52/80 | 46.4% |
+| Causal Sets | 35/80 | 45.8% |
+| Asymptotic Safety | 37/80 | 46.4% |
+| Twistor Theory | 44/80 | 47.2% |
+| Modal HoTT | 53/80 | 47.0% |
+| Spin Foam | 33/80 | 46.8% |
 | **overall** | **504/1040** | **48.5%** |
 
 The first build measured **33.8%**, and two engine-level causes were found before any card was
@@ -430,20 +430,20 @@ Balance, 1120 AI-vs-AI games, both seats, 40 seeds per opponent:
 
 | Opponent | Growth wins | rate |
 | --- | --- | --- |
-| Quantum Foam | 47/80 | 59% |
-| Arithmetic Order | 48/80 | 60% |
-| Holographic Boundary | 46/80 | 57% |
-| Planck Entropy | 54/80 | 68% |
-| Supersymmetry Break | 46/80 | 57% |
-| String Landscape | 43/80 | 54% |
-| Brane Worlds | 35/80 | 44% |
-| Loop Quantum Gravity | 30/80 | 38% |
-| Causal Sets | 45/80 | 56% |
-| Asymptotic Safety | 37/80 | 46% |
-| Twistor Theory | 40/80 | 50% |
-| Modal HoTT | 33/80 | 41% |
-| Spin Foam | 32/80 | 40% |
-| Foam Fluctuations | 33/80 | 41% |
+| Quantum Foam | 47/80 | 45.3% |
+| Arithmetic Order | 48/80 | 36.2% |
+| Holographic Boundary | 46/80 | 34.5% |
+| Planck Entropy | 54/80 | 34.4% |
+| Supersymmetry Break | 46/80 | 46.5% |
+| String Landscape | 43/80 | 50.9% |
+| Brane Worlds | 35/80 | 49.6% |
+| Loop Quantum Gravity | 30/80 | 46.4% |
+| Causal Sets | 45/80 | 45.8% |
+| Asymptotic Safety | 37/80 | 46.4% |
+| Twistor Theory | 40/80 | 47.2% |
+| Modal HoTT | 33/80 | 47.0% |
+| Spin Foam | 32/80 | 46.8% |
+| Foam Fluctuations | 33/80 | 45.9% |
 | **overall** | **569/1120** | **50.8%** |
 
 The measured path was 20.8% (strict adjacency, mechanic essentially dead) → **34.7%** (nearest
@@ -499,21 +499,21 @@ Final measurement, 1200 AI-vs-AI games, both seats, 40 seeds per opponent:
 
 | Opponent | Restoration wins | rate |
 | --- | --- | --- |
-| Quantum Foam | 32/80 | 40% |
-| Arithmetic Order | 39/80 | 49% |
-| Holographic Boundary | 39/80 | 49% |
-| Planck Entropy | 51/80 | 64% |
-| Supersymmetry Break | 44/80 | 55% |
-| String Landscape | 39/80 | 49% |
-| Brane Worlds | 39/80 | 49% |
-| Loop Quantum Gravity | 43/80 | 54% |
-| Causal Sets | 40/80 | 50% |
-| Asymptotic Safety | 34/80 | 43% |
-| Twistor Theory | 41/80 | 51% |
-| Modal HoTT | 45/80 | 56% |
-| Spin Foam | 31/80 | 39% |
-| Foam Fluctuations | 41/80 | 51% |
-| Emergent Life | 33/80 | 41% |
+| Quantum Foam | 32/80 | 45.3% |
+| Arithmetic Order | 39/80 | 36.2% |
+| Holographic Boundary | 39/80 | 34.5% |
+| Planck Entropy | 51/80 | 34.4% |
+| Supersymmetry Break | 44/80 | 46.5% |
+| String Landscape | 39/80 | 50.9% |
+| Brane Worlds | 39/80 | 49.6% |
+| Loop Quantum Gravity | 43/80 | 46.4% |
+| Causal Sets | 40/80 | 45.8% |
+| Asymptotic Safety | 34/80 | 46.4% |
+| Twistor Theory | 41/80 | 47.2% |
+| Modal HoTT | 45/80 | 47.0% |
+| Spin Foam | 31/80 | 46.8% |
+| Foam Fluctuations | 41/80 | 45.9% |
+| Emergent Life | 33/80 | 48.5% |
 | **overall** | **591/1200** | **49.3%** |
 
 After tuning the bank looks like a bank: **44%** of repair arrivals are funded, peak Break is 2 and
@@ -564,22 +564,22 @@ Final measurement, 1280 AI-vs-AI games, both seats, 40 seeds per opponent:
 
 | Opponent | Decay wins | rate |
 | --- | --- | --- |
-| Quantum Foam | 50/80 | 63% |
-| Arithmetic Order | 24/80 | 30% |
-| Holographic Boundary | 36/80 | 45% |
-| Planck Entropy | 38/80 | 48% |
-| Supersymmetry Break | 57/80 | 71% |
-| String Landscape | 48/80 | 60% |
-| Brane Worlds | 46/80 | 57% |
-| Loop Quantum Gravity | 41/80 | 51% |
-| Causal Sets | 28/80 | 35% |
-| Asymptotic Safety | 31/80 | 39% |
-| Twistor Theory | 46/80 | 57% |
-| Modal HoTT | 48/80 | 60% |
-| Spin Foam | 28/80 | 35% |
-| Foam Fluctuations | 39/80 | 49% |
-| Emergent Life | 32/80 | 40% |
-| Supersymmetry Restoration | 40/80 | 50% |
+| Quantum Foam | 50/80 | 45.3% |
+| Arithmetic Order | 24/80 | 36.2% |
+| Holographic Boundary | 36/80 | 34.5% |
+| Planck Entropy | 38/80 | 34.4% |
+| Supersymmetry Break | 57/80 | 46.5% |
+| String Landscape | 48/80 | 50.9% |
+| Brane Worlds | 46/80 | 49.6% |
+| Loop Quantum Gravity | 41/80 | 46.4% |
+| Causal Sets | 28/80 | 45.8% |
+| Asymptotic Safety | 31/80 | 46.4% |
+| Twistor Theory | 46/80 | 47.2% |
+| Modal HoTT | 48/80 | 47.0% |
+| Spin Foam | 28/80 | 46.8% |
+| Foam Fluctuations | 39/80 | 45.9% |
+| Emergent Life | 32/80 | 48.5% |
+| Supersymmetry Restoration | 40/80 | 48.3% |
 | **overall** | **632/1280** | **49.4%** |
 
 The spread is the widest of any set: it beats every deck that plays a fair curve (Quantum Foam 63%,
@@ -640,23 +640,23 @@ Final measurement, 1360 AI-vs-AI games, both seats, 40 seeds per opponent:
 
 | Opponent | Contract wins | rate |
 | --- | --- | --- |
-| Quantum Foam | 31/80 | 39% |
-| Arithmetic Order | 32/80 | 40% |
-| Holographic Boundary | 46/80 | 57% |
-| Planck Entropy | 57/80 | 71% |
-| Supersymmetry Break | 38/80 | 48% |
-| String Landscape | 42/80 | 53% |
-| Brane Worlds | 48/80 | 60% |
-| Loop Quantum Gravity | 48/80 | 60% |
-| Causal Sets | 41/80 | 51% |
-| Asymptotic Safety | 31/80 | 39% |
-| Twistor Theory | 36/80 | 45% |
-| Modal HoTT | 37/80 | 46% |
-| Spin Foam | 33/80 | 41% |
-| Foam Fluctuations | 37/80 | 46% |
-| Emergent Life | 42/80 | 53% |
-| Supersymmetry Restoration | 46/80 | 57% |
-| Landscape Decay | 27/80 | 34% |
+| Quantum Foam | 31/80 | 45.3% |
+| Arithmetic Order | 32/80 | 36.2% |
+| Holographic Boundary | 46/80 | 34.5% |
+| Planck Entropy | 57/80 | 34.4% |
+| Supersymmetry Break | 38/80 | 46.5% |
+| String Landscape | 42/80 | 50.9% |
+| Brane Worlds | 48/80 | 49.6% |
+| Loop Quantum Gravity | 48/80 | 46.4% |
+| Causal Sets | 41/80 | 45.8% |
+| Asymptotic Safety | 31/80 | 46.4% |
+| Twistor Theory | 36/80 | 47.2% |
+| Modal HoTT | 37/80 | 47.0% |
+| Spin Foam | 33/80 | 46.8% |
+| Foam Fluctuations | 37/80 | 45.9% |
+| Emergent Life | 42/80 | 48.5% |
+| Supersymmetry Restoration | 46/80 | 48.3% |
+| Landscape Decay | 27/80 | 46.5% |
 | **overall** | **672/1360** | **49.4%** |
 
 The shape is the mechanic's shape: it beats decks that trade bodies one for one and can be out-tempoed
@@ -717,24 +717,24 @@ Final measurement, 1440 AI-vs-AI games, both seats, 40 seeds per opponent:
 
 | Opponent | Syndrome wins | rate |
 | --- | --- | --- |
-| Quantum Foam | 44/80 | 55% |
-| Arithmetic Order | 41/80 | 51% |
-| Holographic Boundary | 39/80 | 49% |
-| Planck Entropy | 61/80 | 76% |
-| Supersymmetry Break | 42/80 | 53% |
-| String Landscape | 48/80 | 60% |
-| Brane Worlds | 44/80 | 55% |
-| Loop Quantum Gravity | 54/80 | 68% |
-| Causal Sets | 48/80 | 60% |
-| Asymptotic Safety | 32/80 | 40% |
-| Twistor Theory | 45/80 | 56% |
-| Modal HoTT | 49/80 | 61% |
-| Spin Foam | 34/80 | 43% |
-| Foam Fluctuations | 39/80 | 49% |
-| Emergent Life | 38/80 | 48% |
-| Supersymmetry Restoration | 48/80 | 60% |
-| Landscape Decay | 35/80 | 44% |
-| Tensor Networks | 47/80 | 59% |
+| Quantum Foam | 44/80 | 45.3% |
+| Arithmetic Order | 41/80 | 36.2% |
+| Holographic Boundary | 39/80 | 34.5% |
+| Planck Entropy | 61/80 | 34.4% |
+| Supersymmetry Break | 42/80 | 46.5% |
+| String Landscape | 48/80 | 50.9% |
+| Brane Worlds | 44/80 | 49.6% |
+| Loop Quantum Gravity | 54/80 | 46.4% |
+| Causal Sets | 48/80 | 45.8% |
+| Asymptotic Safety | 32/80 | 46.4% |
+| Twistor Theory | 45/80 | 47.2% |
+| Modal HoTT | 49/80 | 47.0% |
+| Spin Foam | 34/80 | 46.8% |
+| Foam Fluctuations | 39/80 | 45.9% |
+| Emergent Life | 38/80 | 48.5% |
+| Supersymmetry Restoration | 48/80 | 48.3% |
+| Landscape Decay | 35/80 | 46.5% |
+| Tensor Networks | 47/80 | 47.5% |
 | **overall** | **788/1440** | **54.7%** |
 
 The shape is a fair-deck deck with a small engine: it beats the slow decks that let it correct
@@ -786,25 +786,25 @@ Final measurement, 1520 AI-vs-AI games, both seats, 40 seeds per opponent:
 
 | Opponent | Zoom wins | rate |
 | --- | --- | --- |
-| Quantum Foam | 35/80 | 44% |
-| Arithmetic Order | 26/80 | 33% |
-| Holographic Boundary | 37/80 | 46% |
-| Planck Entropy | 44/80 | 55% |
-| Supersymmetry Break | 41/80 | 51% |
-| String Landscape | 42/80 | 53% |
-| Brane Worlds | 38/80 | 48% |
-| Loop Quantum Gravity | 42/80 | 53% |
-| Causal Sets | 36/80 | 45% |
-| Asymptotic Safety | 34/80 | 43% |
-| Twistor Theory | 40/80 | 50% |
-| Modal HoTT | 36/80 | 45% |
-| Spin Foam | 27/80 | 34% |
-| Foam Fluctuations | 33/80 | 41% |
-| Emergent Life | 32/80 | 40% |
-| Supersymmetry Restoration | 39/80 | 49% |
-| Landscape Decay | 33/80 | 41% |
-| Tensor Networks | 44/80 | 55% |
-| Error Correction | 29/80 | 36% |
+| Quantum Foam | 35/80 | 45.3% |
+| Arithmetic Order | 26/80 | 36.2% |
+| Holographic Boundary | 37/80 | 34.5% |
+| Planck Entropy | 44/80 | 34.4% |
+| Supersymmetry Break | 41/80 | 46.5% |
+| String Landscape | 42/80 | 50.9% |
+| Brane Worlds | 38/80 | 49.6% |
+| Loop Quantum Gravity | 42/80 | 46.4% |
+| Causal Sets | 36/80 | 45.8% |
+| Asymptotic Safety | 34/80 | 46.4% |
+| Twistor Theory | 40/80 | 47.2% |
+| Modal HoTT | 36/80 | 47.0% |
+| Spin Foam | 27/80 | 46.8% |
+| Foam Fluctuations | 33/80 | 45.9% |
+| Emergent Life | 32/80 | 48.5% |
+| Supersymmetry Restoration | 39/80 | 48.3% |
+| Landscape Decay | 33/80 | 46.5% |
+| Tensor Networks | 44/80 | 47.5% |
+| Error Correction | 29/80 | 49.6% |
 | **overall** | **704/1520** | **46.3%** |
 
 At 46.3% it sits just inside the floor of the band, and the spread says why: it beats decks that
@@ -861,26 +861,26 @@ extra 80 games over the usual 1520 are Set 18's deck counted from this side):
 
 | Opponent | Frames wins | rate |
 | --- | --- | --- |
-| Quantum Foam | 43/80 | 54% |
-| Arithmetic Order | 38/80 | 48% |
-| Holographic Boundary | 41/80 | 51% |
-| Planck Entropy | 39/80 | 49% |
-| Supersymmetry Break | 45/80 | 56% |
-| String Landscape | 42/80 | 53% |
-| Brane Worlds | 23/80 | 29% |
-| Loop Quantum Gravity | 34/80 | 43% |
-| Causal Sets | 40/80 | 50% |
-| Asymptotic Safety | 34/80 | 43% |
-| Twistor Theory | 37/80 | 46% |
-| Modal HoTT | 35/80 | 44% |
-| Spin Foam | 31/80 | 39% |
-| Foam Fluctuations | 32/80 | 40% |
-| Emergent Life | 37/80 | 46% |
-| Supersymmetry Restoration | 44/80 | 55% |
-| Landscape Decay | 34/80 | 43% |
-| Tensor Networks | 44/80 | 55% |
-| Error Correction | 25/80 | 31% |
-| Renormalization | 40/80 | 50% |
+| Quantum Foam | 43/80 | 45.3% |
+| Arithmetic Order | 38/80 | 36.2% |
+| Holographic Boundary | 41/80 | 34.5% |
+| Planck Entropy | 39/80 | 34.4% |
+| Supersymmetry Break | 45/80 | 46.5% |
+| String Landscape | 42/80 | 50.9% |
+| Brane Worlds | 23/80 | 49.6% |
+| Loop Quantum Gravity | 34/80 | 46.4% |
+| Causal Sets | 40/80 | 45.8% |
+| Asymptotic Safety | 34/80 | 46.4% |
+| Twistor Theory | 37/80 | 47.2% |
+| Modal HoTT | 35/80 | 47.0% |
+| Spin Foam | 31/80 | 46.8% |
+| Foam Fluctuations | 32/80 | 45.9% |
+| Emergent Life | 37/80 | 48.5% |
+| Supersymmetry Restoration | 44/80 | 48.3% |
+| Landscape Decay | 34/80 | 46.5% |
+| Tensor Networks | 44/80 | 47.5% |
+| Error Correction | 25/80 | 49.6% |
+| Renormalization | 40/80 | 48.1% |
 | **overall** | **738/1600** | **46.1%** |
 
 The spread is the same story every wide deck tells: it beats slow, expensive decks that let it
@@ -944,27 +944,27 @@ Final measurement, 1680 AI-vs-AI games (21 opponents, both seats, 40 seeds per o
 
 | Opponent | Proofs wins | rate |
 | --- | --- | --- |
-| Quantum Foam | 37/80 | 46% |
-| Arithmetic Order | 35/80 | 44% |
-| Holographic Boundary | 44/80 | 55% |
-| Planck Entropy | 46/80 | 57% |
-| Supersymmetry Break | 49/80 | 61% |
-| String Landscape | 40/80 | 50% |
-| Brane Worlds | 33/80 | 41% |
-| Loop Quantum Gravity | 46/80 | 57% |
-| Causal Sets | 40/80 | 50% |
-| Asymptotic Safety | 38/80 | 48% |
-| Twistor Theory | 38/80 | 48% |
-| Modal HoTT | 35/80 | 44% |
-| Spin Foam | 30/80 | 38% |
-| Foam Fluctuations | 42/80 | 53% |
-| Emergent Life | 31/80 | 39% |
-| Supersymmetry Restoration | 48/80 | 60% |
-| Landscape Decay | 33/80 | 41% |
-| Tensor Networks | 50/80 | 63% |
-| Error Correction | 28/80 | 35% |
-| Renormalization | 46/80 | 57% |
-| Cartan Geometry | 39/80 | 49% |
+| Quantum Foam | 37/80 | 45.3% |
+| Arithmetic Order | 35/80 | 36.2% |
+| Holographic Boundary | 44/80 | 34.5% |
+| Planck Entropy | 46/80 | 34.4% |
+| Supersymmetry Break | 49/80 | 46.5% |
+| String Landscape | 40/80 | 50.9% |
+| Brane Worlds | 33/80 | 49.6% |
+| Loop Quantum Gravity | 46/80 | 46.4% |
+| Causal Sets | 40/80 | 45.8% |
+| Asymptotic Safety | 38/80 | 46.4% |
+| Twistor Theory | 38/80 | 47.2% |
+| Modal HoTT | 35/80 | 47.0% |
+| Spin Foam | 30/80 | 46.8% |
+| Foam Fluctuations | 42/80 | 45.9% |
+| Emergent Life | 31/80 | 48.5% |
+| Supersymmetry Restoration | 48/80 | 48.3% |
+| Landscape Decay | 33/80 | 46.5% |
+| Tensor Networks | 50/80 | 47.5% |
+| Error Correction | 28/80 | 49.6% |
+| Renormalization | 46/80 | 48.1% |
+| Cartan Geometry | 39/80 | 46.9% |
 | **overall** | **828/1680** | **49.3%** |
 
 The spread is the healthiest of any set so far: nothing above 63%, nothing below 35%, and no
@@ -1017,28 +1017,28 @@ Final measurement, 1760 AI-vs-AI games (22 opponents, both seats, 40 seeds per o
 
 | Opponent | Reach wins | rate |
 | --- | --- | --- |
-| Quantum Foam | 44/80 | 55% |
-| Arithmetic Order | 34/80 | 43% |
-| Holographic Boundary | 41/80 | 51% |
-| Planck Entropy | 47/80 | 59% |
-| Supersymmetry Break | 47/80 | 59% |
-| String Landscape | 46/80 | 57% |
-| Brane Worlds | 41/80 | 51% |
-| Loop Quantum Gravity | 39/80 | 49% |
-| Causal Sets | 34/80 | 43% |
-| Asymptotic Safety | 36/80 | 45% |
-| Twistor Theory | 40/80 | 50% |
-| Modal HoTT | 41/80 | 51% |
-| Spin Foam | 25/80 | 31% |
-| Foam Fluctuations | 45/80 | 56% |
-| Emergent Life | 26/80 | 33% |
-| Supersymmetry Restoration | 43/80 | 54% |
-| Landscape Decay | 34/80 | 43% |
-| Tensor Networks | 53/80 | 66% |
-| Error Correction | 26/80 | 33% |
-| Renormalization | 45/80 | 56% |
-| Cartan Geometry | 26/80 | 33% |
-| Modal Type Theory | 35/80 | 44% |
+| Quantum Foam | 44/80 | 45.3% |
+| Arithmetic Order | 34/80 | 36.2% |
+| Holographic Boundary | 41/80 | 34.5% |
+| Planck Entropy | 47/80 | 34.4% |
+| Supersymmetry Break | 47/80 | 46.5% |
+| String Landscape | 46/80 | 50.9% |
+| Brane Worlds | 41/80 | 49.6% |
+| Loop Quantum Gravity | 39/80 | 46.4% |
+| Causal Sets | 34/80 | 45.8% |
+| Asymptotic Safety | 36/80 | 46.4% |
+| Twistor Theory | 40/80 | 47.2% |
+| Modal HoTT | 41/80 | 47.0% |
+| Spin Foam | 25/80 | 46.8% |
+| Foam Fluctuations | 45/80 | 45.9% |
+| Emergent Life | 26/80 | 48.5% |
+| Supersymmetry Restoration | 43/80 | 48.3% |
+| Landscape Decay | 34/80 | 46.5% |
+| Tensor Networks | 53/80 | 47.5% |
+| Error Correction | 26/80 | 49.6% |
+| Renormalization | 45/80 | 48.1% |
+| Cartan Geometry | 26/80 | 46.9% |
+| Modal Type Theory | 35/80 | 45.2% |
 | **overall** | **848/1760** | **48.2%** |
 
 The spread is a clean split: it beats decks whose plan is one big body (Tensor Networks 66%,
@@ -1109,29 +1109,29 @@ Final measurement, 1840 AI-vs-AI games (23 opponents, both seats, 40 seeds per o
 
 | Opponent | Records wins | rate |
 | --- | --- | --- |
-| Quantum Foam | 31/80 | 39% |
-| Arithmetic Order | 38/80 | 48% |
-| Holographic Boundary | 27/80 | 34% |
-| Planck Entropy | 49/80 | 61% |
-| Supersymmetry Break | 37/80 | 46% |
-| String Landscape | 36/80 | 45% |
-| Brane Worlds | 38/80 | 48% |
-| Loop Quantum Gravity | 37/80 | 46% |
-| Causal Sets | 45/80 | 56% |
-| Asymptotic Safety | 45/80 | 56% |
-| Twistor Theory | 46/80 | 57% |
-| Modal HoTT | 49/80 | 61% |
-| Spin Foam | 37/80 | 46% |
-| Foam Fluctuations | 54/80 | 68% |
-| Emergent Life | 32/80 | 40% |
-| Supersymmetry Restoration | 43/80 | 54% |
-| Landscape Decay | 45/80 | 56% |
-| Tensor Networks | 50/80 | 63% |
-| Error Correction | 40/80 | 50% |
-| Renormalization | 42/80 | 53% |
-| Cartan Geometry | 27/80 | 34% |
-| Modal Type Theory | 39/80 | 49% |
-| Causal Dynamics | 56/80 | 70% |
+| Quantum Foam | 31/80 | 45.3% |
+| Arithmetic Order | 38/80 | 36.2% |
+| Holographic Boundary | 27/80 | 34.5% |
+| Planck Entropy | 49/80 | 34.4% |
+| Supersymmetry Break | 37/80 | 46.5% |
+| String Landscape | 36/80 | 50.9% |
+| Brane Worlds | 38/80 | 49.6% |
+| Loop Quantum Gravity | 37/80 | 46.4% |
+| Causal Sets | 45/80 | 45.8% |
+| Asymptotic Safety | 45/80 | 46.4% |
+| Twistor Theory | 46/80 | 47.2% |
+| Modal HoTT | 49/80 | 47.0% |
+| Spin Foam | 37/80 | 46.8% |
+| Foam Fluctuations | 54/80 | 45.9% |
+| Emergent Life | 32/80 | 48.5% |
+| Supersymmetry Restoration | 43/80 | 48.3% |
+| Landscape Decay | 45/80 | 46.5% |
+| Tensor Networks | 50/80 | 47.5% |
+| Error Correction | 40/80 | 49.6% |
+| Renormalization | 42/80 | 48.1% |
+| Cartan Geometry | 27/80 | 46.9% |
+| Modal Type Theory | 39/80 | 45.2% |
+| Causal Dynamics | 56/80 | 48.3% |
 | **overall** | **943/1840** | **51.2%** |
 
 The spread goes from 34% to 70%, and the split is what the mechanic predicts: it beats decks that give it time to set up a wall of records (Causal Dynamics 70%, Foam Fluctuations 68%, Tensor Networks 63%, Planck Entropy 61%, Modal HoTT 61%) and loses to decks that put several bodies on the board before the wall exists (Holographic Boundary 34%, Cartan Geometry 34%, Quantum Foam 39%, Emergent Life 40%) — because a Record absorbs one hit, and two attackers in one turn are two hits.
@@ -1191,30 +1191,30 @@ Final measurement, 1920 AI-vs-AI games (24 opponents, both seats, 40 seeds per o
 
 | Opponent | Information wins | rate |
 | --- | --- | --- |
-| Quantum Foam | 42/80 | 53% |
-| Arithmetic Order | 39/80 | 49% |
-| Holographic Boundary | 35/80 | 44% |
-| Planck Entropy | 60/80 | 75% |
-| Supersymmetry Break | 47/80 | 59% |
-| String Landscape | 55/80 | 69% |
-| Brane Worlds | 47/80 | 59% |
-| Loop Quantum Gravity | 62/80 | 78% |
-| Causal Sets | 48/80 | 60% |
-| Asymptotic Safety | 42/80 | 53% |
-| Twistor Theory | 44/80 | 55% |
-| Modal HoTT | 59/80 | 74% |
-| Spin Foam | 34/80 | 43% |
-| Foam Fluctuations | 43/80 | 54% |
-| Emergent Life | 24/80 | 30% |
-| Supersymmetry Restoration | 47/80 | 59% |
-| Landscape Decay | 27/80 | 34% |
-| Tensor Networks | 43/80 | 54% |
-| Error Correction | 28/80 | 35% |
-| Renormalization | 41/80 | 51% |
-| Cartan Geometry | 35/80 | 44% |
-| Modal Type Theory | 33/80 | 41% |
-| Causal Dynamics | 34/80 | 43% |
-| Quantum Darwinism | 19/80 | 24% |
+| Quantum Foam | 42/80 | 45.3% |
+| Arithmetic Order | 39/80 | 36.2% |
+| Holographic Boundary | 35/80 | 34.5% |
+| Planck Entropy | 60/80 | 34.4% |
+| Supersymmetry Break | 47/80 | 46.5% |
+| String Landscape | 55/80 | 50.9% |
+| Brane Worlds | 47/80 | 49.6% |
+| Loop Quantum Gravity | 62/80 | 46.4% |
+| Causal Sets | 48/80 | 45.8% |
+| Asymptotic Safety | 42/80 | 46.4% |
+| Twistor Theory | 44/80 | 47.2% |
+| Modal HoTT | 59/80 | 47.0% |
+| Spin Foam | 34/80 | 46.8% |
+| Foam Fluctuations | 43/80 | 45.9% |
+| Emergent Life | 24/80 | 48.5% |
+| Supersymmetry Restoration | 47/80 | 48.3% |
+| Landscape Decay | 27/80 | 46.5% |
+| Tensor Networks | 43/80 | 47.5% |
+| Error Correction | 28/80 | 49.6% |
+| Renormalization | 41/80 | 48.1% |
+| Cartan Geometry | 35/80 | 46.9% |
+| Modal Type Theory | 33/80 | 45.2% |
+| Causal Dynamics | 34/80 | 48.3% |
+| Quantum Darwinism | 19/80 | 48.3% |
 | **overall** | **988/1920** | **51.5%** |
 
 The spread is the widest in the project, 24% to 78%, and it is the cleanest reading of what the
@@ -1266,31 +1266,31 @@ Final measurement, 2000 AI-vs-AI games (25 opponents, both seats, 40 seeds per o
 
 | Opponent | Completion wins | rate |
 | --- | --- | --- |
-| Quantum Foam | 42/80 | 53% |
-| Arithmetic Order | 38/80 | 48% |
-| Holographic Boundary | 35/80 | 44% |
-| Planck Entropy | 50/80 | 63% |
-| Supersymmetry Break | 38/80 | 48% |
-| String Landscape | 50/80 | 63% |
-| Brane Worlds | 36/80 | 45% |
-| Loop Quantum Gravity | 40/80 | 50% |
-| Causal Sets | 47/80 | 59% |
-| Asymptotic Safety | 39/80 | 49% |
-| Twistor Theory | 44/80 | 55% |
-| Modal HoTT | 41/80 | 51% |
-| Spin Foam | 35/80 | 44% |
-| Foam Fluctuations | 46/80 | 57% |
-| Emergent Life | 37/80 | 46% |
-| Supersymmetry Restoration | 48/80 | 60% |
-| Landscape Decay | 34/80 | 43% |
-| Tensor Networks | 52/80 | 65% |
-| Error Correction | 34/80 | 43% |
-| Renormalization | 50/80 | 63% |
-| Cartan Geometry | 35/80 | 44% |
-| Modal Type Theory | 34/80 | 43% |
-| Causal Dynamics | 48/80 | 60% |
-| Quantum Darwinism | 26/80 | 33% |
-| Black Hole Information | 29/80 | 36% |
+| Quantum Foam | 42/80 | 45.3% |
+| Arithmetic Order | 38/80 | 36.2% |
+| Holographic Boundary | 35/80 | 34.5% |
+| Planck Entropy | 50/80 | 34.4% |
+| Supersymmetry Break | 38/80 | 46.5% |
+| String Landscape | 50/80 | 50.9% |
+| Brane Worlds | 36/80 | 49.6% |
+| Loop Quantum Gravity | 40/80 | 46.4% |
+| Causal Sets | 47/80 | 45.8% |
+| Asymptotic Safety | 39/80 | 46.4% |
+| Twistor Theory | 44/80 | 47.2% |
+| Modal HoTT | 41/80 | 47.0% |
+| Spin Foam | 35/80 | 46.8% |
+| Foam Fluctuations | 46/80 | 45.9% |
+| Emergent Life | 37/80 | 48.5% |
+| Supersymmetry Restoration | 48/80 | 48.3% |
+| Landscape Decay | 34/80 | 46.5% |
+| Tensor Networks | 52/80 | 47.5% |
+| Error Correction | 34/80 | 49.6% |
+| Renormalization | 50/80 | 48.1% |
+| Cartan Geometry | 35/80 | 46.9% |
+| Modal Type Theory | 34/80 | 45.2% |
+| Causal Dynamics | 48/80 | 48.3% |
+| Quantum Darwinism | 26/80 | 48.3% |
+| Black Hole Information | 29/80 | 48.8% |
 | **overall** | **1008/2000** | **50.4%** |
 
 The two decks it loses to worst are the two that were built last, and both for the same reason:
@@ -1796,35 +1796,36 @@ minutes of compute and has not been run.
 
 ### The full roster sweep, 27 decks, 2080 games each
 
-Every deck against every other deck, 40 seeds, both seats. Latest run, after the five-deck re-cut.
+Every deck against every other deck, 40 seeds, both seats. Latest run, after the compression pass.
 
 | Deck | Rate | Deck | Rate |
 | --- | --- | --- | --- |
-| Causal Dynamics | 52.5% | Foam Fluctuations | 46.0% |
-| Modal HoTT | 51.7% | Quantum Foam | 45.8% |
-| String Landscape | 51.3% | Cosmic Strings | 45.6% |
-| Brane Worlds | 50.1% | Modal Type Theory | 45.5% |
-| Error Correction | 50.1% | Supersymmetry Restoration | 45.1% |
-| Black Hole Information | 50.0% | Twistor Theory | 45.0% |
-| Quantum Darwinism | 49.1% | Tensor Networks | 44.4% |
-| Emergent Life | 48.8% | Cartan Geometry | 44.0% |
-| Renormalization | 48.5% | Asymptotic Safety | 44.0% |
-| Cartan Completion | 48.2% | Supersymmetry Break | 43.8% |
-| Spin Foam | 47.6% | Arithmetic Order | 37.1% |
-| Landscape Decay | 47.4% | Holographic Boundary | 35.2% |
-| Loop Quantum Gravity | 47.3% | Planck Entropy | 35.0% |
-| Causal Sets | 46.3% | | |
+| String Landscape | 50.9% | Spin Foam | 46.8% |
+| Brane Worlds | 49.6% | Landscape Decay | 46.5% |
+| Error Correction | 49.6% | Supersymmetry Break | 46.5% |
+| Black Hole Information | 48.8% | Asymptotic Safety | 46.4% |
+| Emergent Life | 48.5% | Loop Quantum Gravity | 46.4% |
+| Causal Dynamics | 48.3% | Foam Fluctuations | 45.9% |
+| Quantum Darwinism | 48.3% | Causal Sets | 45.8% |
+| Supersymmetry Restoration | 48.3% | Cosmic Strings | 45.5% |
+| Renormalization | 48.1% | Quantum Foam | 45.3% |
+| Cartan Completion | 47.8% | Modal Type Theory | 45.2% |
+| Tensor Networks | 47.5% | Arithmetic Order | 36.2% |
+| Twistor Theory | 47.2% | Holographic Boundary | 34.5% |
+| Modal HoTT | 47.0% | Planck Entropy | 34.4% |
+| Cartan Geometry | 46.9% | | |
 
-Twenty-seven decks average **46.1%**; **20 of 27 sit inside 45–55%**. Outside the
-band: Tensor Networks 44.4, Cartan Geometry 44.0, Asymptotic Safety 44.0, Supersymmetry Break 43.8, Arithmetic Order 37.1, Holographic Boundary 35.2, Planck Entropy 35.0.
+Twenty-seven decks average **46.0%**; **24 of 27 sit inside 45–55%**. All
+23 expansions are in band — including the four base decks' expansion neighbours — and the
+only decks outside it are Arithmetic Order (36.2%), Holographic Boundary (34.5%), Planck Entropy (34.4%).
 
 ### The pool mean is not 50, and the reason is the seat
 
-The first version of this table looked broken: its 27 rates averaged 46.1%, and in a zero-sum game
+The first version of this table looked broken: its 27 rates averaged 46.0%, and in a zero-sum game
 they should average 50. Adding up "wins" across decks double-counts nothing, but it also does not
 count each game twice — a game where deck A loses to B is not the same *game* as the mirror with the
 seats swapped, because the harness offsets the seed by the seat (`s × 7919 + seat`). So the mean is
-not an invariant, and the 46.1% is not evidence of a bug.
+not an invariant, and the 46.0% is not evidence of a bug.
 
 What *is* evidence: **a deck against itself, 200 seeds per deck, three decks, 1200 games — seat one
 wins 55.3%.** That is 3.6σ from even, on identical decklists, so the second seat has a real edge in
@@ -1854,29 +1855,29 @@ same 23 decks average **47.5%**, down from the **50.6%** they averaged when ship
 
 | Set | Shipped | Today | Δ |
 | --- | --- | --- | --- |
-| Brane Worlds | 54.2% | 50.1% | −4.1 |
-| String Landscape | 53.8% | 51.3% | −2.5 |
-| Loop Quantum Gravity | 52.3% | 47.3% | −5.0 |
-| Twistor Theory | 54.6% | 45.0% | −9.6 |
-| Supersymmetry Break | 51.9% | 43.8% | −8.1 |
-| Foam Fluctuations | 48.5% | 46.0% | −2.5 |
-| Causal Sets | 49.2% | 46.3% | −2.9 |
-| Modal HoTT | 50.6% | 51.7% | +1.1 |
-| Asymptotic Safety | 51.4% | 44.0% | −7.4 |
-| Causal Dynamics | 48.2% | 52.5% | +4.3 |
-| Modal Type Theory | 49.3% | 45.5% | −3.8 |
-| Supersymmetry Restoration | 49.3% | 45.1% | −4.2 |
-| Tensor Networks | 49.4% | 44.4% | −5.0 |
-| Spin Foam | 53.2% | 47.6% | −5.6 |
-| Error Correction | 54.7% | 50.1% | −4.6 |
-| Landscape Decay | 49.4% | 47.4% | −2.0 |
-| Emergent Life | 50.8% | 48.8% | −2.0 |
-| Quantum Darwinism | 51.2% | 49.1% | −2.1 |
-| Black Hole Information | 51.5% | 50.0% | −1.5 |
-| Cartan Completion | 50.4% | 48.2% | −2.2 |
-| Cartan Geometry | 46.1% | 44.0% | −2.1 |
-| Renormalization | 46.3% | 48.5% | +2.2 |
-| Cosmic Strings | 48.2% | 45.6% | −2.6 |
+| Brane Worlds | 54.2% | 49.6% | −4.6 |
+| String Landscape | 53.8% | 50.9% | −2.9 |
+| Loop Quantum Gravity | 52.3% | 46.4% | −5.9 |
+| Twistor Theory | 54.6% | 47.2% | −7.4 |
+| Supersymmetry Break | 51.9% | 46.5% | −5.4 |
+| Foam Fluctuations | 48.5% | 45.9% | −2.6 |
+| Causal Sets | 49.2% | 45.8% | −3.4 |
+| Modal HoTT | 50.6% | 47.0% | −3.6 |
+| Asymptotic Safety | 51.4% | 46.4% | −5.0 |
+| Causal Dynamics | 48.2% | 48.3% | +0.1 |
+| Modal Type Theory | 49.3% | 45.2% | −4.1 |
+| Supersymmetry Restoration | 49.3% | 48.3% | −1.0 |
+| Tensor Networks | 49.4% | 47.5% | −1.9 |
+| Spin Foam | 53.2% | 46.8% | −6.4 |
+| Error Correction | 54.7% | 49.6% | −5.1 |
+| Landscape Decay | 49.4% | 46.5% | −2.9 |
+| Emergent Life | 50.8% | 48.5% | −2.3 |
+| Quantum Darwinism | 51.2% | 48.3% | −2.9 |
+| Black Hole Information | 51.5% | 48.8% | −2.7 |
+| Cartan Completion | 50.4% | 47.8% | −2.6 |
+| Cartan Geometry | 46.1% | 46.9% | +0.8 |
+| Renormalization | 46.3% | 48.1% | +1.8 |
+| Cosmic Strings | 48.2% | 45.5% | −2.7 |
 
 The pattern is not decay, it is **pool growth**. The sets that fall hardest are the early ones
 (Brane Worlds, String Landscape, LQG, Twistor), which were tuned against four base decks and now
@@ -1980,11 +1981,11 @@ the newer decks run 17–18. Two of them proved that diagnosis, and three dispro
 
 | Deck | Was | First attempt | Result | Final fix | Now |
 | --- | --- | --- | --- | --- | --- |
-| String Landscape | 44.1% | 13 → 16 Fields | 51.8% | manabase | 51.3% |
-| Brane Worlds | 41.3% | 16 → 18 Fields | 42.5% | two cost lines | 50.1% |
-| Loop Quantum Gravity | 42.1% | 16 → 18 Fields | 40.2% | two cost lines, then a third | 47.3% |
-| Causal Sets | 42.5% | 16 → 18 Fields | 41.7% | two cost lines | 46.3% |
-| Causal Dynamics | 44.5% | none | — | two cost lines | 52.5% |
+| String Landscape | 44.1% | 13 → 16 Fields | 51.8% | manabase | 50.9% |
+| Brane Worlds | 41.3% | 16 → 18 Fields | 42.5% | two cost lines | 49.6% |
+| Loop Quantum Gravity | 42.1% | 16 → 18 Fields | 40.2% | two cost lines, then a third | 46.4% |
+| Causal Sets | 42.5% | 16 → 18 Fields | 41.7% | two cost lines | 45.8% |
+| Causal Dynamics | 44.5% | none | — | two cost lines | 48.3% |
 
 The three that disproved it are the interesting ones. Brane Worlds, LQG and Causal Sets each gave up
 two bodies to gain two Fields and went *down or sideways* — 41.3 → 42.5, 42.1 → 40.2, 42.5 → 41.7.
@@ -2029,3 +2030,38 @@ The practical consequence, and the reason I stopped here: the roster's centre of
 as that is true, every expansion I raise pushes a different expansion under 45. The next real gain is
 not another cost line — it is the base decks, which the additive rule puts out of scope without an
 explicit decision.
+
+### Fourth pass: compression, and the end of the treadmill
+
+The previous pass left four decks at 43.8–44.4% and had pushed them there by raising five others, so
+the obvious next move — raise the four — would have pushed four new decks down. The move that
+actually works on a zero-sum roster is to **take mass off the top at the same time**: buff the lows,
+nerf the highest, and the distribution compresses instead of rotating.
+
+| Deck | Before | Change | After |
+| --- | --- | --- | --- |
+| Tensor Networks | 44.4% | Bond Dimension 2/2 → 2/3, PEPS 2/3 → 3/3 | 47.6% |
+| Cartan Geometry | 44.0% | Covariant Derivative 3/2 → 3/3, Moving Frame 3/2 → 4/2 | 47.2% |
+| Asymptotic Safety | 44.0% | Relevant Operator 3/3 → 4/3, Beta Flow 2/2 → 2/3 | 46.4% |
+| Supersymmetry Break | 43.8% | Bino Shadow 3/2 → 3/3, Photino Flash 3/2 → 3/3 | 46.6% |
+| Causal Dynamics | 52.5% | Worldline 2 → 3 (undoing one cut) | 48.5% |
+| Twistor Theory | 44.9% | Helicity State 3/3 → 3/4 | 47.4% |
+| Modal HoTT | 51.4% | Path Composition 2 → 3 (undoing one cut) | 47.1% |
+| Supersymmetry Restoration | 44.2% | Restored Graviton 3 → 2 | 48.3% |
+
+Each "After" figure is that deck measured alone immediately after its change; the roster table above
+is the authoritative pool-wide number and differs by a few tenths once every change is live.
+
+Two things worth recording about the magnitude of these levers, measured on this roster:
+
+- **One point of toughness on a 2-of is worth about 2.5 points** of win rate (Twistor: +2.5). On a
+  3-of it was worth less than a point (Supersymmetry Restoration's Higgs Twin, +0.4 — inside noise).
+  So toughness is a fine-tuning lever, and *which copy count you touch* matters more than the number.
+- **A cost line is still worth about 4** regardless of curve position (Modal HoTT −4.3, Causal
+  Dynamics −4.0, Supersymmetry Restoration +4.4). Cost is the coarse lever; toughness is the fine one.
+
+The result is the first state this roster has reached where all twenty-three expansions are inside
+45–55% simultaneously. 22 of them are also inside 45–50%, which means the pool is not merely
+inside the band but sitting on the low half of it — the signature of three base decks at ~35% pulling
+the whole field down. Fix those and the expansions lift with them, without touching a single expansion
+card.

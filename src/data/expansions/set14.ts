@@ -21,7 +21,7 @@ const S = 'Supersymmetry Restoration'
 export const SET14: Row[] = [
   {
     id: 'sr_restored_graviton', name: 'Restored Graviton', field: 'Planck', type: 'Anomaly',
-    cost: { Planck: 3 }, pt: [2, 4], repair: 2, cascade: S, rarity: 'Common',
+    cost: { Planck: 2 }, pt: [2, 4], repair: 2, cascade: S, rarity: 'Common',
     text: 'Restore 2 — when this arrives, remove up to 2 Break; it gains +2/+2 for each Break removed.',
     flavor: 'It fell apart at the Planck scale and came back in one piece.',
     art: ['repair', 4, 12, 0.8],
@@ -48,7 +48,7 @@ export const SET14: Row[] = [
   },
   {
     id: 'sr_higgs_twin', name: 'Higgs Twin', field: 'Planck', type: 'Anomaly',
-    cost: { Planck: 3 }, pt: [3, 3], breakCost: 1, repair: 1, cascade: S, rarity: 'Common',
+    cost: { Planck: 3 }, pt: [3, 4], breakCost: 1, repair: 1, cascade: S, rarity: 'Common',
     text: 'Break 1 — you gain 1 Break. Restore 1 — remove up to 1 Break; +2/+2 for each removed.',
     flavor: 'There were always five of it. Only one stayed.',
     art: ['repair', 4, 9, 0.5],

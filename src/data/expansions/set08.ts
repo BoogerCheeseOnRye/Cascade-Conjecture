@@ -31,7 +31,7 @@ export const SET08: Row[] = [
   },
   {
     id: 'asym_beta_flow', name: 'Beta-Flow Carrier', field: 'Planck', type: 'Anomaly',
-    cost: { Planck: 2 }, pt: [2, 2], climb: 1, cascade: S, rarity: 'Common',
+    cost: { Planck: 2 }, pt: [2, 3], climb: 1, cascade: S, rarity: 'Common',
     text: 'Climb 1 — your Scale rises by 1 (max 4).',
     flavor: 'It carries the coupling one rung up and never back.',
     art: ['flow', 3, 0.47, 0.29],
@@ -40,7 +40,7 @@ export const SET08: Row[] = [
   },
   {
     id: 'asym_relevant_op', name: 'Relevant Operator', field: 'Planck', type: 'Anomaly',
-    cost: { Planck: 3 }, pt: [3, 3], scaled: true, cascade: S, rarity: 'Uncommon',
+    cost: { Planck: 3 }, pt: [4, 3], scaled: true, cascade: S, rarity: 'Uncommon',
     text: 'Scaling — +1/+1 for each of your Scale rungs.',
     flavor: 'Push it at any scale and it grows into the infrared.',
     art: ['hierarchy', 4, 0.81, 0.47],

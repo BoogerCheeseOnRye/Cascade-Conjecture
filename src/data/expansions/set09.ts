@@ -43,7 +43,7 @@ export const SET09: Row[] = [
   },
   {
     id: 'tw_helicity_state', name: 'Helicity State', field: 'Geometry', type: 'Anomaly',
-    cost: { Geometry: 3 }, pt: [3, 3], span: 2, cascade: S, rarity: 'Uncommon',
+    cost: { Geometry: 3 }, pt: [3, 4], span: 2, cascade: S, rarity: 'Uncommon',
     text: 'Span 2 — +1/+1 for each other colour you control, up to +2/+2.',
     flavor: 'A twistor knows its spin, and spin is all a massless field is.',
     art: ['spectrum', 6, 0.29, 0.47],
